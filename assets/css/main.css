@@ -10,10 +10,20 @@
   --mint-hell: #e7f4f1;
   --wein: #961424;
   --wein-tief: #6a0d19;
-  --papier: #ffffff;
+  /* Helles Design */
+  color-scheme: light;
+  --papier: #f4f2f7;
+  --grund: #e2dfe8;
+  --rot: #c8283c;
+  --wein-text: #961424;
+  --mint-flaeche: #e7f4f1;
+  --kader-flaeche: #e9e6f4;
+  --kader-rand: #a59cc8;
+  --akzent: #211452;
+  --fuell: #211452;
   --tinte: #1b1340;
   --grau: #5d5878;
-  --linie: #dddae8;
+  --linie: #cdc9d8;
 
   --display: "Avenir Next", Avenir, "Segoe UI", "Helvetica Neue", Arial, sans-serif;
   --text: -apple-system, BlinkMacSystemFont, system-ui, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
@@ -22,6 +32,56 @@
   --rand: clamp(1rem, 4vw, 3rem);
   --breite: 1240px;
   --radius: 6px;
+}
+
+/* Dunkles Design: per Schalter im Menüband oder automatisch nach der Einstellung des Geräts */
+:root[data-thema="dunkel"] {
+  color-scheme: dark;
+  --papier: #34333a;
+  --grund: #27262c;
+  --tinte: #f1eff5;
+  --grau: #b5b0c1;
+  --linie: #4b4853;
+  --rot: #e3485c;
+  --wein-text: #f2909c;
+  --mint-flaeche: #22393a;
+  --kader-flaeche: #302d40;
+  --kader-rand: #6f65a3;
+  --akzent: #d3cdee;
+  --fuell: #4b3d92;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-thema="hell"]) {
+    color-scheme: dark;
+    --papier: #34333a;
+    --grund: #27262c;
+    --tinte: #f1eff5;
+    --grau: #b5b0c1;
+    --linie: #4b4853;
+    --rot: #e3485c;
+    --wein-text: #f2909c;
+    --mint-flaeche: #22393a;
+    --kader-flaeche: #302d40;
+    --kader-rand: #6f65a3;
+    --akzent: #d3cdee;
+    --fuell: #4b3d92;
+  }
+}
+
+/* Schalter hell/dunkel im Menüband */
+.band__thema {
+  flex: none; display: grid; place-items: center;
+  width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  border: 0; background: none; color: #fff; cursor: pointer;
+}
+.band__thema:hover { background: rgb(255 255 255 / .12); }
+.band__thema svg { width: 1.3rem; height: 1.3rem; }
+.band__thema .sonne { display: none; }
+:root[data-thema="dunkel"] .band__thema .sonne { display: block; }
+:root[data-thema="dunkel"] .band__thema .mond { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-thema="hell"]) .band__thema .sonne { display: block; }
+  :root:not([data-thema="hell"]) .band__thema .mond { display: none; }
 }
 
 @view-transition { navigation: auto; }
@@ -34,7 +94,7 @@ body {
   font-size: 1.0625rem;
   line-height: 1.55;
   color: var(--tinte);
-  background: var(--papier);
+  background: var(--grund);
   -webkit-font-smoothing: antialiased;
 }
 img { display: block; max-width: 100%; height: auto; }
@@ -132,19 +192,19 @@ button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); m
 .paneel__bild img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; border-radius: var(--radius); }
 .paneel__bild span { display: block; margin-top: .75rem; color: var(--grau); }
 .paneel__bild strong { display: block; font-family: var(--display); font-size: 1.375rem; color: var(--tinte); }
-.paneel__bild:hover strong { color: var(--wein); }
+.paneel__bild:hover strong { color: var(--wein-text); }
 .paneel__links, .paneel__gross { list-style: none; margin: 0; padding: 0; }
 .paneel__links li + li { border-top: 1px solid var(--linie); }
 .paneel__links a { display: block; padding: .8rem 0; font-weight: 600; text-decoration: none; }
-.paneel__links a:hover { color: var(--wein); }
+.paneel__links a:hover { color: var(--wein-text); }
 .paneel__innen--text { grid-template-columns: 1fr; }
 .paneel__gross { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
 .paneel__gross a {
   display: block; text-decoration: none;
   font-family: var(--display); font-weight: 800; font-size: 1.5rem;
-  padding-top: 1rem; border-top: 2px solid var(--nacht);
+  padding-top: 1rem; border-top: 2px solid var(--akzent);
 }
-.paneel__gross a:hover { color: var(--wein); border-color: var(--wein); }
+.paneel__gross a:hover { color: var(--wein-text); border-color: var(--wein); }
 .paneel__gross span { display: block; font-family: var(--text); font-weight: 400; font-size: .9375rem; color: var(--grau); margin-top: .35rem; }
 
 .band__aktion {
@@ -170,8 +230,9 @@ button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); m
   :root { --band-h: 60px; }
   .band__wappen, .band__wappen img { width: 52px; }
   .band__wappen { margin-top: 8px; }
+  .band__thema { margin-left: auto; }
   .band__schalter {
-    display: grid; place-items: center; margin-left: auto;
+    display: grid; place-items: center;
     width: 44px; height: 44px; background: none; border: 0; color: #fff; cursor: pointer;
   }
   .band__striche, .band__striche::before, .band__striche::after {
@@ -235,7 +296,7 @@ button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); m
 
 /* Scroll-Inszenierung, nur mit JavaScript und ohne reduzierte Bewegung:
    das Wappen schrumpft und wandert ins Menüband, danach erscheint der Vereinsname. */
-.js .start.inszeniert .buehne { height: 230vh; }
+.js .start.inszeniert .buehne { height: 175vh; }
 .js .start.inszeniert .buehne__bild {
   position: sticky; top: 0;
   height: 100svh; min-height: 0; padding-block: 0;
@@ -252,6 +313,8 @@ button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); m
   pointer-events: none;
 }
 .js .start.inszeniert.wappen-gelandet .buehne__wappen { visibility: hidden; }
+/* Ist ein Menü offen, liegt das fliegende Wappen darunter statt darüber. */
+.js .start.inszeniert.paneel-offen .buehne__wappen, .js .start.inszeniert.menue-offen .buehne__wappen { z-index: 40; }
 .js .start.inszeniert:not(.wappen-gelandet) .band__wappen img { opacity: 0; }
 .js .start.inszeniert .buehne__scroll {
   display: block; position: absolute; left: 50%; bottom: 1.5rem; transform: translateX(-50%);
@@ -266,22 +329,25 @@ button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); m
 .abschnitt { padding-block: clamp(3.5rem, 8vw, 7rem); }
 .abschnitt__kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
 .abschnitt__kopf h2 { font-size: clamp(2rem, 4.5vw, 3.5rem); }
-.mehr { font-weight: 600; color: var(--wein); text-decoration: none; white-space: nowrap; }
+.mehr { font-weight: 600; color: var(--wein-text); text-decoration: none; white-space: nowrap; }
 .mehr:hover { text-decoration: underline; }
 
 
-/* ---------- Nächste Spiele: Leiste zum Querscrollen ---------- */
-.abschnitt--termine { padding-bottom: clamp(2.5rem, 5vw, 4rem); }
-.abschnitt--termine .abschnitt__kopf { margin-bottom: 1rem; }
-.termine__legende { display: flex; flex-wrap: wrap; gap: .5rem 1.5rem; list-style: none; margin: 0 0 1.5rem; padding: 0; font-size: .9375rem; color: var(--grau); }
-.kenn { display: flex; align-items: center; gap: .5rem; }
-.kenn::before { content: ""; width: 1rem; height: 1rem; border-radius: 3px; }
-.kenn--kader::before { background: var(--wein); }
-.kenn--nachwuchs::before { background: var(--mint-hell); box-shadow: inset 0 0 0 2px var(--mint); }
+/* ---------- Querleisten (Nächste Spiele, Aktuelles) ---------- */
+.querleiste {
+  --aussen: max(var(--rand), calc((100vw - var(--breite)) / 2 + var(--rand)));
+  display: grid; grid-auto-flow: column; gap: 1rem;
+  list-style: none; margin: 0; padding: .25rem var(--aussen) 1.25rem;
+  overflow-x: auto; overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory; scroll-padding-inline: var(--aussen);
+  scrollbar-width: thin; scrollbar-color: var(--linie) transparent;
+}
+.querleiste > li { scroll-snap-align: start; }
+.querleiste:focus-visible { outline: 2px solid var(--wein); outline-offset: -2px; }
 
-.termine__pfeile { display: flex; gap: .5rem; }
-.termine__pfeile[hidden] { display: none; }
-@media (max-width: 640px) { .termine__pfeile { display: none; } }
+.leiste-pfeile { display: flex; gap: .5rem; }
+.leiste-pfeile[hidden] { display: none; }
+@media (max-width: 640px) { .leiste-pfeile { display: none; } }
 .pfeil {
   width: 2.75rem; height: 2.75rem; border-radius: 50%;
   border: 2px solid var(--linie); background: var(--papier); color: var(--tinte); cursor: pointer;
@@ -292,56 +358,68 @@ button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); m
   border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(45deg);
 }
 .pfeil--zurueck::before { transform: rotate(-135deg); margin: 0 -.2rem 0 0; }
-.pfeil:hover:not(:disabled) { border-color: var(--wein); color: var(--wein); }
+.pfeil:hover:not(:disabled) { border-color: var(--wein); color: var(--wein-text); }
 .pfeil:disabled { opacity: .35; cursor: default; }
 
-.termine__leiste {
-  --aussen: max(var(--rand), calc((100vw - var(--breite)) / 2 + var(--rand)));
-  display: grid; grid-auto-flow: column; grid-auto-columns: min(17.5rem, 78vw); gap: 1rem;
-  list-style: none; margin: 0; padding: .25rem var(--aussen) 1.25rem;
-  overflow-x: auto; overscroll-behavior-x: contain;
-  scroll-snap-type: x mandatory; scroll-padding-inline: var(--aussen);
-  scrollbar-width: thin; scrollbar-color: var(--linie) transparent;
-}
-.termine__leiste:focus-visible { outline: 2px solid var(--wein); outline-offset: -2px; }
-.termine__leiste.alle {
-  grid-auto-flow: row; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr));
-  max-width: var(--breite); margin-inline: auto; padding-inline: var(--rand);
-  overflow: visible;
-}
+/* ---------- Nächste Spiele ---------- */
+.abschnitt--termine { padding-bottom: clamp(2rem, 4vw, 3rem); }
+.abschnitt--termine .abschnitt__kopf { margin-bottom: 1rem; }
+.filter.filter--termine { margin-bottom: 1.25rem; }
+.termine__leiste { grid-auto-columns: min(17rem, 78vw); }
 .termin {
-  scroll-snap-align: start;
   display: flex; flex-direction: column; gap: .35rem;
-  padding: 1.1rem 1.25rem 1.25rem; border-radius: var(--radius);
-  min-height: 13.5rem;
+  padding: 1rem 1.2rem 1.2rem; border-radius: var(--radius);
+  min-height: 13rem;
 }
 .termin[hidden] { display: none; }
-.termin__team {
-  align-self: flex-start; margin-bottom: .35rem;
+.termin__kopf { display: flex; align-items: center; justify-content: space-between; gap: .5rem; margin-bottom: .35rem; }
+.termin__team, .termin__auswaerts, .termin__heim {
   padding: .15rem .6rem; border-radius: 999px;
-  font-size: .8125rem; font-weight: 700;
+  font-size: .8125rem; font-weight: 700; white-space: nowrap;
 }
+.termin__heim { color: var(--grau); font-weight: 600; padding-inline: 0; }
+.termin__auswaerts { background: var(--rot); color: #fff; }
 .termin__wann { font-size: .9375rem; font-weight: 600; }
 .termin__paarung {
   display: grid; gap: .15rem; margin-block: .35rem auto;
   font-family: var(--display); font-weight: 700; font-size: 1.125rem; line-height: 1.2;
 }
-.termin__paarung span:not(.wir) { opacity: .72; font-weight: 600; }
-.termin__art, .termin__ort { font-size: .875rem; }
+.termin__paarung span:not(.wir) { opacity: .7; font-weight: 600; }
+.termin__art, .termin__ort { font-size: .875rem; color: var(--grau); }
 .termin__art { margin-top: .75rem; }
 
-/* Kampfmannschaft und U23: vollflächig in Weinrot */
-.termin--kader { background: var(--wein); color: #fff; }
-.termin--kader .termin__team { background: #fff; color: var(--wein); }
-.termin--kader .termin__art, .termin--kader .termin__ort { color: rgb(255 255 255 / .78); }
-/* Nachwuchs: hell mit Rand in Mint */
-.termin--nachwuchs { background: var(--mint-hell); color: var(--tinte); box-shadow: inset 0 0 0 2px var(--mint); }
+/* Kampfmannschaft und U23: dezent in Violett, Nachwuchs: dezent in Mint */
+.termin--kader { background: var(--kader-flaeche); color: var(--tinte); box-shadow: inset 0 0 0 2px var(--kader-rand); }
+.termin--kader .termin__team { background: var(--fuell); color: #fff; }
+.termin--nachwuchs { background: var(--mint-flaeche); color: var(--tinte); box-shadow: inset 0 0 0 2px var(--mint); }
 .termin--nachwuchs .termin__team { background: var(--mint); color: var(--tief); }
-.termin--nachwuchs .termin__art, .termin--nachwuchs .termin__ort { color: var(--grau); }
+/* Auswärtsspiele: roter Rand, egal welche Mannschaft */
+.termin--auswaerts { box-shadow: inset 0 0 0 2px var(--rot), inset 0 5px 0 var(--rot); }
 
-.termine__fuss { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 1.75rem; margin-top: 1rem; }
-.knopf.knopf--rand { border: 0; font: inherit; font-weight: 700; cursor: pointer; background: none; color: var(--tinte); box-shadow: inset 0 0 0 2px var(--tinte); }
-.knopf.knopf--rand:hover { background: var(--tinte); color: #fff; }
+/* Letzte Kachel der Leiste: weitere Spiele einblenden */
+.termin-mehr[hidden] { display: none; }
+.termin-mehr button {
+  width: 100%; height: 100%; min-height: 13rem;
+  display: grid; place-content: center; gap: .35rem; text-align: center;
+  border: 2px dashed var(--linie); border-radius: var(--radius);
+  background: none; color: var(--tinte); font: inherit; cursor: pointer;
+}
+.termin-mehr button:hover { border-color: var(--akzent); background: var(--papier); }
+.termin-mehr__titel { font-family: var(--display); font-weight: 800; font-size: 1.25rem; }
+.termin-mehr__zahl { color: var(--grau); font-size: .9375rem; }
+.termine__leer { color: var(--grau); }
+.termine__fuss { margin-top: .5rem; }
+
+/* ---------- Aktuelles: die drei neuesten Beiträge ---------- */
+.abschnitt--news { padding-top: clamp(2rem, 4vw, 3rem); }
+.news-leiste {
+  grid-auto-columns: max(17rem, calc((min(100vw, var(--breite)) - 2 * var(--rand) - 2rem) / 3));
+}
+.news-leiste .karte { height: 100%; background: var(--papier); border-radius: var(--radius); overflow: hidden; }
+.news-leiste .karte__link { display: flex; flex-direction: column; gap: 0; }
+.news-leiste .karte__bild { border-radius: 0; }
+.news-leiste .karte__text { display: block; padding: 1rem 1.25rem 1.4rem; }
+.news-leiste .karte__kurz { display: block; margin-top: .5rem; color: var(--grau); font-size: .9375rem; }
 
 .news-raster {
   display: grid; gap: 1.25rem 2.5rem;
@@ -360,13 +438,13 @@ button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); m
   display: block; margin-top: .2rem;
   font-family: var(--display); font-weight: 800; font-size: 1.25rem; line-height: 1.15; letter-spacing: -0.01em;
 }
-.karte__link:hover .karte__titel { color: var(--wein); }
+.karte__link:hover .karte__titel { color: var(--wein-text); }
 .karte--gross .karte__titel { font-size: clamp(1.75rem, 3vw, 2.5rem); }
 .karte--gross .karte__kurz { display: block; margin-top: .6rem; color: var(--grau); font-size: 1.125rem; max-width: 46ch; }
 .news-raster .karte:not(.karte--gross) .karte__link { grid-template-columns: 9.5rem 1fr; align-items: center; }
 .news-raster .karte:not(.karte--gross) .karte__bild { aspect-ratio: 4 / 3; }
 
-.abschnitt--spiel { background: var(--mint-hell); }
+.abschnitt--spiel { background: var(--mint-flaeche); }
 .spieltag { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 1.25rem; align-items: stretch; }
 .spieltag__karte {
   background: var(--papier); border-radius: var(--radius); padding: 1.5rem;
@@ -378,7 +456,7 @@ button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); m
   margin-top: auto; display: grid; gap: .3rem;
   font-family: var(--display); font-weight: 700; font-size: 1.25rem; line-height: 1.15;
 }
-.spieltag__paarung strong { font-size: 2.75rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--wein); }
+.spieltag__paarung strong { font-size: 2.75rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--wein-text); }
 .spieltag__karte--naechstes { background: var(--nacht); color: #fff; }
 .spieltag__karte--naechstes .spieltag__datum, .spieltag__ort { color: var(--mint-hell); }
 .spieltag__karte--naechstes .spieltag__paarung strong { color: var(--mint); }
@@ -409,18 +487,18 @@ button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); m
 .abschnitt--mitspielen { background: var(--mint); color: var(--tief); }
 .mitspielen h2 { font-size: clamp(2.25rem, 5vw, 4rem); max-width: 14ch; }
 .mitspielen p { margin: 1.25rem 0 2rem; font-size: 1.1875rem; max-width: 44ch; }
-.mitspielen--hell { background: var(--mint-hell); padding: clamp(1.5rem, 4vw, 3rem); border-radius: var(--radius); }
+.mitspielen--hell { background: var(--mint-flaeche); padding: clamp(1.5rem, 4vw, 3rem); border-radius: var(--radius); }
 .mitspielen--hell h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
 .knopf {
   display: inline-block; padding: .85rem 1.5rem; border-radius: 999px;
-  background: var(--nacht); color: #fff; font-weight: 700; text-decoration: none;
+  background: var(--fuell); color: #fff; font-weight: 700; text-decoration: none;
 }
 .knopf:hover { background: var(--wein); }
 
 .sponsorenleiste { padding-block: 3.5rem; border-top: 1px solid var(--linie); }
 .sponsorenleiste__titel { font-family: var(--text); font-weight: 600; font-size: .9375rem; letter-spacing: 0; color: var(--grau); margin-bottom: 1.25rem; }
 .sponsorenleiste ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem 3rem; }
-.sponsorenleiste li { font-family: var(--display); font-weight: 800; font-size: clamp(1.25rem, 2.2vw, 1.75rem); color: #8f8aa6; letter-spacing: -0.01em; }
+.sponsorenleiste li { font-family: var(--display); font-weight: 800; font-size: clamp(1.25rem, 2.2vw, 1.75rem); color: var(--grau); letter-spacing: -0.01em; }
 
 /* ---------- Unterseiten ---------- */
 .seite { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 8vw, 6rem); }
@@ -430,7 +508,7 @@ article.seite { max-width: var(--breite); margin-inline: auto; padding-inline: v
 .seite__lead { margin: 1rem 0 0; font-size: clamp(1.125rem, 1.8vw, 1.375rem); color: var(--grau); max-width: 48ch; }
 .text { max-width: 68ch; }
 .text h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin: 2.5rem 0 .75rem; }
-.text a { color: var(--wein); }
+.text a { color: var(--wein-text); }
 .text .tabelle { margin-block: 1rem; }
 .liste-zwei { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem 2rem; }
 .liste-zwei span { display: block; font-size: .875rem; color: var(--grau); }
@@ -445,7 +523,7 @@ article.seite { max-width: var(--breite); margin-inline: auto; padding-inline: v
 .block h3 { font-size: 1.375rem; margin-bottom: 1rem; }
 .block__unter { margin-top: 2rem; }
 .quelle { font-size: .875rem; color: var(--grau); margin-top: .75rem; }
-.quelle a { color: var(--wein); }
+.quelle a { color: var(--wein-text); }
 
 /* Tabelle */
 .tabelle { overflow-x: auto; }
@@ -459,7 +537,7 @@ article.seite { max-width: var(--breite); margin-inline: auto; padding-inline: v
 .tabelle .t { text-align: left; font-weight: 500; }
 .tabelle tbody th { font-weight: 500; }
 .tabelle .pkt { font-weight: 700; }
-.tabelle tr.eigen { background: var(--mint-hell); }
+.tabelle tr.eigen { background: var(--mint-flaeche); }
 .tabelle tr.eigen th, .tabelle tr.eigen td { font-weight: 700; }
 .tabelle tr.eigen td:first-child { box-shadow: inset 4px 0 0 var(--wein); }
 .tabelle--kompakt tbody tr:last-child th, .tabelle--kompakt tbody tr:last-child td { border-bottom: 0; }
@@ -480,7 +558,7 @@ article.seite { max-width: var(--breite); margin-inline: auto; padding-inline: v
 .spiel__heim { text-align: right; }
 .spiel .wir { font-weight: 700; }
 .spiel__mitte { text-align: center; }
-.spiel__stand { display: inline-block; min-width: 3.5rem; padding: .2rem .5rem; border-radius: 4px; background: var(--nacht); color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
+.spiel__stand { display: inline-block; min-width: 3.5rem; padding: .2rem .5rem; border-radius: 4px; background: var(--fuell); color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
 .spiel__zeit { color: var(--grau); font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) {
   .spiel { grid-template-columns: 1fr 4.5rem 1fr; }
@@ -489,12 +567,12 @@ article.seite { max-width: var(--breite); margin-inline: auto; padding-inline: v
 }
 
 /* Reiter */
-.reiter__leiste { display: inline-flex; gap: .25rem; padding: .25rem; border-radius: 999px; background: var(--mint-hell); }
+.reiter__leiste { display: inline-flex; gap: .25rem; padding: .25rem; border-radius: 999px; background: var(--mint-flaeche); }
 .reiter__leiste button {
   font: inherit; font-weight: 600; padding: .6rem 1.25rem; border: 0; border-radius: 999px;
   background: none; color: var(--tinte); cursor: pointer;
 }
-.reiter__leiste button[aria-selected="true"] { background: var(--nacht); color: #fff; }
+.reiter__leiste button[aria-selected="true"] { background: var(--fuell); color: #fff; }
 .js .reiter__inhalt[data-versteckt] { display: none; }
 .reiter__inhalt { padding-top: .5rem; }
 .block--tabelle { max-width: 54rem; }
@@ -507,19 +585,19 @@ article.seite { max-width: var(--breite); margin-inline: auto; padding-inline: v
 .team-kopf h1 { font-size: clamp(2.75rem, 8vw, 7rem); letter-spacing: -0.04em; }
 .team-kopf p { margin: .75rem 0 0; max-width: 44ch; font-size: clamp(1rem, 1.6vw, 1.25rem); color: var(--mint-hell); }
 .kader { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 2rem; }
-.kader h3 { font-size: 1rem; color: var(--grau); font-family: var(--text); font-weight: 600; letter-spacing: 0; padding-bottom: .5rem; border-bottom: 2px solid var(--nacht); margin-bottom: .5rem; }
+.kader h3 { font-size: 1rem; color: var(--grau); font-family: var(--text); font-weight: 600; letter-spacing: 0; padding-bottom: .5rem; border-bottom: 2px solid var(--akzent); margin-bottom: .5rem; }
 .kader ul { list-style: none; margin: 0; padding: 0; }
 .kader li { padding: .4rem 0; display: flex; gap: .75rem; align-items: baseline; }
-.kader__nr { width: 1.75rem; font-family: var(--display); font-weight: 800; color: var(--wein); font-variant-numeric: tabular-nums; text-align: right; }
+.kader__nr { width: 1.75rem; font-family: var(--display); font-weight: 800; color: var(--wein-text); font-variant-numeric: tabular-nums; text-align: right; }
 .kader__rolle { display: block; min-width: 7.5rem; font-size: .8125rem; color: var(--grau); }
 
 /* News-Übersicht */
 .filter { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
 .filter button {
   font: inherit; font-weight: 600; font-size: .9375rem; padding: .5rem 1.1rem; border-radius: 999px; cursor: pointer;
-  border: 1.5px solid var(--nacht); background: none; color: var(--nacht);
+  border: 1.5px solid var(--akzent); background: none; color: var(--akzent);
 }
-.filter button[aria-pressed="true"] { background: var(--nacht); color: #fff; }
+.filter button[aria-pressed="true"] { background: var(--fuell); border-color: var(--fuell); color: #fff; }
 .news-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 2.5rem 1.5rem; }
 .news-liste .karte[hidden] { display: none; }
 
@@ -527,7 +605,7 @@ article.seite { max-width: var(--breite); margin-inline: auto; padding-inline: v
 .beitrag { max-width: var(--breite); margin-inline: auto; padding: clamp(2rem, 5vw, 4rem) var(--rand) clamp(3rem, 7vw, 5rem); }
 .beitrag__kopf { max-width: 52rem; margin-bottom: 2rem; }
 .beitrag__meta { color: var(--grau); font-size: .9375rem; }
-.beitrag__meta a { color: var(--wein); font-weight: 600; text-decoration: none; }
+.beitrag__meta a { color: var(--wein-text); font-weight: 600; text-decoration: none; }
 .beitrag__kopf h1 { font-size: clamp(2.25rem, 5.5vw, 4.25rem); letter-spacing: -0.035em; }
 .ergebnis {
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.25rem;
@@ -544,13 +622,13 @@ article.seite { max-width: var(--breite); margin-inline: auto; padding-inline: v
 .beitrag__text { font-size: 1.1875rem; line-height: 1.65; }
 .beitrag__weiter { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--linie); max-width: 68ch; }
 .beitrag__weiter a { text-decoration: none; font-weight: 600; }
-.beitrag__weiter a:hover { color: var(--wein); }
+.beitrag__weiter a:hover { color: var(--wein-text); }
 .beitrag__weiter a:last-child:not(:first-child) { text-align: right; }
 .beitrag__weiter span { display: block; font-weight: 400; font-size: .875rem; color: var(--grau); }
 
 /* Sponsoren */
 .sponsoren { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.5rem; }
-.sponsor { padding: 1.5rem 0; border-top: 2px solid var(--nacht); }
+.sponsor { padding: 1.5rem 0; border-top: 2px solid var(--akzent); }
 .sponsor--haupt { grid-column: 1 / -1; border-top-color: var(--wein); }
 .sponsor__art { display: block; font-size: .875rem; color: var(--grau); }
 .sponsor__name { display: block; font-family: var(--display); font-weight: 800; font-size: 1.75rem; letter-spacing: -0.02em; margin: .25rem 0; }
