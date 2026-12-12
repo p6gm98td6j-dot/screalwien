@@ -3,10 +3,10 @@ title: SC Real Wien
 description: Fußballverein aus Wien, gegründet 2024. Kampfmannschaft und U23 in der 1. Klasse B.
 lang: de
 
-# Wenn die Seite unter https://BENUTZERNAME.github.io/sc-real-wien/ läuft, bleibt baseurl "/sc-real-wien".
+# Wenn die Seite unter https://p6gm98td6j-dot.github.io/screalwien/ läuft, bleibt baseurl "/screalwien".
 # Mit eigener Domain (z. B. www.screalwien.at) wird baseurl zu "" (leer).
 url: ""
-baseurl: "/sc-real-wien"
+baseurl: "/screalwien"
 
 timezone: Europe/Vienna
 permalink: /news/:year/:month/:day/:title/
