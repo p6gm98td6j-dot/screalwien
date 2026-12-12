@@ -1,0 +1,31 @@
+---
+layout: default
+---
+{%- assign slug = page.url | slugify -%}
+<article class="beitrag">
+  <header class="beitrag__kopf">
+    <p class="beitrag__meta"><a href="{{ '/news/' | relative_url }}">{{ page.kategorie | default: "News" }}</a>, <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% include datum.html d=page.date stil="tag" %}</time></p>
+    <h1>{{ page.title }}</h1>
+    {% if page.spiel %}
+    <div class="ergebnis" aria-label="Ergebnis: {{ page.spiel.heim }} {{ page.spiel.tore_heim }} zu {{ page.spiel.tore_gast }} {{ page.spiel.gast }}">
+      <span class="ergebnis__team">{{ page.spiel.heim }}</span>
+      <span class="ergebnis__stand">{{ page.spiel.tore_heim }}:{{ page.spiel.tore_gast }}</span>
+      <span class="ergebnis__team">{{ page.spiel.gast }}</span>
+    </div>
+    {% endif %}
+  </header>
+  {% if page.bild %}
+  <figure class="beitrag__bild">
+    <img src="{{ page.bild | relative_url }}" alt="{{ page.bild_alt }}" style="view-transition-name: b-{{ slug }}; object-position: {{ page.bild_fokus | default: 'center' }}" width="1200" height="800">
+  </figure>
+  {% else %}
+  <div class="beitrag__ohnebild" style="view-transition-name: b-{{ slug }}" aria-hidden="true"><img src="{{ '/assets/img/wappen-256.png' | relative_url }}" alt=""></div>
+  {% endif %}
+  <div class="text beitrag__text">
+    {{ content }}
+  </div>
+  <nav class="beitrag__weiter" aria-label="Weitere Beiträge">
+    {% if page.previous %}<a href="{{ page.previous.url | relative_url }}"><span>Älter</span>{{ page.previous.title }}</a>{% endif %}
+    {% if page.next %}<a href="{{ page.next.url | relative_url }}"><span>Neuer</span>{{ page.next.title }}</a>{% endif %}
+  </nav>
+</article>

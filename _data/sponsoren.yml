@@ -1,0 +1,17 @@
+# BEISPIELDATEN – echte Sponsoren mit Logo (in assets/img/sponsoren/) und Link eintragen.
+- name: Malerei Novak
+  art: Hauptsponsor
+  text: Malerbetrieb aus Favoriten
+  link: ""
+- name: Café Donaublick
+  art: Partner
+  text: Unser Treffpunkt nach dem Spiel
+  link: ""
+- name: Installateur Berger & Söhne
+  art: Partner
+  text: Wasser, Heizung, Bad
+  link: ""
+- name: Autohaus Wienerberg
+  art: Partner
+  text: Bus für die Auswärtsfahrten
+  link: ""

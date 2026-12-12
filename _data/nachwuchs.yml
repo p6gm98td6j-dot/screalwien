@@ -1,0 +1,196 @@
+# BEISPIELDATEN – vor dem Livegang durch echte Daten ersetzen.
+# Nachwuchsmannschaften und ihre anstehenden Spiele.
+# Nach dem Spiel tore_heim und tore_gast eintragen (null = noch nicht gespielt).
+teams:
+  - name: "U16"
+    liga: "U16 Meisterschaft, Gruppe B"
+    spiele:
+      - datum: "2026-12-19"
+        zeit: "09:00"
+        bewerb: "Hallenturnier"
+        turnier: "Nachwuchs-Hallencup U16"
+        tore_heim: null
+        tore_gast: null
+        ort: "Sporthalle Nord"
+      - datum: "2027-03-20"
+        zeit: "11:00"
+        bewerb: "Meisterschaft"
+        runde: 8
+        heim: "SC Real Wien"
+        gast: "FC Praterstern"
+        tore_heim: null
+        tore_gast: null
+        ort: "Sportanlage Beispielgasse"
+      - datum: "2027-03-27"
+        zeit: "11:00"
+        bewerb: "Meisterschaft"
+        runde: 9
+        heim: "SV Donaukanal"
+        gast: "SC Real Wien"
+        tore_heim: null
+        tore_gast: null
+        ort: "Sportplatz SV Donaukanal"
+      - datum: "2027-04-03"
+        zeit: "11:00"
+        bewerb: "Meisterschaft"
+        runde: 10
+        heim: "SC Real Wien"
+        gast: "ASV Lobau"
+        tore_heim: null
+        tore_gast: null
+        ort: "Sportanlage Beispielgasse"
+      - datum: "2027-04-10"
+        zeit: "11:00"
+        bewerb: "Meisterschaft"
+        runde: 11
+        heim: "Union Kahlenberg"
+        gast: "SC Real Wien"
+        tore_heim: null
+        tore_gast: null
+        ort: "Sportplatz Union Kahlenberg"
+      - datum: "2027-04-17"
+        zeit: "11:00"
+        bewerb: "Meisterschaft"
+        runde: 12
+        heim: "SC Real Wien"
+        gast: "SC Wienfluss"
+        tore_heim: null
+        tore_gast: null
+        ort: "Sportanlage Beispielgasse"
+      - datum: "2027-04-24"
+        zeit: "11:00"
+        bewerb: "Meisterschaft"
+        runde: 13
+        heim: "FC Laaer Berg"
+        gast: "SC Real Wien"
+        tore_heim: null
+        tore_gast: null
+        ort: "Sportplatz FC Laaer Berg"
+  - name: "U14"
+    liga: "U14 Meisterschaft, Gruppe C"
+    spiele:
+      - datum: "2027-01-10"
+        zeit: "10:00"
+        bewerb: "Hallenturnier"
+        turnier: "Winterturnier U14"
+        tore_heim: null
+        tore_gast: null
+        ort: "Sporthalle Süd"
+      - datum: "2027-03-21"
+        zeit: "10:00"
+        bewerb: "Meisterschaft"
+        runde: 8
+        heim: "SC Real Wien"
+        gast: "ASV Lobau"
+        tore_heim: null
+        tore_gast: null
+        ort: "Sportanlage Beispielgasse"
+      - datum: "2027-03-28"
+        zeit: "10:00"
+        bewerb: "Meisterschaft"
+        runde: 9
+        heim: "Union Kahlenberg"
+        gast: "SC Real Wien"
+        tore_heim: null
+        tore_gast: null
+        ort: "Sportplatz Union Kahlenberg"
+      - datum: "2027-04-04"
+        zeit: "10:00"
+        bewerb: "Meisterschaft"
+        runde: 10
+        heim: "SC Real Wien"
+        gast: "SC Wienfluss"
+        tore_heim: null
+        tore_gast: null
+        ort: "Sportanlage Beispielgasse"
+      - datum: "2027-04-11"
+        zeit: "10:00"
+        bewerb: "Meisterschaft"
+        runde: 11
+        heim: "FC Laaer Berg"
+        gast: "SC Real Wien"
+        tore_heim: null
+        tore_gast: null
+        ort: "Sportplatz FC Laaer Berg"
+      - datum: "2027-04-18"
+        zeit: "10:00"
+        bewerb: "Meisterschaft"
+        runde: 12
+        heim: "SC Real Wien"
+        gast: "SV Steinhof"
+        tore_heim: null
+        tore_gast: null
+        ort: "Sportanlage Beispielgasse"
+      - datum: "2027-04-25"
+        zeit: "10:00"
+        bewerb: "Meisterschaft"
+        runde: 13
+        heim: "FC Praterstern"
+        gast: "SC Real Wien"
+        tore_heim: null
+        tore_gast: null
+        ort: "Sportplatz FC Praterstern"
+  - name: "U12"
+    liga: "U12 Meisterschaft, Gruppe A"
+    spiele:
+      - datum: "2026-12-20"
+        zeit: "09:30"
+        bewerb: "Hallenturnier"
+        turnier: "Adventturnier U12"
+        tore_heim: null
+        tore_gast: null
+        ort: "Sporthalle Nord"
+      - datum: "2027-03-20"
+        zeit: "09:30"
+        bewerb: "Meisterschaft"
+        runde: 8
+        heim: "SC Real Wien"
+        gast: "SC Wienfluss"
+        tore_heim: null
+        tore_gast: null
+        ort: "Sportanlage Beispielgasse"
+      - datum: "2027-03-27"
+        zeit: "09:30"
+        bewerb: "Meisterschaft"
+        runde: 9
+        heim: "FC Laaer Berg"
+        gast: "SC Real Wien"
+        tore_heim: null
+        tore_gast: null
+        ort: "Sportplatz FC Laaer Berg"
+      - datum: "2027-04-03"
+        zeit: "09:30"
+        bewerb: "Meisterschaft"
+        runde: 10
+        heim: "SC Real Wien"
+        gast: "SV Steinhof"
+        tore_heim: null
+        tore_gast: null
+        ort: "Sportanlage Beispielgasse"
+      - datum: "2027-04-10"
+        zeit: "09:30"
+        bewerb: "Meisterschaft"
+        runde: 11
+        heim: "FC Praterstern"
+        gast: "SC Real Wien"
+        tore_heim: null
+        tore_gast: null
+        ort: "Sportplatz FC Praterstern"
+      - datum: "2027-04-17"
+        zeit: "09:30"
+        bewerb: "Meisterschaft"
+        runde: 12
+        heim: "SC Real Wien"
+        gast: "SV Donaukanal"
+        tore_heim: null
+        tore_gast: null
+        ort: "Sportanlage Beispielgasse"
+      - datum: "2027-04-24"
+        zeit: "09:30"
+        bewerb: "Meisterschaft"
+        runde: 13
+        heim: "ASV Lobau"
+        gast: "SC Real Wien"
+        tore_heim: null
+        tore_gast: null
+        ort: "Sportplatz ASV Lobau"

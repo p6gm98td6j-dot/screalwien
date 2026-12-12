@@ -1,0 +1,52 @@
+---
+layout: default
+---
+{%- assign liga = site.data[page.team] -%}
+{%- assign kader = site.data.kader[page.team] -%}
+<section class="team-kopf">
+  <img src="{{ page.bild | relative_url }}" srcset="{{ page.bild | relative_url }} 1200w, {{ page.bild_gross | relative_url }} 2000w" sizes="100vw" alt="{{ page.bild_alt }}" width="2000" height="1333">
+  <div class="team-kopf__text">
+    <h1>{{ page.title }}</h1>
+    <p>{{ page.kurz }}</p>
+  </div>
+</section>
+
+<div class="huelle">
+  <section class="block" aria-labelledby="kader">
+    <h2 id="kader">Kader {{ liga.saison }}</h2>
+    {%- assign positionen = "Tor,Abwehr,Mittelfeld,Sturm" | split: "," -%}
+    <div class="kader">
+      {%- for pos in positionen -%}
+      {%- assign leute = kader.spieler | where: "position", pos | sort: "nr" -%}
+      <div class="kader__gruppe">
+        <h3>{{ pos }}</h3>
+        <ul>
+          {%- for s in leute -%}<li><span class="kader__nr">{{ s.nr }}</span>{{ s.name }}</li>{%- endfor -%}
+        </ul>
+      </div>
+      {%- endfor -%}
+      <div class="kader__gruppe">
+        <h3>Trainerteam</h3>
+        <ul>
+          {%- for t in kader.trainer -%}<li><span class="kader__rolle">{{ t.rolle }}</span>{{ t.name }}</li>{%- endfor -%}
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <section class="block block--zwei" aria-labelledby="tabelle">
+    <div>
+      <h2 id="tabelle">Tabelle</h2>
+      {% include tabelle.html liga=liga %}
+      <p class="quelle">Offizielle Tabelle: <a href="{{ page.oefb }}" rel="noopener">oefb.at</a></p>
+    </div>
+  </section>
+
+  <section class="block" aria-labelledby="spiele">
+    <h2 id="spiele">Spiele</h2>
+    <h3 class="block__unter">Nächste Spiele</h3>
+    {% include spiele.html liga=liga art="offen" %}
+    <h3 class="block__unter">Ergebnisse Herbst</h3>
+    {% include spiele.html liga=liga art="gespielt" %}
+  </section>
+</div>

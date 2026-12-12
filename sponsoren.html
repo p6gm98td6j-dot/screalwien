@@ -1,0 +1,25 @@
+---
+title: Sponsoren
+layout: default
+kurz: Ohne unsere Partner gäbe es keine Trikots, keine Bälle und keinen Bus zum Auswärtsspiel.
+---
+<div class="huelle seite">
+  <header class="seite__kopf">
+    <h1>{{ page.title }}</h1>
+    <p class="seite__lead">{{ page.kurz }}</p>
+  </header>
+  <ul class="sponsoren">
+    {%- for s in site.data.sponsoren -%}
+    <li class="sponsor{% if s.art == 'Hauptsponsor' %} sponsor--haupt{% endif %}">
+      <span class="sponsor__art">{{ s.art }}</span>
+      <strong class="sponsor__name">{% if s.link != "" %}<a href="{{ s.link }}" rel="noopener">{{ s.name }}</a>{% else %}{{ s.name }}{% endif %}</strong>
+      <span class="sponsor__text">{{ s.text }}</span>
+    </li>
+    {%- endfor -%}
+  </ul>
+  <section class="block mitspielen mitspielen--hell">
+    <h2>Partner werden</h2>
+    <p>Trikotwerbung, Bandenwerbung oder ein Matchball: Schreib uns, wir schicken dir unsere Pakete.</p>
+    <a class="knopf" href="mailto:{{ site.data.verein.email }}?subject=Sponsoring">E-Mail schreiben</a>
+  </section>
+</div>

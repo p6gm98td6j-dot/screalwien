@@ -1,0 +1,41 @@
+{%- comment -%} Aufruf: include tabelle.html liga=site.data.km kompakt=true {%- endcomment -%}
+{%- assign liga = include.liga -%}
+<div class="tabelle{% if include.kompakt %} tabelle--kompakt{% endif %}">
+  <table>
+    <caption>{{ liga.liga }} {{ liga.saison }}, {{ liga.stand }}</caption>
+    <thead>
+      <tr>
+        <th scope="col" class="z"><abbr title="Platz">Pl.</abbr></th>
+        <th scope="col" class="t">Verein</th>
+        <th scope="col" class="z"><abbr title="Spiele">Sp</abbr></th>
+        {% unless include.kompakt %}
+        <th scope="col" class="z weg"><abbr title="Siege">S</abbr></th>
+        <th scope="col" class="z weg"><abbr title="Unentschieden">U</abbr></th>
+        <th scope="col" class="z weg"><abbr title="Niederlagen">N</abbr></th>
+        <th scope="col" class="z weg">Tore</th>
+        {% endunless %}
+        <th scope="col" class="z"><abbr title="Tordifferenz">+/−</abbr></th>
+        <th scope="col" class="z"><abbr title="Punkte">Pkt.</abbr></th>
+      </tr>
+    </thead>
+    <tbody>
+      {%- for r in liga.tabelle -%}
+      {%- assign eigen = false -%}{%- if r.verein == "SC Real Wien" -%}{%- assign eigen = true -%}{%- endif -%}
+      {%- if include.kompakt and r.platz > 5 and eigen == false -%}{%- continue -%}{%- endif -%}
+      <tr{% if eigen %} class="eigen"{% endif %}>
+        <td class="z">{{ r.platz }}</td>
+        <th scope="row" class="t">{{ r.verein }}</th>
+        <td class="z">{{ r.sp }}</td>
+        {% unless include.kompakt %}
+        <td class="z weg">{{ r.s }}</td>
+        <td class="z weg">{{ r.u }}</td>
+        <td class="z weg">{{ r.n }}</td>
+        <td class="z weg">{{ r.tore }}:{{ r.gegentore }}</td>
+        {% endunless %}
+        <td class="z">{% if r.diff > 0 %}+{% endif %}{{ r.diff }}</td>
+        <td class="z pkt">{{ r.punkte }}</td>
+      </tr>
+      {%- endfor -%}
+    </tbody>
+  </table>
+</div>

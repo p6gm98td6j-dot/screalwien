@@ -1,0 +1,127 @@
+---
+layout: default
+title: SC Real Wien
+koerper: start
+---
+{%- assign km = site.data.km -%}
+<section class="buehne" data-buehne aria-label="SC Real Wien">
+  <div class="buehne__bild">
+    <img class="buehne__wappen" src="{{ '/assets/img/wappen-1024.png' | relative_url }}" alt="Wappen des SC Real Wien" width="829" height="1024" fetchpriority="high" data-wappen>
+    <div class="buehne__text">
+      <h1>SC Real Wien</h1>
+      <p>Seit 2024 auf dem Platz. Ein Verein, ein Wappen, vom Nachwuchs bis zur Kampfmannschaft.</p>
+    </div>
+    <p class="buehne__scroll" aria-hidden="true">Scrollen</p>
+  </div>
+</section>
+
+<section class="abschnitt abschnitt--termine" aria-labelledby="h-termine" data-termine>
+  <div class="huelle">
+    <div class="abschnitt__kopf">
+      <h2 id="h-termine">Nächste Spiele</h2>
+      <div class="termine__pfeile" hidden>
+        <button type="button" class="pfeil pfeil--zurueck" data-termine-schritt="-1"><span class="sr">Frühere Spiele</span></button>
+        <button type="button" class="pfeil" data-termine-schritt="1"><span class="sr">Spätere Spiele</span></button>
+      </div>
+    </div>
+    <ul class="termine__legende">
+      <li class="kenn kenn--kader">Kampfmannschaft und U23</li>
+      <li class="kenn kenn--nachwuchs">Nachwuchs</li>
+    </ul>
+  </div>
+  <ol class="termine__leiste" id="termine-liste" tabindex="0" aria-labelledby="h-termine">
+    {%- for g in site.data.km.testspiele -%}{% include termin.html g=g team="Kampfmannschaft" gruppe="kader" %}{%- endfor -%}
+    {%- for g in site.data.km.spiele -%}{%- if g.tore_heim == nil -%}{% include termin.html g=g team="Kampfmannschaft" gruppe="kader" %}{%- endif -%}{%- endfor -%}
+    {%- for g in site.data.reserve.testspiele -%}{% include termin.html g=g team="U23" gruppe="kader" %}{%- endfor -%}
+    {%- for g in site.data.reserve.spiele -%}{%- if g.tore_heim == nil -%}{% include termin.html g=g team="U23" gruppe="kader" %}{%- endif -%}{%- endfor -%}
+    {%- for t in site.data.nachwuchs.teams -%}
+      {%- for g in t.spiele -%}{%- if g.tore_heim == nil -%}{% include termin.html g=g team=t.name gruppe="nachwuchs" %}{%- endif -%}{%- endfor -%}
+    {%- endfor -%}
+  </ol>
+  <div class="huelle termine__fuss">
+    <button type="button" class="knopf knopf--rand" aria-expanded="false" aria-controls="termine-liste" data-termine-alle hidden>Alle Spiele anzeigen</button>
+    <a class="mehr" href="{{ '/spiele/' | relative_url }}">Tabellen und Ergebnisse</a>
+  </div>
+</section>
+
+<section class="abschnitt abschnitt--news" aria-labelledby="h-news">
+  <div class="huelle">
+    <div class="abschnitt__kopf">
+      <h2 id="h-news">Aktuelles</h2>
+      <a class="mehr" href="{{ '/news/' | relative_url }}">Alle News</a>
+    </div>
+    <div class="news-raster">
+      {%- comment -%} Groß erscheint der neueste Beitrag mit Foto, daneben die drei neuesten übrigen. {%- endcomment -%}
+      {%- assign aufmacher = site.posts | where_exp: "p", "p.bild" | first -%}
+      {% include news-karte.html post=aufmacher gross=true %}
+      {%- assign zahl = 0 -%}
+      {%- for post in site.posts -%}
+        {%- if post.url == aufmacher.url or zahl >= 3 -%}{%- continue -%}{%- endif -%}
+        {%- assign zahl = zahl | plus: 1 -%}
+        {% include news-karte.html post=post %}
+      {%- endfor -%}
+    </div>
+  </div>
+</section>
+
+<section class="abschnitt abschnitt--spiel" aria-labelledby="h-spiel">
+  <div class="huelle">
+    <div class="abschnitt__kopf">
+      <h2 id="h-spiel">Kampfmannschaft</h2>
+      <a class="mehr" href="{{ '/spiele/' | relative_url }}">Alle Spiele und Tabellen</a>
+    </div>
+    <div class="spieltag">
+      {%- assign gespielt = km.spiele | where_exp: "g", "g.tore_heim != nil" -%}
+      {%- assign offen = km.spiele | where_exp: "g", "g.tore_heim == nil" -%}
+      {%- assign letztes = gespielt | last -%}
+      {%- assign naechstes = offen | first -%}
+      <div class="spieltag__karte">
+        <h3>Letztes Spiel</h3>
+        <p class="spieltag__datum">{% include datum.html d=letztes.datum stil="lang" %}</p>
+        <p class="spieltag__paarung"><span>{{ letztes.heim }}</span><strong>{{ letztes.tore_heim }}:{{ letztes.tore_gast }}</strong><span>{{ letztes.gast }}</span></p>
+      </div>
+      <div class="spieltag__karte spieltag__karte--naechstes">
+        <h3>Nächstes Spiel</h3>
+        <p class="spieltag__datum">{% include datum.html d=naechstes.datum stil="lang" %}, {{ naechstes.zeit }} Uhr</p>
+        <p class="spieltag__paarung"><span>{{ naechstes.heim }}</span><strong>–</strong><span>{{ naechstes.gast }}</span></p>
+        <p class="spieltag__ort">{{ naechstes.ort }}</p>
+        <p class="countdown" data-countdown="{{ naechstes.datum }}T{{ naechstes.zeit }}:00" hidden></p>
+      </div>
+      <div class="spieltag__tabelle">
+        {% include tabelle.html liga=km kompakt=true %}
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="satz" data-satz aria-label="Über den Verein">
+  <p class="satz__text">Gegründet 2024 von Freunden, die mehr wollten als ein Hobby. Heute trainieren über vierzig Spieler zweimal pro Woche für ein Ziel: am Samstag gemeinsam gewinnen.</p>
+</section>
+
+<section class="teams" aria-label="Mannschaften">
+  <a class="teams__feld" href="{{ '/mannschaften/kampfmannschaft/' | relative_url }}">
+    <img src="{{ '/assets/img/kampfmannschaft-1200.jpg' | relative_url }}" alt="" loading="lazy" width="1200" height="800">
+    <span class="teams__text"><strong>Kampfmannschaft</strong><span>{{ km.liga }}, Platz {{ km.tabelle | where: "verein", "SC Real Wien" | map: "platz" | first }}</span></span>
+  </a>
+  <a class="teams__feld" href="{{ '/mannschaften/u23/' | relative_url }}">
+    <img src="{{ '/assets/img/reserve-1200.jpg' | relative_url }}" alt="" loading="lazy" width="1200" height="800">
+    <span class="teams__text"><strong>U23</strong><span>{{ site.data.reserve.liga }}, Platz {{ site.data.reserve.tabelle | where: "verein", "SC Real Wien" | map: "platz" | first }}</span></span>
+  </a>
+</section>
+
+<section class="abschnitt abschnitt--mitspielen" aria-labelledby="h-mit">
+  <div class="huelle mitspielen">
+    <h2 id="h-mit">Du willst mitspielen?</h2>
+    <p>Komm zu einem Probetraining, dienstags oder donnerstags um 19 Uhr. Schuhe mitnehmen, den Rest klären wir am Platz.</p>
+    <a class="knopf" href="{{ '/kontakt/#probetraining' | relative_url }}">Probetraining vereinbaren</a>
+  </div>
+</section>
+
+<section class="sponsorenleiste" aria-labelledby="h-spons">
+  <div class="huelle">
+    <h2 id="h-spons" class="sponsorenleiste__titel">Unsere Partner</h2>
+    <ul>
+      {%- for s in site.data.sponsoren -%}<li>{{ s.name }}</li>{%- endfor -%}
+    </ul>
+  </div>
+</section>

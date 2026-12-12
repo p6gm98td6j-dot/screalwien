@@ -1,0 +1,58 @@
+<a class="skip" href="#inhalt">Zum Inhalt springen</a>
+{%- if site.beispieldaten %}
+<p class="hinweis">Vorschau mit Beispieldaten: Namen, Ergebnisse und Termine sind erfunden.</p>
+{%- endif %}
+<header class="band" id="band">
+  <div class="band__leiste">
+    <a class="band__wappen" href="{{ '/' | relative_url }}" aria-label="SC Real Wien, zur Startseite">
+      <img src="{{ '/assets/img/wappen-256.png' | relative_url }}" alt="" width="206" height="256" data-band-wappen>
+    </a>
+    <a class="band__name" href="{{ '/' | relative_url }}">SC Real Wien</a>
+
+    <nav class="menue" id="menue" aria-label="Hauptmenü">
+      <ul class="menue__liste">
+        <li><a class="menue__link" href="{{ '/news/' | relative_url }}" {% if page.url contains '/news/' %}aria-current="page"{% endif %}>News</a></li>
+        <li class="menue__gruppe">
+          <button class="menue__link" type="button" aria-expanded="false" aria-controls="paneel-teams">Mannschaften</button>
+          <div class="paneel" id="paneel-teams">
+            <div class="paneel__innen">
+              <a class="paneel__bild" href="{{ '/mannschaften/kampfmannschaft/' | relative_url }}">
+                <img src="{{ '/assets/img/kampfmannschaft-1200.jpg' | relative_url }}" alt="" loading="lazy" width="1200" height="800">
+                <span><strong>Kampfmannschaft</strong> 1. Klasse B</span>
+              </a>
+              <a class="paneel__bild" href="{{ '/mannschaften/u23/' | relative_url }}">
+                <img src="{{ '/assets/img/reserve-1200.jpg' | relative_url }}" alt="" loading="lazy" width="1200" height="800">
+                <span><strong>U23</strong> 1. Klasse B U23</span>
+              </a>
+              <ul class="paneel__links">
+                <li><a href="{{ '/mannschaften/kampfmannschaft/#kader' | relative_url }}">Kader Kampfmannschaft</a></li>
+                <li><a href="{{ '/mannschaften/u23/#kader' | relative_url }}">Kader U23</a></li>
+                <li><a href="{{ '/verein/#training' | relative_url }}">Trainingszeiten</a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+        <li><a class="menue__link" href="{{ '/spiele/' | relative_url }}" {% if page.url == '/spiele/' %}aria-current="page"{% endif %}>Spiele &amp; Tabellen</a></li>
+        <li class="menue__gruppe">
+          <button class="menue__link" type="button" aria-expanded="false" aria-controls="paneel-verein">Verein</button>
+          <div class="paneel" id="paneel-verein">
+            <div class="paneel__innen paneel__innen--text">
+              <ul class="paneel__gross">
+                <li><a href="{{ '/verein/' | relative_url }}">Über uns<span>Wie alles 2024 begann</span></a></li>
+                <li><a href="{{ '/sponsoren/' | relative_url }}">Sponsoren<span>Wer uns unterstützt</span></a></li>
+                <li><a href="{{ '/kontakt/' | relative_url }}">Kontakt<span>Platz, Anfahrt, E-Mail</span></a></li>
+                <li><a href="{{ '/kontakt/#probetraining' | relative_url }}">Mitspielen<span>Probetraining vereinbaren</span></a></li>
+              </ul>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </nav>
+
+    <a class="band__aktion" href="{{ '/kontakt/#probetraining' | relative_url }}">Probetraining</a>
+    <button class="band__schalter" type="button" aria-expanded="false" aria-controls="menue">
+      <span class="band__striche" aria-hidden="true"></span><span class="sr">Menü</span>
+    </button>
+  </div>
+  <div class="band__spiel" data-naechstes-spiel hidden></div>
+</header>

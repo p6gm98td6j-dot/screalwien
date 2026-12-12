@@ -1,0 +1,37 @@
+# BEISPIELDATEN – bitte durch echte Vereinsdaten ersetzen.
+name: SC Real Wien
+gruendung: 2024
+zvr: "123456789"
+adresse: Beispielgasse 12, 1100 Wien
+platz:
+  name: Sportanlage Beispielgasse
+  adresse: Beispielgasse 12, 1100 Wien
+  belag: Kunstrasen
+  anfahrt: U1 bis Reumannplatz, dann 8 Minuten zu Fuß
+email: office@screalwien.example
+telefon: "+43 660 000 00 00"
+instagram: https://www.instagram.com/
+facebook: https://www.facebook.com/
+oefb_km: https://vereine.oefb.at/Screalwien/Mannschaften/Saison-2026-27/KM/Tabellen
+oefb_reserve: https://vereine.oefb.at/Screalwien/Mannschaften/Saison-2026-27/Res/Tabellen
+training:
+  - tag: Dienstag
+    zeit: 19:00–20:30
+    wer: Kampfmannschaft und U23
+  - tag: Donnerstag
+    zeit: 19:00–20:30
+    wer: Kampfmannschaft und U23
+  - tag: Freitag
+    zeit: 18:30–19:30
+    wer: Abschlusstraining Kampfmannschaft
+vorstand:
+  - funktion: Obmann
+    name: Michael Hofbauer
+  - funktion: Obmann-Stellvertreter
+    name: Daniel Kovač
+  - funktion: Kassier
+    name: Thomas Lechner
+  - funktion: Schriftführerin
+    name: Julia Wimmer
+  - funktion: Sportlicher Leiter
+    name: Patrick Steiner

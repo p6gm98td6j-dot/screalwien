@@ -1,0 +1,26 @@
+{%- comment -%} Aufruf: include spiele.html liga=site.data.km art="gespielt|offen" {%- endcomment -%}
+<ol class="spiele">
+{%- for g in include.liga.spiele -%}
+  {%- if include.art == "gespielt" and g.tore_heim == nil -%}{%- continue -%}{%- endif -%}
+  {%- if include.art == "offen" and g.tore_heim != nil -%}{%- continue -%}{%- endif -%}
+  {%- assign heim = false -%}{%- if g.heim == "SC Real Wien" -%}{%- assign heim = true -%}{%- endif -%}
+  {%- assign wertung = "" -%}
+  {%- if g.tore_heim != nil -%}
+    {%- if heim -%}{%- assign wir = g.tore_heim -%}{%- assign die = g.tore_gast -%}{%- else -%}{%- assign wir = g.tore_gast -%}{%- assign die = g.tore_heim -%}{%- endif -%}
+    {%- if wir > die -%}{%- assign wertung = "s" -%}{%- elsif wir == die -%}{%- assign wertung = "u" -%}{%- else -%}{%- assign wertung = "n" -%}{%- endif -%}
+  {%- endif -%}
+  <li class="spiel{% if wertung != '' %} spiel--{{ wertung }}{% endif %}">
+    <span class="spiel__datum"><time datetime="{{ g.datum }}">{% include datum.html d=g.datum %}</time><span class="spiel__runde">{{ g.runde }}. Runde, {% if heim %}Heimspiel{% else %}Auswärts{% endif %}</span></span>
+    <span class="spiel__heim{% if heim %} wir{% endif %}">{{ g.heim }}</span>
+    <span class="spiel__mitte">
+      {%- if g.tore_heim != nil -%}
+      <span class="spiel__stand">{{ g.tore_heim }}:{{ g.tore_gast }}</span>
+      <span class="sr">{% case wertung %}{% when "s" %}Sieg{% when "u" %}Unentschieden{% else %}Niederlage{% endcase %}</span>
+      {%- else -%}
+      <span class="spiel__zeit">{{ g.zeit }}</span>
+      {%- endif -%}
+    </span>
+    <span class="spiel__gast{% unless heim %} wir{% endunless %}">{{ g.gast }}</span>
+  </li>
+{%- endfor -%}
+</ol>

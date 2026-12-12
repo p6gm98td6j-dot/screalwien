@@ -1,0 +1,12 @@
+---
+layout: default
+---
+<article class="seite">
+  <header class="seite__kopf">
+    <h1>{{ page.title }}</h1>
+    {% if page.kurz %}<p class="seite__lead">{{ page.kurz }}</p>{% endif %}
+  </header>
+  <div class="text">
+    {{ content }}
+  </div>
+</article>

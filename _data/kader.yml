@@ -1,0 +1,59 @@
+# BEISPIELDATEN – Namen, Nummern und Positionen bitte durch den echten Kader ersetzen.
+# position: Tor, Abwehr, Mittelfeld oder Sturm
+km:
+  trainer:
+    - rolle: Trainer
+      name: Robert Fuchs
+    - rolle: Co-Trainer
+      name: Stefan Berger
+    - rolle: Tormanntrainer
+      name: Harald Pichler
+    - rolle: Betreuer
+      name: Werner Gruber
+  spieler:
+    - { nr: 1, name: Lukas Brandstätter, position: Tor }
+    - { nr: 21, name: Florian Moser, position: Tor }
+    - { nr: 2, name: Elias Huber, position: Abwehr }
+    - { nr: 3, name: Marko Petrović, position: Abwehr }
+    - { nr: 4, name: Jonas Riegler, position: Abwehr }
+    - { nr: 5, name: David Aigner, position: Abwehr }
+    - { nr: 13, name: Ahmet Yılmaz, position: Abwehr }
+    - { nr: 15, name: Simon Haas, position: Abwehr }
+    - { nr: 22, name: Tobias Wagner, position: Abwehr }
+    - { nr: 6, name: Niklas Bauer, position: Mittelfeld }
+    - { nr: 8, name: Fabian Schwarz, position: Mittelfeld }
+    - { nr: 10, name: Luka Novak, position: Mittelfeld }
+    - { nr: 14, name: Benjamin Eder, position: Mittelfeld }
+    - { nr: 16, name: Raphael Koller, position: Mittelfeld }
+    - { nr: 18, name: Samuel Mayr, position: Mittelfeld }
+    - { nr: 20, name: Emir Hadžić, position: Mittelfeld }
+    - { nr: 23, name: Paul Leitner, position: Mittelfeld }
+    - { nr: 7, name: Kevin Hofer, position: Sturm }
+    - { nr: 9, name: Dominik Weiß, position: Sturm }
+    - { nr: 11, name: Jan Kowalski, position: Sturm }
+    - { nr: 17, name: Mario Lang, position: Sturm }
+    - { nr: 19, name: Noah Strobl, position: Sturm }
+reserve:
+  trainer:
+    - rolle: Trainer
+      name: Christian Holzer
+    - rolle: Betreuer
+      name: Manfred Steindl
+  spieler:
+    - { nr: 1, name: Alexander Reiter, position: Tor }
+    - { nr: 12, name: Matthias Fink, position: Tor }
+    - { nr: 2, name: Leon Auer, position: Abwehr }
+    - { nr: 3, name: Philipp Brunner, position: Abwehr }
+    - { nr: 4, name: Ivan Marić, position: Abwehr }
+    - { nr: 5, name: Sebastian Kraus, position: Abwehr }
+    - { nr: 14, name: Oliver Seidl, position: Abwehr }
+    - { nr: 6, name: Moritz Ecker, position: Mittelfeld }
+    - { nr: 8, name: Jakob Winter, position: Mittelfeld }
+    - { nr: 10, name: Can Demir, position: Mittelfeld }
+    - { nr: 16, name: Felix Hauser, position: Mittelfeld }
+    - { nr: 18, name: Martin Lindner, position: Mittelfeld }
+    - { nr: 20, name: Andrej Horvat, position: Mittelfeld }
+    - { nr: 7, name: Julian Pfeiffer, position: Sturm }
+    - { nr: 9, name: Marcel Ziegler, position: Sturm }
+    - { nr: 11, name: Erik Holzinger, position: Sturm }
+    - { nr: 17, name: Thomas Kern, position: Sturm }

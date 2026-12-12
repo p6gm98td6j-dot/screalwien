@@ -1,0 +1,33 @@
+# Grundeinstellungen der Webseite des SC Real Wien
+title: SC Real Wien
+description: Fußballverein aus Wien, gegründet 2024. Kampfmannschaft und U23 in der 1. Klasse B.
+lang: de
+
+# Wenn die Seite unter https://BENUTZERNAME.github.io/sc-real-wien/ läuft, bleibt baseurl "/sc-real-wien".
+# Mit eigener Domain (z. B. www.screalwien.at) wird baseurl zu "" (leer).
+url: ""
+baseurl: "/sc-real-wien"
+
+timezone: Europe/Vienna
+permalink: /news/:year/:month/:day/:title/
+
+# true = zeigt einen Hinweis, dass die Inhalte noch Beispieldaten sind. Vor dem Livegang auf false setzen.
+beispieldaten: true
+
+markdown: kramdown
+kramdown:
+  input: GFM
+
+defaults:
+  - scope: { path: "", type: posts }
+    values: { layout: post }
+  - scope: { path: "" }
+    values: { layout: page }
+
+exclude:
+  - README.md
+  - ANLEITUNG-GITHUB.md
+  - Gemfile
+  - Gemfile.lock
+  - vendor
+  - .pages.yml

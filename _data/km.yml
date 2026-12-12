@@ -1,0 +1,399 @@
+# BEISPIELDATEN – vor dem Livegang durch echte Daten von oefb.at / wfv.at ersetzen.
+# Tabelle: nach jeder Runde die Werte aus der offiziellen Tabelle übernehmen.
+# Spiele: nach dem Spiel tore_heim und tore_gast eintragen (null = noch nicht gespielt).
+liga: "1. Klasse B"
+saison: "2026/27"
+stand: "nach der 13. Runde"
+tabelle:
+  - verein: "FC Alte Donau"
+    sp: 13
+    s: 9
+    u: 2
+    n: 2
+    tore: 28
+    gegentore: 18
+    punkte: 29
+    diff: 10
+    platz: 1
+  - verein: "SC Real Wien"
+    sp: 13
+    s: 8
+    u: 3
+    n: 2
+    tore: 23
+    gegentore: 11
+    punkte: 27
+    diff: 12
+    platz: 2
+  - verein: "SV Donaukanal"
+    sp: 13
+    s: 7
+    u: 3
+    n: 3
+    tore: 25
+    gegentore: 12
+    punkte: 24
+    diff: 13
+    platz: 3
+  - verein: "ESV Westbahn"
+    sp: 13
+    s: 6
+    u: 3
+    n: 4
+    tore: 25
+    gegentore: 16
+    punkte: 21
+    diff: 9
+    platz: 4
+  - verein: "SC Wienfluss"
+    sp: 13
+    s: 6
+    u: 2
+    n: 5
+    tore: 23
+    gegentore: 16
+    punkte: 20
+    diff: 7
+    platz: 5
+  - verein: "Kaisermühlen United"
+    sp: 13
+    s: 5
+    u: 5
+    n: 3
+    tore: 19
+    gegentore: 14
+    punkte: 20
+    diff: 5
+    platz: 6
+  - verein: "SV Steinhof"
+    sp: 13
+    s: 6
+    u: 2
+    n: 5
+    tore: 21
+    gegentore: 22
+    punkte: 20
+    diff: -1
+    platz: 7
+  - verein: "1. FC Ottakring Nord"
+    sp: 13
+    s: 4
+    u: 4
+    n: 5
+    tore: 19
+    gegentore: 19
+    punkte: 16
+    diff: 0
+    platz: 8
+  - verein: "Union Kahlenberg"
+    sp: 13
+    s: 4
+    u: 3
+    n: 6
+    tore: 16
+    gegentore: 21
+    punkte: 15
+    diff: -5
+    platz: 9
+  - verein: "FC Praterstern"
+    sp: 13
+    s: 4
+    u: 3
+    n: 6
+    tore: 15
+    gegentore: 20
+    punkte: 15
+    diff: -5
+    platz: 10
+  - verein: "ASV Lobau"
+    sp: 13
+    s: 4
+    u: 2
+    n: 7
+    tore: 14
+    gegentore: 26
+    punkte: 14
+    diff: -12
+    platz: 11
+  - verein: "SK Simmering Ost"
+    sp: 13
+    s: 3
+    u: 4
+    n: 6
+    tore: 11
+    gegentore: 19
+    punkte: 13
+    diff: -8
+    platz: 12
+  - verein: "FC Gürtel 05"
+    sp: 13
+    s: 2
+    u: 5
+    n: 6
+    tore: 11
+    gegentore: 20
+    punkte: 11
+    diff: -9
+    platz: 13
+  - verein: "FC Laaer Berg"
+    sp: 13
+    s: 0
+    u: 5
+    n: 8
+    tore: 11
+    gegentore: 27
+    punkte: 5
+    diff: -16
+    platz: 14
+spiele:
+  - runde: 1
+    datum: "2026-08-22"
+    zeit: "16:00"
+    heim: "SC Real Wien"
+    gast: "FC Alte Donau"
+    tore_heim: 1
+    tore_gast: 4
+    ort: "Sportanlage Beispielgasse"
+  - runde: 2
+    datum: "2026-08-29"
+    zeit: "16:00"
+    heim: "SK Simmering Ost"
+    gast: "SC Real Wien"
+    tore_heim: 0
+    tore_gast: 3
+    ort: "Sportplatz SK Simmering Ost"
+  - runde: 3
+    datum: "2026-09-05"
+    zeit: "16:00"
+    heim: "SC Real Wien"
+    gast: "Kaisermühlen United"
+    tore_heim: 3
+    tore_gast: 1
+    ort: "Sportanlage Beispielgasse"
+  - runde: 4
+    datum: "2026-09-12"
+    zeit: "16:00"
+    heim: "FC Gürtel 05"
+    gast: "SC Real Wien"
+    tore_heim: 0
+    tore_gast: 2
+    ort: "Sportplatz FC Gürtel 05"
+  - runde: 5
+    datum: "2026-09-19"
+    zeit: "16:00"
+    heim: "SC Real Wien"
+    gast: "ESV Westbahn"
+    tore_heim: 1
+    tore_gast: 0
+    ort: "Sportanlage Beispielgasse"
+  - runde: 6
+    datum: "2026-09-26"
+    zeit: "16:00"
+    heim: "1. FC Ottakring Nord"
+    gast: "SC Real Wien"
+    tore_heim: 3
+    tore_gast: 2
+    ort: "Sportplatz 1. FC Ottakring Nord"
+  - runde: 7
+    datum: "2026-10-03"
+    zeit: "16:00"
+    heim: "SC Real Wien"
+    gast: "SV Steinhof"
+    tore_heim: 4
+    tore_gast: 1
+    ort: "Sportanlage Beispielgasse"
+  - runde: 8
+    datum: "2026-10-10"
+    zeit: "16:00"
+    heim: "FC Laaer Berg"
+    gast: "SC Real Wien"
+    tore_heim: 0
+    tore_gast: 1
+    ort: "Sportplatz FC Laaer Berg"
+  - runde: 9
+    datum: "2026-10-17"
+    zeit: "16:00"
+    heim: "SC Real Wien"
+    gast: "SC Wienfluss"
+    tore_heim: 2
+    tore_gast: 1
+    ort: "Sportanlage Beispielgasse"
+  - runde: 10
+    datum: "2026-10-24"
+    zeit: "16:00"
+    heim: "Union Kahlenberg"
+    gast: "SC Real Wien"
+    tore_heim: 0
+    tore_gast: 0
+    ort: "Sportplatz Union Kahlenberg"
+  - runde: 11
+    datum: "2026-10-31"
+    zeit: "16:00"
+    heim: "SC Real Wien"
+    gast: "ASV Lobau"
+    tore_heim: 3
+    tore_gast: 0
+    ort: "Sportanlage Beispielgasse"
+  - runde: 12
+    datum: "2026-11-07"
+    zeit: "16:00"
+    heim: "SV Donaukanal"
+    gast: "SC Real Wien"
+    tore_heim: 1
+    tore_gast: 1
+    ort: "Sportplatz SV Donaukanal"
+  - runde: 13
+    datum: "2026-11-14"
+    zeit: "16:00"
+    heim: "SC Real Wien"
+    gast: "FC Praterstern"
+    tore_heim: 0
+    tore_gast: 0
+    ort: "Sportanlage Beispielgasse"
+  - runde: 14
+    datum: "2027-03-13"
+    zeit: "16:00"
+    heim: "FC Alte Donau"
+    gast: "SC Real Wien"
+    tore_heim: null
+    tore_gast: null
+    ort: "Sportplatz FC Alte Donau"
+  - runde: 15
+    datum: "2027-03-20"
+    zeit: "16:00"
+    heim: "SC Real Wien"
+    gast: "SK Simmering Ost"
+    tore_heim: null
+    tore_gast: null
+    ort: "Sportanlage Beispielgasse"
+  - runde: 16
+    datum: "2027-03-27"
+    zeit: "16:00"
+    heim: "Kaisermühlen United"
+    gast: "SC Real Wien"
+    tore_heim: null
+    tore_gast: null
+    ort: "Sportplatz Kaisermühlen United"
+  - runde: 17
+    datum: "2027-04-03"
+    zeit: "16:00"
+    heim: "SC Real Wien"
+    gast: "FC Gürtel 05"
+    tore_heim: null
+    tore_gast: null
+    ort: "Sportanlage Beispielgasse"
+  - runde: 18
+    datum: "2027-04-10"
+    zeit: "16:00"
+    heim: "ESV Westbahn"
+    gast: "SC Real Wien"
+    tore_heim: null
+    tore_gast: null
+    ort: "Sportplatz ESV Westbahn"
+  - runde: 19
+    datum: "2027-04-17"
+    zeit: "16:00"
+    heim: "SC Real Wien"
+    gast: "1. FC Ottakring Nord"
+    tore_heim: null
+    tore_gast: null
+    ort: "Sportanlage Beispielgasse"
+  - runde: 20
+    datum: "2027-04-24"
+    zeit: "16:00"
+    heim: "SV Steinhof"
+    gast: "SC Real Wien"
+    tore_heim: null
+    tore_gast: null
+    ort: "Sportplatz SV Steinhof"
+  - runde: 21
+    datum: "2027-05-01"
+    zeit: "16:00"
+    heim: "SC Real Wien"
+    gast: "FC Laaer Berg"
+    tore_heim: null
+    tore_gast: null
+    ort: "Sportanlage Beispielgasse"
+  - runde: 22
+    datum: "2027-05-08"
+    zeit: "16:00"
+    heim: "SC Wienfluss"
+    gast: "SC Real Wien"
+    tore_heim: null
+    tore_gast: null
+    ort: "Sportplatz SC Wienfluss"
+  - runde: 23
+    datum: "2027-05-15"
+    zeit: "16:00"
+    heim: "SC Real Wien"
+    gast: "Union Kahlenberg"
+    tore_heim: null
+    tore_gast: null
+    ort: "Sportanlage Beispielgasse"
+  - runde: 24
+    datum: "2027-05-22"
+    zeit: "16:00"
+    heim: "ASV Lobau"
+    gast: "SC Real Wien"
+    tore_heim: null
+    tore_gast: null
+    ort: "Sportplatz ASV Lobau"
+  - runde: 25
+    datum: "2027-05-29"
+    zeit: "16:00"
+    heim: "SC Real Wien"
+    gast: "SV Donaukanal"
+    tore_heim: null
+    tore_gast: null
+    ort: "Sportanlage Beispielgasse"
+  - runde: 26
+    datum: "2027-06-05"
+    zeit: "16:00"
+    heim: "FC Praterstern"
+    gast: "SC Real Wien"
+    tore_heim: null
+    tore_gast: null
+    ort: "Sportplatz FC Praterstern"
+
+# Vorbereitung: Testspiele und Turniere außerhalb der Meisterschaft.
+# Bei Turnieren steht statt heim/gast der Name des Turniers (turnier).
+testspiele:
+  - datum: "2027-01-16"
+    zeit: "10:00"
+    bewerb: "Hallenturnier"
+    turnier: "Wiener Hallencup, Vorrunde"
+    tore_heim: null
+    tore_gast: null
+    ort: "Sporthalle Nord"
+  - datum: "2027-01-30"
+    zeit: "18:00"
+    bewerb: "Testspiel"
+    heim: "SC Real Wien"
+    gast: "SV Marchfeld Nord"
+    tore_heim: null
+    tore_gast: null
+    ort: "Kunstrasen Beispielgasse"
+  - datum: "2027-02-06"
+    zeit: "17:00"
+    bewerb: "Testspiel"
+    heim: "ASK Leopoldsau"
+    gast: "SC Real Wien"
+    tore_heim: null
+    tore_gast: null
+    ort: "Sportplatz ASK Leopoldsau"
+  - datum: "2027-02-20"
+    zeit: "18:00"
+    bewerb: "Testspiel"
+    heim: "SC Real Wien"
+    gast: "FC Bisamberg Süd"
+    tore_heim: null
+    tore_gast: null
+    ort: "Kunstrasen Beispielgasse"
+  - datum: "2027-02-27"
+    zeit: "15:00"
+    bewerb: "Testspiel"
+    heim: "SV Mühlschüttel"
+    gast: "SC Real Wien"
+    tore_heim: null
+    tore_gast: null
+    ort: "Sportplatz SV Mühlschüttel"

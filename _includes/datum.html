@@ -1,0 +1,10 @@
+{%- comment -%} Deutsches Datum. Aufruf: include datum.html d=DATUM stil="kurz|lang|tag" {%- endcomment -%}
+{%- assign _m = "Jänner,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember" | split: "," -%}
+{%- assign _wk = "Mo,Di,Mi,Do,Fr,Sa,So" | split: "," -%}
+{%- assign _wl = "Montag,Dienstag,Mittwoch,Donnerstag,Freitag,Samstag,Sonntag" | split: "," -%}
+{%- assign _mi = include.d | date: "%-m" | minus: 1 -%}
+{%- assign _wi = include.d | date: "%u" | minus: 1 -%}
+{%- assign _tag = include.d | date: "%-d" -%}
+{%- if include.stil == "lang" -%}{{ _wl[_wi] }}, {{ _tag }}. {{ _m[_mi] }} {{ include.d | date: "%Y" }}
+{%- elsif include.stil == "tag" -%}{{ _tag }}. {{ _m[_mi] }} {{ include.d | date: "%Y" }}
+{%- else -%}{{ _wk[_wi] }}, {{ _tag }}. {{ _m[_mi] }}{%- endif -%}

@@ -1,0 +1,28 @@
+<footer class="fuss">
+  <div class="fuss__innen">
+    <div class="fuss__verein">
+      <img src="{{ '/assets/img/wappen-256.png' | relative_url }}" alt="" width="82" height="102" loading="lazy">
+      <p><strong>SC Real Wien</strong><br>{{ site.data.verein.adresse }}<br>
+      <a href="mailto:{{ site.data.verein.email }}">{{ site.data.verein.email }}</a></p>
+    </div>
+    <nav class="fuss__links" aria-label="Fußzeile">
+      <ul>
+        <li><a href="{{ '/news/' | relative_url }}">News</a></li>
+        <li><a href="{{ '/spiele/' | relative_url }}">Spiele &amp; Tabellen</a></li>
+        <li><a href="{{ '/mannschaften/kampfmannschaft/' | relative_url }}">Kampfmannschaft</a></li>
+        <li><a href="{{ '/mannschaften/u23/' | relative_url }}">U23</a></li>
+      </ul>
+      <ul>
+        <li><a href="{{ '/verein/' | relative_url }}">Über uns</a></li>
+        <li><a href="{{ '/sponsoren/' | relative_url }}">Sponsoren</a></li>
+        <li><a href="{{ '/kontakt/' | relative_url }}">Kontakt</a></li>
+        <li><a href="{{ site.data.verein.instagram }}" rel="noopener">Instagram</a></li>
+      </ul>
+      <ul>
+        <li><a href="{{ '/impressum/' | relative_url }}">Impressum</a></li>
+        <li><a href="{{ '/datenschutz/' | relative_url }}">Datenschutz</a></li>
+      </ul>
+    </nav>
+  </div>
+  <p class="fuss__klein">© {{ site.time | date: "%Y" }} SC Real Wien, ZVR {{ site.data.verein.zvr }}</p>
+</footer>
