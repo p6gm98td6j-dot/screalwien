@@ -19,27 +19,34 @@ koerper: start
   <div class="huelle">
     <div class="abschnitt__kopf">
       <h2 id="h-termine">Nächste Spiele</h2>
-      <div class="termine__pfeile" hidden>
-        <button type="button" class="pfeil pfeil--zurueck" data-termine-schritt="-1"><span class="sr">Frühere Spiele</span></button>
-        <button type="button" class="pfeil" data-termine-schritt="1"><span class="sr">Spätere Spiele</span></button>
+      <div class="leiste-pfeile" data-pfeile-fuer="termine-liste" hidden>
+        <button type="button" class="pfeil pfeil--zurueck" data-schritt="-1"><span class="sr">Frühere Spiele</span></button>
+        <button type="button" class="pfeil" data-schritt="1"><span class="sr">Spätere Spiele</span></button>
       </div>
     </div>
-    <ul class="termine__legende">
-      <li class="kenn kenn--kader">Kampfmannschaft und U23</li>
-      <li class="kenn kenn--nachwuchs">Nachwuchs</li>
-    </ul>
+    <div class="filter filter--termine" role="group" aria-label="Spiele nach Mannschaft filtern" data-termine-filter hidden>
+      <button type="button" aria-pressed="true" data-wert="alle">Alle</button>
+      <button type="button" aria-pressed="false" data-wert="Kampfmannschaft">Kampfmannschaft</button>
+      <button type="button" aria-pressed="false" data-wert="U23">U23</button>
+      {%- for t in site.data.nachwuchs.teams %}
+      <button type="button" aria-pressed="false" data-wert="{{ t.name }}">{{ t.name }}</button>
+      {%- endfor %}
+    </div>
   </div>
-  <ol class="termine__leiste" id="termine-liste" tabindex="0" aria-labelledby="h-termine">
+  <ol class="querleiste termine__leiste" id="termine-liste" tabindex="0" aria-labelledby="h-termine">
     {%- for g in site.data.km.testspiele -%}{% include termin.html g=g team="Kampfmannschaft" gruppe="kader" %}{%- endfor -%}
     {%- for g in site.data.km.spiele -%}{%- if g.tore_heim == nil -%}{% include termin.html g=g team="Kampfmannschaft" gruppe="kader" %}{%- endif -%}{%- endfor -%}
     {%- for g in site.data.reserve.testspiele -%}{% include termin.html g=g team="U23" gruppe="kader" %}{%- endfor -%}
     {%- for g in site.data.reserve.spiele -%}{%- if g.tore_heim == nil -%}{% include termin.html g=g team="U23" gruppe="kader" %}{%- endif -%}{%- endfor -%}
     {%- for t in site.data.nachwuchs.teams -%}
       {%- for g in t.spiele -%}{%- if g.tore_heim == nil -%}{% include termin.html g=g team=t.name gruppe="nachwuchs" %}{%- endif -%}{%- endfor -%}
-    {%- endfor -%}
+    {%- endfor %}
+    <li class="termin-mehr" data-termine-mehr hidden>
+      <button type="button" aria-controls="termine-liste" aria-expanded="false"><span class="termin-mehr__titel">Alle Spiele anzeigen</span><span class="termin-mehr__zahl"></span></button>
+    </li>
   </ol>
+  <p class="huelle termine__leer" data-termine-leer hidden>Für diese Mannschaft sind derzeit keine Spiele angesetzt.</p>
   <div class="huelle termine__fuss">
-    <button type="button" class="knopf knopf--rand" aria-expanded="false" aria-controls="termine-liste" data-termine-alle hidden>Alle Spiele anzeigen</button>
     <a class="mehr" href="{{ '/spiele/' | relative_url }}">Tabellen und Ergebnisse</a>
   </div>
 </section>
@@ -50,52 +57,12 @@ koerper: start
       <h2 id="h-news">Aktuelles</h2>
       <a class="mehr" href="{{ '/news/' | relative_url }}">Alle News</a>
     </div>
-    <div class="news-raster">
-      {%- comment -%} Groß erscheint der neueste Beitrag mit Foto, daneben die drei neuesten übrigen. {%- endcomment -%}
-      {%- assign aufmacher = site.posts | where_exp: "p", "p.bild" | first -%}
-      {% include news-karte.html post=aufmacher gross=true %}
-      {%- assign zahl = 0 -%}
-      {%- for post in site.posts -%}
-        {%- if post.url == aufmacher.url or zahl >= 3 -%}{%- continue -%}{%- endif -%}
-        {%- assign zahl = zahl | plus: 1 -%}
-        {% include news-karte.html post=post %}
-      {%- endfor -%}
-    </div>
   </div>
-</section>
-
-<section class="abschnitt abschnitt--spiel" aria-labelledby="h-spiel">
-  <div class="huelle">
-    <div class="abschnitt__kopf">
-      <h2 id="h-spiel">Kampfmannschaft</h2>
-      <a class="mehr" href="{{ '/spiele/' | relative_url }}">Alle Spiele und Tabellen</a>
-    </div>
-    <div class="spieltag">
-      {%- assign gespielt = km.spiele | where_exp: "g", "g.tore_heim != nil" -%}
-      {%- assign offen = km.spiele | where_exp: "g", "g.tore_heim == nil" -%}
-      {%- assign letztes = gespielt | last -%}
-      {%- assign naechstes = offen | first -%}
-      <div class="spieltag__karte">
-        <h3>Letztes Spiel</h3>
-        <p class="spieltag__datum">{% include datum.html d=letztes.datum stil="lang" %}</p>
-        <p class="spieltag__paarung"><span>{{ letztes.heim }}</span><strong>{{ letztes.tore_heim }}:{{ letztes.tore_gast }}</strong><span>{{ letztes.gast }}</span></p>
-      </div>
-      <div class="spieltag__karte spieltag__karte--naechstes">
-        <h3>Nächstes Spiel</h3>
-        <p class="spieltag__datum">{% include datum.html d=naechstes.datum stil="lang" %}, {{ naechstes.zeit }} Uhr</p>
-        <p class="spieltag__paarung"><span>{{ naechstes.heim }}</span><strong>–</strong><span>{{ naechstes.gast }}</span></p>
-        <p class="spieltag__ort">{{ naechstes.ort }}</p>
-        <p class="countdown" data-countdown="{{ naechstes.datum }}T{{ naechstes.zeit }}:00" hidden></p>
-      </div>
-      <div class="spieltag__tabelle">
-        {% include tabelle.html liga=km kompakt=true %}
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="satz" data-satz aria-label="Über den Verein">
-  <p class="satz__text">Gegründet 2024 von Freunden, die mehr wollten als ein Hobby. Heute trainieren über vierzig Spieler zweimal pro Woche für ein Ziel: am Samstag gemeinsam gewinnen.</p>
+  <ol class="querleiste news-leiste" aria-labelledby="h-news">
+    {%- for post in site.posts limit: 3 %}
+    <li>{% include news-karte.html post=post text=true %}</li>
+    {%- endfor %}
+  </ol>
 </section>
 
 <section class="teams" aria-label="Mannschaften">

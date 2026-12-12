@@ -1,0 +1,306 @@
+/* SC Real Wien – Verhalten der Seite. Läuft ohne Bibliotheken. */
+(function () {
+  'use strict';
+
+  var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)');
+  var schmal = window.matchMedia('(max-width: 860px)');
+  var klemm = function (v, a, b) { return Math.min(b, Math.max(a, v)); };
+
+  /* ---------- Menüband ---------- */
+  var band = document.getElementById('band');
+  var menue = document.getElementById('menue');
+  var schalter = document.querySelector('.band__schalter');
+  var gruppen = Array.prototype.slice.call(document.querySelectorAll('.menue__gruppe'));
+
+  function schliesseGruppen(ausser) {
+    gruppen.forEach(function (g) {
+      if (g === ausser) return;
+      g.classList.remove('offen');
+      g.querySelector('button').setAttribute('aria-expanded', 'false');
+    });
+    merkeOffen();
+  }
+  function setzeGruppe(g, offen) {
+    if (offen) schliesseGruppen(g);
+    g.classList.toggle('offen', offen);
+    g.querySelector('button').setAttribute('aria-expanded', String(offen));
+    merkeOffen();
+  }
+  // Solange ein Paneel offen ist, liegt das fliegende Wappen der Startseite darunter.
+  function merkeOffen() {
+    document.body.classList.toggle('paneel-offen', gruppen.some(function (x) { return x.classList.contains('offen'); }));
+  }
+
+  gruppen.forEach(function (g) {
+    var knopf = g.querySelector('button');
+    var timer;
+    knopf.addEventListener('click', function () {
+      setzeGruppe(g, knopf.getAttribute('aria-expanded') !== 'true');
+    });
+    // Am Desktop öffnet das Paneel auch beim Darüberfahren, wie bei großen Vereinsseiten.
+    g.addEventListener('pointerenter', function (e) {
+      if (e.pointerType !== 'mouse' || schmal.matches) return;
+      clearTimeout(timer);
+      timer = setTimeout(function () { setzeGruppe(g, true); }, 120);
+    });
+    g.addEventListener('pointerleave', function (e) {
+      if (e.pointerType !== 'mouse' || schmal.matches) return;
+      clearTimeout(timer);
+      timer = setTimeout(function () { setzeGruppe(g, false); }, 200);
+    });
+  });
+
+  function setzeMobil(offen) {
+    if (!schalter) return;
+    schalter.setAttribute('aria-expanded', String(offen));
+    schalter.querySelector('.sr').textContent = offen ? 'Menü schließen' : 'Menü';
+    menue.classList.toggle('offen', offen);
+    document.body.classList.toggle('menue-offen', offen);
+  }
+  if (schalter) {
+    schalter.addEventListener('click', function () {
+      setzeMobil(schalter.getAttribute('aria-expanded') !== 'true');
+    });
+  }
+  document.addEventListener('keydown', function (e) {
+    if (e.key !== 'Escape') return;
+    var offen = gruppen.filter(function (g) { return g.classList.contains('offen'); })[0];
+    if (offen) { setzeGruppe(offen, false); offen.querySelector('button').focus(); return; }
+    if (schalter && schalter.getAttribute('aria-expanded') === 'true') { setzeMobil(false); schalter.focus(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!band.contains(e.target)) schliesseGruppen(null);
+  });
+  schmal.addEventListener('change', function () { setzeMobil(false); schliesseGruppen(null); });
+
+  /* ---------- Nächstes Spiel ---------- */
+  var tage = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+  var monate = ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  var daten = {};
+  try { daten = JSON.parse(document.getElementById('spieldaten').textContent); } catch (e) { /* ohne Daten kein Hinweis */ }
+
+  function anpfiff(g) { return new Date(g.datum + 'T' + g.zeit + ':00'); }
+  var jetzt = new Date();
+  var naechstes = (daten.km || []).filter(function (g) { return g.heim && anpfiff(g) > jetzt; })
+    .sort(function (a, b) { return anpfiff(a) - anpfiff(b); })[0];
+  var leiste = document.querySelector('[data-naechstes-spiel]');
+  if (naechstes && leiste) {
+    var d = anpfiff(naechstes);
+    var gegner = naechstes.heim === 'SC Real Wien' ? naechstes.gast : naechstes.heim;
+    var wo = naechstes.heim === 'SC Real Wien' ? 'Heimspiel' : 'Auswärts';
+    leiste.innerHTML = '<strong>Nächstes Spiel</strong> ' + tage[d.getDay()] + ', ' + d.getDate() + '. ' + monate[d.getMonth()] +
+      ', ' + naechstes.zeit + ' Uhr: <a href="' + (daten.basis || '') + '/spiele/">' + wo + ' gegen ' + gegner + '</a>';
+    leiste.hidden = false;
+  }
+  var countdown = document.querySelector('[data-countdown]');
+  if (countdown) {
+    var ziel = new Date(countdown.getAttribute('data-countdown'));
+    var rest = Math.ceil((ziel - jetzt) / 864e5);
+    if (rest > 1) { countdown.textContent = 'Noch ' + rest + ' Tage bis zum Anpfiff'; countdown.hidden = false; }
+    else if (rest === 1) { countdown.textContent = 'Morgen ist Spieltag'; countdown.hidden = false; }
+  }
+
+  /* ---------- Bühne: Wappen schrumpft und wandert ins Menüband, das Band wird deckend ---------- */
+  var buehne = document.querySelector('[data-buehne]');
+  var wappen = document.querySelector('[data-wappen]');
+  var ziel = document.querySelector('[data-band-wappen]');
+  if (buehne && wappen && ziel) {
+    var buehneBild = buehne.querySelector('.buehne__bild');
+    var platz = wappen.parentNode;
+    var laeuft = false;
+    var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
+    var sanft = function (t) { return t * t * (3 - 2 * t); };
+
+    var zeichne = function () {
+      laeuft = false;
+      var start = buehne.getBoundingClientRect().top + window.scrollY;
+      var weg = buehne.offsetHeight - buehneBild.offsetHeight;
+      var p = klemm((window.scrollY - start) / Math.max(weg, 1), 0, 1);
+
+      // Flug in der ersten Hälfte, der Name erscheint danach.
+      var roh = klemm(p / 0.5, 0, 1);
+      var flug = sanft(roh);
+      buehne.style.setProperty('--flug', roh.toFixed(4));
+      buehne.style.setProperty('--text', ease(klemm((p - 0.5) / 0.3, 0, 1)).toFixed(4));
+      // Das Band wird deckend, während das Wappen die letzten Meter nach oben wandert.
+      band.style.setProperty('--deck', klemm((roh - 0.55) / 0.45, 0, 1).toFixed(3));
+
+      var r = buehneBild.getBoundingClientRect();
+      var hoehe = Math.min(r.height * 0.56, r.width * 0.7);
+      var breite = hoehe * (829 / 1024);
+      var x0 = r.left + (r.width - breite) / 2;
+      var y0 = r.top + (r.height - hoehe) / 2;
+      var z = ziel.getBoundingClientRect();
+      var x = x0 + (z.left - x0) * flug;
+      var y = y0 + (z.top - y0) * flug;
+      var s = 1 + (z.width / breite - 1) * flug;
+
+      wappen.style.width = breite + 'px';
+      wappen.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0) scale(' + s.toFixed(4) + ')';
+      wappen.style.filter = 'drop-shadow(0 ' + (24 * (1 - flug) + 6).toFixed(1) + 'px ' + (40 * (1 - flug) + 10).toFixed(1) + 'px rgb(40 0 10 / .45))';
+      document.body.classList.toggle('wappen-gelandet', roh >= 1);
+    };
+    var anfordern = function () { if (!laeuft) { laeuft = true; requestAnimationFrame(zeichne); } };
+
+    var aktiviere = function () {
+      var an = !ruhig.matches;
+      document.body.classList.toggle('inszeniert', an);
+      if (an) {
+        // Ins body, damit das Wappen über dem Menüband fliegen kann.
+        document.body.appendChild(wappen);
+        window.addEventListener('scroll', anfordern, { passive: true });
+        window.addEventListener('resize', anfordern);
+        zeichne();
+      } else {
+        platz.insertBefore(wappen, platz.firstChild);
+        wappen.removeAttribute('style');
+        band.style.removeProperty('--deck');
+        window.removeEventListener('scroll', anfordern);
+        window.removeEventListener('resize', anfordern);
+        document.body.classList.remove('wappen-gelandet');
+      }
+    };
+    ruhig.addEventListener('change', aktiviere);
+    aktiviere();
+  }
+
+  /* ---------- Pfeile für Querleisten ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pfeile-fuer]'), function (pfeile) {
+    var leiste = document.getElementById(pfeile.getAttribute('data-pfeile-fuer'));
+    var knoepfe = pfeile.querySelectorAll('button');
+    var pruefe = function () {
+      knoepfe[0].disabled = leiste.scrollLeft <= 2;
+      knoepfe[1].disabled = leiste.scrollLeft + leiste.clientWidth >= leiste.scrollWidth - 2;
+    };
+    pfeile.addEventListener('click', function (e) {
+      var k = e.target.closest('[data-schritt]');
+      if (!k) return;
+      leiste.scrollBy({ left: leiste.clientWidth * 0.8 * Number(k.getAttribute('data-schritt')), behavior: ruhig.matches ? 'auto' : 'smooth' });
+    });
+    leiste.addEventListener('scroll', function () { requestAnimationFrame(pruefe); }, { passive: true });
+    window.addEventListener('resize', pruefe);
+    leiste.pruefePfeile = pruefe;
+    pfeile.hidden = false;
+    pruefe();
+  });
+
+  /* ---------- Nächste Spiele: sortieren, filtern, weitere einblenden ---------- */
+  var termine = document.querySelector('[data-termine]');
+  if (termine) {
+    var liste = termine.querySelector('.termine__leiste');
+    var mehr = termine.querySelector('[data-termine-mehr]');
+    var mehrKnopf = mehr.querySelector('button');
+    var filterBox = termine.querySelector('[data-termine-filter]');
+    var leer = termine.querySelector('[data-termine-leer]');
+    var ZUERST = 10;
+    var beginn = function (li) { return new Date(li.getAttribute('data-beginn') + ':00'); };
+    var karten = Array.prototype.slice.call(liste.querySelectorAll('.termin'))
+      .filter(function (li) { if (beginn(li) > jetzt) return true; li.remove(); return false; })
+      .sort(function (a, b) { return beginn(a) - beginn(b); });
+    karten.forEach(function (li) { liste.insertBefore(li, mehr); });
+
+    var team = 'alle';
+    var offenAlle = false;
+    var zeige = function () {
+      var passend = karten.filter(function (li) { return team === 'alle' || li.getAttribute('data-team') === team; });
+      karten.forEach(function (li) { li.hidden = true; });
+      passend.forEach(function (li, i) { li.hidden = !offenAlle && i >= ZUERST; });
+      var rest = passend.length - ZUERST;
+      mehr.hidden = rest <= 0;
+      mehrKnopf.setAttribute('aria-expanded', String(offenAlle));
+      mehrKnopf.querySelector('.termin-mehr__titel').textContent = offenAlle ? 'Weniger anzeigen' : 'Alle Spiele anzeigen';
+      mehrKnopf.querySelector('.termin-mehr__zahl').textContent = offenAlle ? 'Zurück zu den nächsten ' + ZUERST : 'Noch ' + rest + ' weitere';
+      liste.hidden = !passend.length;
+      leer.hidden = passend.length > 0;
+      if (liste.pruefePfeile) liste.pruefePfeile();
+    };
+    mehrKnopf.addEventListener('click', function () {
+      offenAlle = !offenAlle;
+      zeige();
+      if (offenAlle) {
+        // Weiter in derselben Zeile: zum ersten neu eingeblendeten Spiel scrollen.
+        var neu = karten.filter(function (li) { return !li.hidden; })[ZUERST];
+        if (neu) { liste.scrollTo({ left: neu.offsetLeft - liste.offsetLeft - parseFloat(getComputedStyle(liste).paddingLeft), behavior: ruhig.matches ? 'auto' : 'smooth' }); }
+      } else {
+        liste.scrollTo({ left: 0, behavior: ruhig.matches ? 'auto' : 'smooth' });
+      }
+    });
+    filterBox.hidden = false;
+    filterBox.addEventListener('click', function (e) {
+      var knopf = e.target.closest('button');
+      if (!knopf) return;
+      Array.prototype.forEach.call(filterBox.querySelectorAll('button'), function (b) {
+        b.setAttribute('aria-pressed', String(b === knopf));
+      });
+      team = knopf.getAttribute('data-wert');
+      offenAlle = false;
+      zeige();
+      anfang();
+    });
+    // Nach dem Umsortieren rastet der Browser sonst an der alten Karte ein: an den Anfang springen.
+    var anfang = function () { liste.scrollLeft = 0; requestAnimationFrame(function () { liste.scrollLeft = 0; }); };
+    zeige();
+    anfang();
+  }
+
+  /* ---------- Satz füllt sich Wort für Wort ---------- */
+  var satz = document.querySelector('.satz__text');
+  if (satz && !ruhig.matches) {
+    var woerter = satz.textContent.trim().split(/\s+/);
+    satz.setAttribute('aria-label', satz.textContent.trim());
+    satz.innerHTML = woerter.map(function (w) { return '<span class="w" aria-hidden="true">' + w + '</span>'; }).join(' ');
+    var spans = satz.querySelectorAll('.w');
+    var fuelle = function () {
+      var r = satz.getBoundingClientRect();
+      var h = window.innerHeight;
+      var p = klemm((h * 0.85 - r.top) / (r.height + h * 0.35), 0, 1);
+      var n = Math.round(p * spans.length);
+      for (var i = 0; i < spans.length; i++) spans[i].classList.toggle('an', i < n);
+    };
+    window.addEventListener('scroll', function () { requestAnimationFrame(fuelle); }, { passive: true });
+    fuelle();
+  }
+
+  /* ---------- Reiter (Kampfmannschaft / Reserve) ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-reiter]'), function (box) {
+    var tabs = Array.prototype.slice.call(box.querySelectorAll('[role="tab"]'));
+    function waehle(tab, fokus) {
+      tabs.forEach(function (t) {
+        var an = t === tab;
+        t.setAttribute('aria-selected', String(an));
+        t.tabIndex = an ? 0 : -1;
+        var panel = document.getElementById(t.getAttribute('aria-controls'));
+        if (an) panel.removeAttribute('data-versteckt'); else panel.setAttribute('data-versteckt', '');
+      });
+      if (fokus) tab.focus();
+      if (history.replaceState) history.replaceState(null, '', '#' + tab.id.replace('tab-', ''));
+    }
+    tabs.forEach(function (t, i) {
+      t.addEventListener('click', function () { waehle(t); });
+      t.addEventListener('keydown', function (e) {
+        var n = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (n) { e.preventDefault(); waehle(tabs[(i + n + tabs.length) % tabs.length], true); }
+      });
+    });
+    var start = document.getElementById('tab-' + location.hash.slice(1));
+    if (start && tabs.indexOf(start) > -1) waehle(start);
+  });
+
+  /* ---------- News-Filter ---------- */
+  var filter = document.querySelector('[data-filter]');
+  if (filter) {
+    var karten = document.querySelectorAll('[data-filter-ziel] .karte');
+    filter.hidden = false;
+    filter.addEventListener('click', function (e) {
+      var knopf = e.target.closest('button');
+      if (!knopf) return;
+      Array.prototype.forEach.call(filter.querySelectorAll('button'), function (b) {
+        b.setAttribute('aria-pressed', String(b === knopf));
+      });
+      var wert = knopf.getAttribute('data-wert');
+      Array.prototype.forEach.call(karten, function (k) {
+        k.hidden = wert !== 'alle' && k.getAttribute('data-kategorie') !== wert;
+      });
+    });
+  }
+})();
