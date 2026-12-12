@@ -73,6 +73,31 @@
   });
   schmal.addEventListener('change', function () { setzeMobil(false); schliesseGruppen(null); });
 
+  /* ---------- Hell / Dunkel ---------- */
+  var themaKnopf = document.querySelector('[data-thema-schalter]');
+  var geraetDunkel = window.matchMedia('(prefers-color-scheme: dark)');
+  var istDunkel = function () {
+    var t = document.documentElement.getAttribute('data-thema');
+    return t ? t === 'dunkel' : geraetDunkel.matches;
+  };
+  var zeigeThema = function () {
+    var d = istDunkel();
+    themaKnopf.setAttribute('aria-pressed', String(d));
+    themaKnopf.querySelector('.sr').textContent = d ? 'Helles Design' : 'Dunkles Design';
+    themaKnopf.title = d ? 'Helles Design' : 'Dunkles Design';
+  };
+  if (themaKnopf) {
+    themaKnopf.hidden = false;
+    themaKnopf.addEventListener('click', function () {
+      var neu = istDunkel() ? 'hell' : 'dunkel';
+      document.documentElement.setAttribute('data-thema', neu);
+      try { localStorage.setItem('thema', neu); } catch (e) { /* Speichern nicht erlaubt: gilt nur für diese Seite */ }
+      zeigeThema();
+    });
+    geraetDunkel.addEventListener('change', zeigeThema);
+    zeigeThema();
+  }
+
   /* ---------- Nächstes Spiel ---------- */
   var tage = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
   var monate = ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
