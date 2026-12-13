@@ -17,4 +17,6 @@ Im letzten Spiel des Jahres führten wir bei FC Brigittenau zur Pause 2:1, am En
 
 Die Bilanz nach 13 Meisterschaftsspielen: 9 Siege, 3 Unentschieden, nur eine Niederlage und 55:17 Tore. Mit 30 Punkten liegen wir auf Platz zwei, punktgleich mit Tabellenführer Teco7 FC und Football ProSchool Vienna.
 
+Das Frühjahr beginnt am Sonntag, 7. März, mit dem Heimspiel gegen FC Brigittenau.
+
 Danke an alle, die uns im Herbst unterstützt haben.

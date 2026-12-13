@@ -107,7 +107,7 @@
   var daten = {};
   try { daten = JSON.parse(document.getElementById('spieldaten').textContent); } catch (e) { /* ohne Daten kein Hinweis */ }
 
-  function anpfiff(g) { return new Date(g.datum + 'T' + g.zeit + ':00'); }
+  function anpfiff(g) { return new Date(g.datum + 'T' + (g.zeit || '23:59') + ':00'); }
   var jetzt = new Date();
   var naechstes = (daten.km || []).filter(function (g) { return g.heim && anpfiff(g) > jetzt; })
     .sort(function (a, b) { return anpfiff(a) - anpfiff(b); })[0];
@@ -117,7 +117,7 @@
     var gegner = naechstes.heim === 'SC Real Wien' ? naechstes.gast : naechstes.heim;
     var wo = naechstes.heim === 'SC Real Wien' ? 'Heimspiel' : 'Auswärts';
     leiste.innerHTML = '<strong>Nächstes Spiel</strong> ' + tage[d.getDay()] + ', ' + d.getDate() + '. ' + monate[d.getMonth()] +
-      ', ' + naechstes.zeit + ' Uhr: <a href="' + (daten.basis || '') + '/spiele/">' + wo + ' gegen ' + gegner + '</a>';
+      ', ' + (naechstes.zeit ? naechstes.zeit + ' Uhr' : 'Uhrzeit folgt') + ': <a href="' + (daten.basis || '') + '/spiele/">' + wo + ' gegen ' + gegner + '</a>';
     leiste.hidden = false;
   }
   var countdown = document.querySelector('[data-countdown]');

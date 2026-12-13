@@ -3,15 +3,26 @@
   Aufruf: include termin.html g=SPIEL team="Kampfmannschaft" gruppe="kader|nachwuchs" [filter="KM & U23"] [g2=U23-SPIEL am selben Tag]
 {%- endcomment -%}
 {%- assign g = include.g -%}
+{%- assign zk = g.zeit | default: "" -%}{%- assign zu = include.g2.zeit | default: "" -%}
+{%- comment -%} Beginn für die Sortierung: frühere bekannte Uhrzeit, sonst Tagesende {%- endcomment -%}
+{%- assign beginn = zk -%}
+{%- if include.g2 and zu != "" -%}{%- if zk == "" or zu < zk -%}{%- assign beginn = zu -%}{%- endif -%}{%- endif -%}
+{%- if beginn == "" -%}{%- assign beginn = "23:59" -%}{%- endif -%}
 {%- assign heim = false -%}{%- if g.heim == "SC Real Wien" -%}{%- assign heim = true -%}{%- endif -%}
 {%- assign auswaerts = false -%}{%- if g.turnier == nil and heim == false -%}{%- assign auswaerts = true -%}{%- endif -%}
-<li class="termin termin--{{ include.gruppe }}{% if auswaerts %} termin--auswaerts{% endif %}" data-beginn="{{ g.datum }}T{% if include.g2 %}{{ include.g2.zeit }}{% else %}{{ g.zeit }}{% endif %}" data-team="{{ include.filter | default: include.team }}">
+<li class="termin termin--{{ include.gruppe }}{% if auswaerts %} termin--auswaerts{% endif %}" data-beginn="{{ g.datum }}T{{ beginn }}" data-team="{{ include.filter | default: include.team }}">
   <span class="termin__kopf"><span class="termin__team">{{ include.team }}</span>{% if auswaerts %}<span class="termin__auswaerts">Auswärts</span>{% elsif g.turnier == nil %}<span class="termin__heim">Heimspiel</span>{% endif %}</span>
   {%- if include.g2 %}
-  <span class="termin__wann"><time datetime="{{ g.datum }}T{{ include.g2.zeit }}">{% include datum.html d=g.datum %}</time></span>
-  <span class="termin__zeiten"><span>U23 {{ include.g2.zeit }} Uhr</span><span>KM {{ g.zeit }} Uhr</span></span>
+  <span class="termin__wann"><time datetime="{{ g.datum }}">{% include datum.html d=g.datum %}</time></span>
+  {%- if zk == "" and zu == "" %}
+  <span class="termin__zeiten"><span>Uhrzeiten folgen</span></span>
   {%- else %}
-  <span class="termin__wann"><time datetime="{{ g.datum }}T{{ g.zeit }}">{% include datum.html d=g.datum %}</time>, {{ g.zeit }} Uhr</span>
+  {%- capture t_km %}<span>KM {% if zk != "" %}{{ zk }} Uhr{% else %}Uhrzeit folgt{% endif %}</span>{% endcapture %}
+  {%- capture t_u %}<span>U23 {% if zu != "" %}{{ zu }} Uhr{% else %}Uhrzeit folgt{% endif %}</span>{% endcapture %}
+  <span class="termin__zeiten">{% if zk != "" and zk < zu or zu == "" %}{{ t_km }}{{ t_u }}{% else %}{{ t_u }}{{ t_km }}{% endif %}</span>
+  {%- endif %}
+  {%- else %}
+  <span class="termin__wann"><time datetime="{{ g.datum }}{% if zk != "" %}T{{ zk }}{% endif %}">{% include datum.html d=g.datum %}</time>, {% if zk != "" %}{{ zk }} Uhr{% else %}Uhrzeit folgt{% endif %}</span>
   {%- endif %}
   {%- if g.turnier %}
   <span class="termin__paarung"><span class="wir">{{ g.turnier }}</span></span>

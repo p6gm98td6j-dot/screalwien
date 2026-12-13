@@ -21,7 +21,7 @@
       <span class="spiel__stand">{{ g.tore_heim }}:{{ g.tore_gast }}</span>
       <span class="sr">{% case wertung %}{% when "s" %}Sieg{% when "u" %}Unentschieden{% else %}Niederlage{% endcase %}</span>
       {%- else -%}
-      <span class="spiel__zeit">{{ g.zeit }}</span>
+      <span class="spiel__zeit">{% if g.zeit and g.zeit != "" %}{{ g.zeit }}{% else %}<span class="spiel__offen">Zeit folgt</span>{% endif %}</span>
       {%- endif -%}
     </span>
     <span class="spiel__gast{% unless heim %} wir{% endunless %}">{{ g.gast }}</span>

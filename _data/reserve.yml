@@ -1,4 +1,4 @@
-# ECHTE DATEN: Tabelle und Herbst-Ergebnisse (Stand 13.12.2026). Frühjahrstermine folgen.
+# ECHTE DATEN: Tabelle und Herbst-Ergebnisse (Stand 13.12.2026). Frühjahrstermine laut Spielplan.
 # Tabelle: nach jeder Runde die Werte aus der offiziellen Tabelle übernehmen.
 # Spiele: nach dem Spiel tore_heim und tore_gast eintragen (null = noch nicht gespielt).
 liga: "1. Klasse B U23"
@@ -86,6 +86,77 @@ spiele:
     gast: "SC Real Wien"
     tore_heim: 0
     tore_gast: 8
+    ort: ""
+  # --- Frühjahr (zeit leer = Uhrzeit steht noch nicht fest) ---
+  - datum: "2027-03-07"
+    zeit: ""
+    heim: "SC Real Wien"
+    gast: "FC Brigittenau"
+    tore_heim: null
+    tore_gast: null
+    ort: "Sportanlage Beispielgasse"
+  - datum: "2027-03-21"
+    zeit: ""
+    heim: "SC Real Wien"
+    gast: "WBC - IX"
+    tore_heim: null
+    tore_gast: null
+    ort: "Sportanlage Beispielgasse"
+  - datum: "2027-04-04"
+    zeit: ""
+    heim: "Teco7 FC"
+    gast: "SC Real Wien"
+    tore_heim: null
+    tore_gast: null
+    ort: ""
+  - datum: "2027-04-18"
+    zeit: ""
+    heim: "SC Real Wien"
+    gast: "RB Jedlesee"
+    tore_heim: null
+    tore_gast: null
+    ort: "Sportanlage Beispielgasse"
+  - datum: "2027-04-25"
+    zeit: "18:00"
+    heim: "Wollers Komet"
+    gast: "SC Real Wien"
+    tore_heim: null
+    tore_gast: null
+    ort: ""
+  - datum: "2027-05-02"
+    zeit: ""
+    heim: "SC Real Wien"
+    gast: "SC Kopten"
+    tore_heim: null
+    tore_gast: null
+    ort: "Sportanlage Beispielgasse"
+  - datum: "2027-05-09"
+    zeit: ""
+    heim: "Football ProSchool Vienna"
+    gast: "SC Real Wien"
+    tore_heim: null
+    tore_gast: null
+    ort: ""
+  - datum: "2027-05-30"
+    zeit: ""
+    heim: "Bozok Wien"
+    gast: "SC Real Wien"
+    tore_heim: null
+    tore_gast: null
+    ort: ""
+  - datum: "2027-06-06"
+    zeit: ""
+    heim: "SC Real Wien"
+    gast: "Austria XVII"
+    tore_heim: null
+    tore_gast: null
+    ort: "Sportanlage Beispielgasse"
+  - datum: "2027-06-13"
+    zeit: ""
+    heim: "Patron Wien"
+    gast: "SC Real Wien"
+    tore_heim: null
+    tore_gast: null
     ort: ""
 
 # Testspiele und Turniere (Format wie oben, zusätzlich bewerb: "Testspiel" oder "Hallenturnier")
