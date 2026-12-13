@@ -536,22 +536,39 @@ article.seite { max-width: var(--breite); margin-inline: auto; padding-inline: v
 .block h2 { font-size: clamp(1.75rem, 3.5vw, 2.75rem); margin-bottom: 1.5rem; }
 .block h3 { font-size: 1.375rem; margin-bottom: 1rem; }
 .block__unter { margin-top: 2rem; }
-/* Torschützen: Porträt, Name, Torzahl groß */
-.tore { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: .75rem; }
-@media (max-width: 640px) { .tore { grid-template-columns: 1fr 1fr; } .tore__zahl { font-size: 2.5rem; } .tore__name { font-size: .875rem; padding-right: 3.25rem; } }
-.tore__eintrag {
-  position: relative; display: grid; grid-template-rows: auto auto; overflow: hidden;
-  background: var(--nacht); color: #fff; border-radius: var(--radius);
+/* Torschützen: bester Schütze groß, darunter Liste, Rest aufklappbar */
+.tore__top {
+  display: grid; grid-template-columns: auto 1fr auto; align-items: end; gap: 1.25rem;
+  max-width: 44rem; padding: 1.25rem 1.5rem 0; border-radius: var(--radius);
+  background: var(--wein); color: #fff; overflow: hidden;
 }
-.tore__bild { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
-.tore__name { padding: .7rem .85rem .9rem; font-weight: 700; line-height: 1.25; padding-right: 4.25rem; }
-.tore__zahl {
-  position: absolute; right: .6rem; bottom: .35rem;
-  font-family: var(--display); font-weight: 800; font-size: 3.25rem; line-height: 1; letter-spacing: -0.04em;
-  color: var(--mint); text-shadow: 0 .05em 0 var(--wein);
+.tore__top-bild { width: clamp(6.5rem, 18vw, 9.5rem); height: auto; display: block; }
+.tore__top-text { align-self: center; padding-bottom: 1rem; }
+.tore__top-rolle { margin: 0 0 .25rem; font-size: .875rem; color: rgb(255 255 255 / .8); }
+.tore__top-name { margin: 0; font-family: var(--display); font-weight: 800; font-size: clamp(1.5rem, 3.5vw, 2.25rem); line-height: 1.05; letter-spacing: -0.02em; }
+.tore__top-zahl {
+  align-self: center; margin: 0; text-align: center;
+  font-family: var(--display); font-weight: 800; font-size: clamp(4rem, 10vw, 6.5rem); line-height: .9; letter-spacing: -0.05em;
+  text-shadow: 0 .05em 0 var(--nacht);
 }
-.tore__eintrag:first-child { background: var(--wein); }
-.tore__eintrag:first-child .tore__zahl { color: #fff; text-shadow: 0 .05em 0 var(--nacht); }
+.tore__top-zahl span { display: block; font-family: var(--text); font-weight: 600; font-size: .875rem; letter-spacing: 0; text-shadow: none; margin-top: .35rem; color: rgb(255 255 255 / .8); }
+.tore__liste { list-style: none; margin: .75rem 0 0; padding: 0; max-width: 44rem; }
+.tore__zeile {
+  display: grid; grid-template-columns: 1.75rem 3rem 1fr auto; align-items: center; gap: .85rem;
+  padding: .55rem 1rem .55rem .75rem; border-bottom: 1px solid var(--linie);
+}
+.tore__zeile[hidden] { display: none; }
+.tore__platz { color: var(--grau); font-weight: 600; font-variant-numeric: tabular-nums; text-align: right; }
+.tore__bild { width: 3rem; height: 3rem; object-fit: cover; object-position: top; border-radius: 50%; background: var(--nacht); display: block; }
+.tore__name { font-weight: 700; }
+.tore__zahl { font-family: var(--display); font-weight: 800; font-size: 1.75rem; line-height: 1; letter-spacing: -0.03em; color: var(--akzent); font-variant-numeric: tabular-nums; }
+.tore__mehr { margin-top: 1rem; border: 0; font: inherit; font-weight: 700; cursor: pointer; }
+@media (max-width: 640px) {
+  .tore__top { grid-template-columns: auto 1fr; padding: 1rem 1rem 0; gap: .75rem; }
+  .tore__top-zahl { grid-column: 2; grid-row: 1; justify-self: end; align-self: start; padding-top: .25rem; }
+  .tore__top-text { grid-column: 1 / -1; grid-row: 2; padding: 0 0 1rem; }
+  .tore__top-bild { grid-row: 1; }
+}
 .quelle { font-size: .875rem; color: var(--grau); margin-top: .75rem; }
 .quelle a { color: var(--wein-text); }
 

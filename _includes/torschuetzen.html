@@ -1,16 +1,32 @@
-{%- comment -%} Aufruf: include torschuetzen.html liste=… (Einträge mit name und tore) {%- endcomment -%}
+{%- comment -%} Aufruf: include torschuetzen.html liste=… (Einträge mit name, tore, optional bild) {%- endcomment -%}
 {%- assign ts = include.liste | where_exp: "s", "s.tore > 0" | sort: "tore" | reverse -%}
+{%- assign platzhalter = '/assets/img/spieler-platzhalter.svg' -%}
 {%- if ts.size > 0 -%}
 <section class="block" aria-labelledby="h-tore">
   <h2 id="h-tore">Torschützen</h2>
-  <ol class="tore">
-    {%- for s in ts limit: 8 %}
-    <li class="tore__eintrag">
-      <img class="tore__bild" src="{{ s.bild | default: '/assets/img/spieler-platzhalter.svg' | relative_url }}" alt="" width="120" height="120" loading="lazy">
+  {%- assign top = ts.first %}
+  <div class="tore__top">
+    <img class="tore__top-bild" src="{{ top.bild | default: platzhalter | relative_url }}" alt="" width="200" height="220" loading="lazy">
+    <div class="tore__top-text">
+      <p class="tore__top-rolle">Bester Torschütze</p>
+      <p class="tore__top-name">{{ top.name }}</p>
+    </div>
+    <p class="tore__top-zahl">{{ top.tore }}<span>Tore</span></p>
+  </div>
+  {%- if ts.size > 1 %}
+  <ol class="tore__liste" start="2" data-tore-liste>
+    {%- for s in ts offset: 1 %}
+    <li class="tore__zeile"{% if forloop.index > 4 %} data-tore-weitere{% endif %}>
+      <span class="tore__platz">{{ forloop.index | plus: 1 }}</span>
+      <img class="tore__bild" src="{{ s.bild | default: platzhalter | relative_url }}" alt="" width="200" height="220" loading="lazy">
       <span class="tore__name">{{ s.name }}</span>
       <span class="tore__zahl">{{ s.tore }}<span class="sr"> Tore</span></span>
     </li>
     {%- endfor %}
   </ol>
+  {%- if ts.size > 5 %}
+  <button type="button" class="tore__mehr knopf" data-tore-mehr aria-expanded="false" hidden>Alle {{ ts.size }} Torschützen anzeigen</button>
+  {%- endif %}
+  {%- endif %}
 </section>
 {%- endif -%}

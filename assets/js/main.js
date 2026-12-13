@@ -356,3 +356,18 @@
     });
   }
 })();
+
+/* ---------- Torschützen: erst die besten 5, Rest per Knopf ---------- */
+document.querySelectorAll('[data-tore-mehr]').forEach(function (knopf) {
+  var weitere = knopf.parentNode.querySelectorAll('[data-tore-weitere]');
+  if (!weitere.length) return;
+  var text = knopf.textContent;
+  function zeige(alle) {
+    weitere.forEach(function (z) { z.hidden = !alle; });
+    knopf.setAttribute('aria-expanded', alle ? 'true' : 'false');
+    knopf.textContent = alle ? 'Weniger anzeigen' : text;
+  }
+  zeige(false);
+  knopf.hidden = false;
+  knopf.addEventListener('click', function () { zeige(knopf.getAttribute('aria-expanded') !== 'true'); });
+});

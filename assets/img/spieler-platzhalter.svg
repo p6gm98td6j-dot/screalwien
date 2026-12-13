@@ -1,1 +1,22 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120" role="img" aria-label="Platzhalter Porträt"><rect width="120" height="120" fill="#2a1880"/><circle cx="60" cy="46" r="22" fill="#52ccbe" opacity=".55"/><path d="M18 120c4-26 21-40 42-40s38 14 42 40z" fill="#52ccbe" opacity=".55"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 220" role="img" aria-label="Platzhalter Porträt">
+  <!-- Schultern mit Trikot -->
+  <path d="M14 220c3-34 17-52 46-61l22-7h36l22 7c29 9 43 27 46 61z" fill="#d9e3ef"/>
+  <path d="M14 220c3-34 17-52 46-61l22-7h36l22 7c29 9 43 27 46 61z" fill="none" stroke="#7d8aa3" stroke-width="2.5"/>
+  <!-- Kragen -->
+  <path d="M80 152l20 24 20-24" fill="none" stroke="#7d8aa3" stroke-width="5" stroke-linejoin="round"/>
+  <!-- Nähte am Ärmel -->
+  <path d="M46 168c6 14 8 32 7 52M154 168c-6 14-8 32-7 52" fill="none" stroke="#9aa6bc" stroke-width="2"/>
+  <!-- Hals -->
+  <path d="M84 128v26c0 6 7 11 16 11s16-5 16-11v-26z" fill="#c4cfdf" stroke="#7d8aa3" stroke-width="2.5"/>
+  <!-- Ohren -->
+  <ellipse cx="62" cy="92" rx="8" ry="13" fill="#d0dae8" stroke="#7d8aa3" stroke-width="2.5"/>
+  <ellipse cx="138" cy="92" rx="8" ry="13" fill="#d0dae8" stroke="#7d8aa3" stroke-width="2.5"/>
+  <!-- Kopf -->
+  <path d="M100 30c-24 0-39 17-39 44v18c0 26 17 46 39 46s39-20 39-46V74c0-27-15-44-39-44z" fill="#e3eaf3" stroke="#7d8aa3" stroke-width="2.5"/>
+  <!-- Haare -->
+  <path d="M60 80c-3-34 15-56 42-56 25 0 42 16 40 52-6-12-15-19-26-21-12 7-34 9-47 5-4 5-7 12-9 20z" fill="#8f9bb3" stroke="#6b7893" stroke-width="2.5" stroke-linejoin="round"/>
+  <!-- Gesicht angedeutet -->
+  <path d="M82 88c4-3 9-3 13 0M105 88c4-3 9-3 13 0" fill="none" stroke="#8a96ad" stroke-width="2.5" stroke-linecap="round"/>
+  <path d="M100 96v14c-3 2-5 3-7 3" fill="none" stroke="#a3aec2" stroke-width="2" stroke-linecap="round"/>
+  <path d="M90 122c6 4 14 4 20 0" fill="none" stroke="#8a96ad" stroke-width="2.5" stroke-linecap="round"/>
+</svg>

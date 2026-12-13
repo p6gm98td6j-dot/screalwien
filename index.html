@@ -54,10 +54,6 @@ koerper: start
   <div class="huelle">
     <div class="abschnitt__kopf">
       <h2 id="h-news">Aktuelles</h2>
-      <div class="leiste-pfeile" data-pfeile-fuer="news-liste" hidden>
-        <button type="button" class="pfeil pfeil--zurueck" data-schritt="-1"><span class="sr">Neuere Beiträge</span></button>
-        <button type="button" class="pfeil" data-schritt="1"><span class="sr">Ältere Beiträge</span></button>
-      </div>
     </div>
   </div>
   <ol class="querleiste news-leiste" id="news-liste" tabindex="0" aria-labelledby="h-news">
@@ -71,6 +67,12 @@ koerper: start
       <a href="{{ '/news/' | relative_url }}"><span class="termin-mehr__titel">Alle News</span><span class="termin-mehr__zahl">Zum Archiv</span></a>
     </li>
   </ol>
+  <div class="huelle termine__fuss">
+    <div class="leiste-pfeile" data-pfeile-fuer="news-liste" hidden>
+      <button type="button" class="pfeil pfeil--zurueck" data-schritt="-1"><span class="sr">Neuere Beiträge</span></button>
+      <button type="button" class="pfeil" data-schritt="1"><span class="sr">Ältere Beiträge</span></button>
+    </div>
+  </div>
 </section>
 
 <section class="teams" aria-label="Mannschaften">
