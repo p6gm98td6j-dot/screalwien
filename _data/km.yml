@@ -1,150 +1,24 @@
-# BEISPIELDATEN – vor dem Livegang durch echte Daten von oefb.at / wfv.at ersetzen.
+# Tabelle: ECHTE DATEN (Stand Dezember 2026). Spielplan darunter noch BEISPIELDATEN.
 # Tabelle: nach jeder Runde die Werte aus der offiziellen Tabelle übernehmen.
 # Spiele: nach dem Spiel tore_heim und tore_gast eintragen (null = noch nicht gespielt).
 liga: "1. Klasse B"
 saison: "2026/27"
 stand: "nach der 13. Runde"
 tabelle:
-  - verein: "FC Alte Donau"
-    sp: 13
-    s: 9
-    u: 2
-    n: 2
-    tore: 28
-    gegentore: 18
-    punkte: 29
-    diff: 10
-    platz: 1
-  - verein: "SC Real Wien"
-    sp: 13
-    s: 8
-    u: 3
-    n: 2
-    tore: 23
-    gegentore: 11
-    punkte: 27
-    diff: 12
-    platz: 2
-  - verein: "SV Donaukanal"
-    sp: 13
-    s: 7
-    u: 3
-    n: 3
-    tore: 25
-    gegentore: 12
-    punkte: 24
-    diff: 13
-    platz: 3
-  - verein: "ESV Westbahn"
-    sp: 13
-    s: 6
-    u: 3
-    n: 4
-    tore: 25
-    gegentore: 16
-    punkte: 21
-    diff: 9
-    platz: 4
-  - verein: "SC Wienfluss"
-    sp: 13
-    s: 6
-    u: 2
-    n: 5
-    tore: 23
-    gegentore: 16
-    punkte: 20
-    diff: 7
-    platz: 5
-  - verein: "Kaisermühlen United"
-    sp: 13
-    s: 5
-    u: 5
-    n: 3
-    tore: 19
-    gegentore: 14
-    punkte: 20
-    diff: 5
-    platz: 6
-  - verein: "SV Steinhof"
-    sp: 13
-    s: 6
-    u: 2
-    n: 5
-    tore: 21
-    gegentore: 22
-    punkte: 20
-    diff: -1
-    platz: 7
-  - verein: "1. FC Ottakring Nord"
-    sp: 13
-    s: 4
-    u: 4
-    n: 5
-    tore: 19
-    gegentore: 19
-    punkte: 16
-    diff: 0
-    platz: 8
-  - verein: "Union Kahlenberg"
-    sp: 13
-    s: 4
-    u: 3
-    n: 6
-    tore: 16
-    gegentore: 21
-    punkte: 15
-    diff: -5
-    platz: 9
-  - verein: "FC Praterstern"
-    sp: 13
-    s: 4
-    u: 3
-    n: 6
-    tore: 15
-    gegentore: 20
-    punkte: 15
-    diff: -5
-    platz: 10
-  - verein: "ASV Lobau"
-    sp: 13
-    s: 4
-    u: 2
-    n: 7
-    tore: 14
-    gegentore: 26
-    punkte: 14
-    diff: -12
-    platz: 11
-  - verein: "SK Simmering Ost"
-    sp: 13
-    s: 3
-    u: 4
-    n: 6
-    tore: 11
-    gegentore: 19
-    punkte: 13
-    diff: -8
-    platz: 12
-  - verein: "FC Gürtel 05"
-    sp: 13
-    s: 2
-    u: 5
-    n: 6
-    tore: 11
-    gegentore: 20
-    punkte: 11
-    diff: -9
-    platz: 13
-  - verein: "FC Laaer Berg"
-    sp: 13
-    s: 0
-    u: 5
-    n: 8
-    tore: 11
-    gegentore: 27
-    punkte: 5
-    diff: -16
-    platz: 14
+  - { platz: 1, verein: "Teco7 FC", sp: 13, s: 9, u: 3, n: 1, tore: 59, gegentore: 16, diff: 43, punkte: 30 }
+  - { platz: 2, verein: "SC Real Wien", sp: 13, s: 9, u: 3, n: 1, tore: 55, gegentore: 17, diff: 38, punkte: 30 }
+  - { platz: 3, verein: "Football ProSchool Vienna", sp: 13, s: 9, u: 3, n: 1, tore: 42, gegentore: 12, diff: 30, punkte: 30 }
+  - { platz: 4, verein: "WBC - IX", sp: 13, s: 8, u: 4, n: 1, tore: 42, gegentore: 18, diff: 24, punkte: 28 }
+  - { platz: 5, verein: "Bozok Wien", sp: 13, s: 8, u: 2, n: 3, tore: 39, gegentore: 36, diff: 3, punkte: 26 }
+  - { platz: 6, verein: "FC Brigittenau", sp: 13, s: 7, u: 4, n: 2, tore: 52, gegentore: 20, diff: 32, punkte: 25 }
+  - { platz: 7, verein: "Wollers Komet", sp: 13, s: 7, u: 2, n: 4, tore: 35, gegentore: 20, diff: 15, punkte: 23 }
+  - { platz: 8, verein: "RB Jedlesee", sp: 13, s: 5, u: 2, n: 6, tore: 36, gegentore: 38, diff: -2, punkte: 17 }
+  - { platz: 9, verein: "SC Kopten", sp: 13, s: 5, u: 0, n: 8, tore: 44, gegentore: 37, diff: 7, punkte: 15 }
+  - { platz: 10, verein: "Austria XVII", sp: 13, s: 4, u: 2, n: 7, tore: 34, gegentore: 33, diff: 1, punkte: 14 }
+  - { platz: 11, verein: "1210 Wien", sp: 13, s: 2, u: 2, n: 9, tore: 34, gegentore: 49, diff: -15, punkte: 8 }
+  - { platz: 12, verein: "Patron Wien", sp: 13, s: 2, u: 1, n: 10, tore: 22, gegentore: 65, diff: -43, punkte: 7 }
+  - { platz: 13, verein: "Donau Kickers", sp: 13, s: 0, u: 2, n: 11, tore: 11, gegentore: 84, diff: -73, punkte: 2 }
+  - { platz: 14, verein: "Kaiserebersdorf 1923 *", sp: 13, s: 0, u: 2, n: 11, tore: 18, gegentore: 78, diff: -60, punkte: 2 }
 spiele:
   - runde: 1
     datum: "2026-08-22"

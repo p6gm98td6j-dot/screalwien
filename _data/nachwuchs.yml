@@ -8,7 +8,12 @@ teams:
     trainer: "Daniel Brunner"
     training: "Montag und Mittwoch, 17:30–19:00"
     seite: "/mannschaften/u16/"
-    liga: "U16 Meisterschaft, Gruppe B"
+    torschuetzen:
+      - { name: "Leon Steiner", tore: 9 }
+      - { name: "Ben Kaiser", tore: 6 }
+      - { name: "Arda Yıldız", tore: 4 }
+    liga: "A-Liga"
+    platz: 3
     spiele:
       - datum: "2026-12-19"
         zeit: "09:00"
@@ -76,7 +81,12 @@ teams:
     trainer: "Sandra Kovac"
     training: "Dienstag und Donnerstag, 17:00–18:30"
     seite: "/mannschaften/u14/"
-    liga: "U14 Meisterschaft, Gruppe C"
+    torschuetzen:
+      - { name: "Maximilian Wolf", tore: 7 }
+      - { name: "Luis Fischer", tore: 5 }
+      - { name: "Nikola Jović", tore: 3 }
+    liga: "B-Liga"
+    platz: 5
     spiele:
       - datum: "2027-01-10"
         zeit: "10:00"
@@ -144,7 +154,12 @@ teams:
     trainer: "Lukas Hofer"
     training: "Montag und Donnerstag, 16:30–18:00"
     seite: "/mannschaften/u12/"
-    liga: "U12 Meisterschaft, Gruppe A"
+    torschuetzen:
+      - { name: "Paul Reiter", tore: 6 }
+      - { name: "Elias Graf", tore: 4 }
+      - { name: "Tim Lehner", tore: 3 }
+    liga: "C-Liga"
+    platz: 2
     spiele:
       - datum: "2026-12-20"
         zeit: "09:30"

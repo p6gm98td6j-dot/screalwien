@@ -1,150 +1,21 @@
-# BEISPIELDATEN – vor dem Livegang durch echte Daten von oefb.at / wfv.at ersetzen.
+# Tabelle: ECHTE DATEN (Stand Dezember 2026). Spielplan darunter noch BEISPIELDATEN.
 # Tabelle: nach jeder Runde die Werte aus der offiziellen Tabelle übernehmen.
 # Spiele: nach dem Spiel tore_heim und tore_gast eintragen (null = noch nicht gespielt).
 liga: "1. Klasse B U23"
 saison: "2026/27"
-stand: "nach der 13. Runde"
+stand: "nach der 10. Runde"
 tabelle:
-  - verein: "FC Praterstern"
-    sp: 13
-    s: 10
-    u: 3
-    n: 0
-    tore: 39
-    gegentore: 12
-    punkte: 33
-    diff: 27
-    platz: 1
-  - verein: "SV Donaukanal"
-    sp: 13
-    s: 9
-    u: 2
-    n: 2
-    tore: 28
-    gegentore: 14
-    punkte: 29
-    diff: 14
-    platz: 2
-  - verein: "ESV Westbahn"
-    sp: 13
-    s: 7
-    u: 2
-    n: 4
-    tore: 24
-    gegentore: 19
-    punkte: 23
-    diff: 5
-    platz: 3
-  - verein: "Union Kahlenberg"
-    sp: 13
-    s: 7
-    u: 0
-    n: 6
-    tore: 19
-    gegentore: 18
-    punkte: 21
-    diff: 1
-    platz: 4
-  - verein: "FC Laaer Berg"
-    sp: 13
-    s: 5
-    u: 5
-    n: 3
-    tore: 23
-    gegentore: 18
-    punkte: 20
-    diff: 5
-    platz: 5
-  - verein: "SC Wienfluss"
-    sp: 13
-    s: 6
-    u: 2
-    n: 5
-    tore: 25
-    gegentore: 24
-    punkte: 20
-    diff: 1
-    platz: 6
-  - verein: "FC Alte Donau"
-    sp: 13
-    s: 5
-    u: 3
-    n: 5
-    tore: 13
-    gegentore: 15
-    punkte: 18
-    diff: -2
-    platz: 7
-  - verein: "1. FC Ottakring Nord"
-    sp: 13
-    s: 5
-    u: 3
-    n: 5
-    tore: 15
-    gegentore: 18
-    punkte: 18
-    diff: -3
-    platz: 8
-  - verein: "Kaisermühlen United"
-    sp: 13
-    s: 6
-    u: 0
-    n: 7
-    tore: 14
-    gegentore: 18
-    punkte: 18
-    diff: -4
-    platz: 9
-  - verein: "SC Real Wien"
-    sp: 13
-    s: 4
-    u: 4
-    n: 5
-    tore: 20
-    gegentore: 21
-    punkte: 16
-    diff: -1
-    platz: 10
-  - verein: "FC Gürtel 05"
-    sp: 13
-    s: 3
-    u: 3
-    n: 7
-    tore: 17
-    gegentore: 24
-    punkte: 12
-    diff: -7
-    platz: 11
-  - verein: "SV Steinhof"
-    sp: 13
-    s: 3
-    u: 2
-    n: 8
-    tore: 16
-    gegentore: 27
-    punkte: 11
-    diff: -11
-    platz: 12
-  - verein: "ASV Lobau"
-    sp: 13
-    s: 3
-    u: 1
-    n: 9
-    tore: 13
-    gegentore: 21
-    punkte: 10
-    diff: -8
-    platz: 13
-  - verein: "SK Simmering Ost"
-    sp: 13
-    s: 2
-    u: 2
-    n: 9
-    tore: 10
-    gegentore: 27
-    punkte: 8
-    diff: -17
-    platz: 14
+  - { platz: 1, verein: "WBC - IX", sp: 10, s: 9, u: 0, n: 1, tore: 43, gegentore: 14, diff: 29, punkte: 27 }
+  - { platz: 2, verein: "Football ProSchool Vienna", sp: 10, s: 8, u: 2, n: 0, tore: 47, gegentore: 12, diff: 35, punkte: 26 }
+  - { platz: 3, verein: "SC Real Wien", sp: 10, s: 6, u: 3, n: 1, tore: 39, gegentore: 24, diff: 15, punkte: 21 }
+  - { platz: 4, verein: "Wollers Komet", sp: 10, s: 6, u: 0, n: 4, tore: 32, gegentore: 28, diff: 4, punkte: 18 }
+  - { platz: 5, verein: "Bozok Wien", sp: 10, s: 5, u: 2, n: 3, tore: 42, gegentore: 30, diff: 12, punkte: 17 }
+  - { platz: 6, verein: "Teco7 FC", sp: 10, s: 4, u: 1, n: 5, tore: 32, gegentore: 33, diff: -1, punkte: 13 }
+  - { platz: 7, verein: "Austria XVII", sp: 10, s: 4, u: 1, n: 5, tore: 25, gegentore: 28, diff: -3, punkte: 13 }
+  - { platz: 8, verein: "FC Brigittenau", sp: 10, s: 4, u: 0, n: 6, tore: 28, gegentore: 34, diff: -6, punkte: 12 }
+  - { platz: 9, verein: "RB Jedlesee *", sp: 10, s: 2, u: 1, n: 7, tore: 18, gegentore: 41, diff: -23, punkte: 7 }
+  - { platz: 10, verein: "SC Kopten", sp: 10, s: 1, u: 1, n: 8, tore: 15, gegentore: 32, diff: -17, punkte: 4 }
+  - { platz: 11, verein: "Patron Wien", sp: 10, s: 0, u: 1, n: 9, tore: 15, gegentore: 60, diff: -45, punkte: 1 }
 spiele:
   - runde: 1
     datum: "2026-08-22"

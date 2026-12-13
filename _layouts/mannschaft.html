@@ -34,11 +34,12 @@ layout: default
     </div>
   </section>
 
+  {% include torschuetzen.html liste=kader.spieler %}
+
   <section class="block block--zwei" aria-labelledby="tabelle">
     <div>
       <h2 id="tabelle">Tabelle</h2>
       {% include tabelle.html liga=liga %}
-      <p class="quelle">Offizielle Tabelle: <a href="{{ page.oefb }}" rel="noopener">oefb.at</a></p>
     </div>
   </section>
 

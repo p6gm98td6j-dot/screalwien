@@ -77,7 +77,7 @@ koerper: start
   {%- assign res = site.data.reserve -%}
   <a class="teams__feld" href="{{ '/mannschaften/kampfmannschaft/' | relative_url }}">
     {% include u-banner.html name="KM" %}
-    <span class="teams__text"><strong class="sr">Kampfmannschaft</strong><span>Kampfmannschaft, {{ km.liga }}, Platz {{ km.tabelle | where: "verein", "SC Real Wien" | map: "platz" | first }}</span></span>
+    <span class="teams__text"><strong class="sr">Kampfmannschaft</strong><span>{{ km.liga }}, Platz {{ km.tabelle | where: "verein", "SC Real Wien" | map: "platz" | first }}</span></span>
   </a>
   <a class="teams__feld" href="{{ '/mannschaften/u23/' | relative_url }}">
     {% include u-banner.html name="U23" %}
@@ -86,7 +86,7 @@ koerper: start
   {%- for t in site.data.nachwuchs.teams %}
   <a class="teams__feld" href="{{ t.seite | relative_url }}">
     {% include u-banner.html name=t.name %}
-    <span class="teams__text"><strong class="sr">{{ t.name }}</strong><span>Nachwuchs, Jahrgang {{ t.jahrgang }}</span></span>
+    <span class="teams__text"><strong class="sr">{{ t.name }}</strong><span>{{ t.liga }}, Platz {{ t.platz }}</span></span>
   </a>
   {%- endfor %}
 </section>

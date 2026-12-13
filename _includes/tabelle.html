@@ -24,7 +24,7 @@
       {%- if include.kompakt and r.platz > 5 and eigen == false -%}{%- continue -%}{%- endif -%}
       <tr{% if eigen %} class="eigen"{% endif %}>
         <td class="z">{{ r.platz }}</td>
-        <th scope="row" class="t">{{ r.verein }}</th>
+        <th scope="row" class="t">{% if eigen %}<img class="tabelle__wappen" src="{{ '/assets/img/wappen-256.png' | relative_url }}" alt="" width="206" height="256">{% endif %}{{ r.verein }}</th>
         <td class="z">{{ r.sp }}</td>
         {% unless include.kompakt %}
         <td class="z weg">{{ r.s }}</td>

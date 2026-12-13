@@ -7,7 +7,10 @@ layout: default
     <p class="beitrag__meta"><a href="{{ '/news/' | relative_url }}">{{ page.kategorie | default: "News" }}</a>, <time datetime="{{ page.date | date: '%Y-%m-%d' }}">{% include datum.html d=page.date stil="tag" %}</time></p>
     <h1>{{ page.title }}</h1>
     {% if page.spiel %}
-    <div class="ergebnis" aria-label="Ergebnis: {{ page.spiel.heim }} {{ page.spiel.tore_heim }} zu {{ page.spiel.tore_gast }} {{ page.spiel.gast }}">
+    {%- assign sp = page.spiel -%}
+    {%- if sp.heim contains "Real Wien" -%}{%- assign wir = sp.tore_heim -%}{%- assign die = sp.tore_gast -%}{%- else -%}{%- assign wir = sp.tore_gast -%}{%- assign die = sp.tore_heim -%}{%- endif -%}
+    {%- if wir > die -%}{%- assign wertung = "s" -%}{%- elsif wir == die -%}{%- assign wertung = "u" -%}{%- else -%}{%- assign wertung = "n" -%}{%- endif %}
+    <div class="ergebnis ergebnis--{{ wertung }}" aria-label="Ergebnis: {{ page.spiel.heim }} {{ page.spiel.tore_heim }} zu {{ page.spiel.tore_gast }} {{ page.spiel.gast }}">
       <span class="ergebnis__team">{{ page.spiel.heim }}</span>
       <span class="ergebnis__stand">{{ page.spiel.tore_heim }}:{{ page.spiel.tore_gast }}</span>
       <span class="ergebnis__team">{{ page.spiel.gast }}</span>

@@ -69,7 +69,10 @@
     if (schalter && schalter.getAttribute('aria-expanded') === 'true') { setzeMobil(false); schalter.focus(); }
   });
   document.addEventListener('click', function (e) {
-    if (!band.contains(e.target)) schliesseGruppen(null);
+    if (band.contains(e.target)) return;
+    schliesseGruppen(null);
+    // Klick neben das Menü schließt es.
+    if (schalter && schalter.getAttribute('aria-expanded') === 'true') setzeMobil(false);
   });
   schmal.addEventListener('change', function () { setzeMobil(false); schliesseGruppen(null); });
 

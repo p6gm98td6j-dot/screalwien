@@ -21,6 +21,8 @@ layout: default
     <p class="nachwuchs__mit">Du bist im Jahrgang {{ t.jahrgang }} geboren und willst mitspielen? <a href="{{ '/kontakt/#probetraining' | relative_url }}">Probetraining vereinbaren</a></p>
   </section>
 
+  {% include torschuetzen.html liste=t.torschuetzen %}
+
   <section class="block" aria-labelledby="h-spiele">
     <h2 id="h-spiele">Nächste Spiele</h2>
     <ol class="termine-raster">

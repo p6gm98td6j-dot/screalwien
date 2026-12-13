@@ -154,58 +154,52 @@ p { margin: 0 0 1em; }
   font-family: var(--display); font-weight: 800; font-size: 1.25rem;
   text-decoration: none; letter-spacing: -0.01em; white-space: nowrap;
 }
-.menue { margin-left: auto; }
-.menue__liste { display: flex; gap: .25rem; list-style: none; margin: 0; padding: 0; }
-.menue__link {
-  position: relative; display: block;
-  padding: .6rem .9rem;
-  font: inherit; font-weight: 600; font-size: 1rem; color: #fff;
-  background: none; border: 0; cursor: pointer; text-decoration: none;
-}
-.menue__link::after {
-  content: ""; position: absolute; left: .9rem; right: .9rem; bottom: .2rem;
-  height: 2px; background: var(--mint);
-  transform: scaleX(0); transform-origin: left; transition: transform .2s;
-}
-.menue__link:hover::after, .menue__link[aria-current="page"]::after,
-.menue__link[aria-expanded="true"]::after { transform: scaleX(1); }
-button.menue__link::before {
-  content: ""; float: right; margin: .55rem 0 0 .45rem;
-  width: .4rem; height: .4rem; border: solid currentColor; border-width: 0 2px 2px 0;
-  transform: rotate(45deg); transition: transform .2s;
-}
-button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); margin-top: .75rem; }
+.band__leiste { position: relative; }
+.band__name { margin-right: auto; }
 
-.paneel {
+/* Burgermenü: immer sichtbar, öffnet ein kompaktes Feld oben rechts */
+.band__schalter {
+  display: grid; place-items: center; flex: none;
+  width: 44px; height: 44px; background: none; border: 0; color: #fff; cursor: pointer; border-radius: 50%;
+}
+.band__schalter:hover { background: rgb(255 255 255 / .12); }
+.band__striche, .band__striche::before, .band__striche::after {
+  display: block; width: 22px; height: 2px; background: currentColor; transition: transform .2s;
+}
+.band__striche { position: relative; }
+.band__striche::before, .band__striche::after { content: ""; position: absolute; left: 0; }
+.band__striche::before { top: -7px; }
+.band__striche::after { top: 7px; }
+.band__schalter[aria-expanded="true"] .band__striche { background: transparent; }
+.band__schalter[aria-expanded="true"] .band__striche::before { transform: translateY(7px) rotate(45deg); }
+.band__schalter[aria-expanded="true"] .band__striche::after { transform: translateY(-7px) rotate(-45deg); }
+
+.menue {
   display: none;
-  position: absolute; left: 0; right: 0; top: var(--band-h);
+  position: absolute; top: calc(var(--band-h) - .25rem); right: var(--rand);
+  width: min(20rem, calc(100vw - 1.5rem));
+  max-height: calc(100svh - var(--band-h) - 1rem); overflow-y: auto;
+  padding: .75rem 1.25rem 1.25rem;
   background: var(--papier); color: var(--tinte);
-  border-bottom: 4px solid var(--mint);
-  box-shadow: 0 24px 40px rgb(17 5 64 / .18);
+  border-radius: var(--radius); border-top: 4px solid var(--wein);
+  box-shadow: 0 20px 40px rgb(17 5 64 / .28);
 }
-.menue__gruppe.offen .paneel { display: block; }
-.paneel__innen {
-  max-width: var(--breite); margin-inline: auto; padding: 2rem var(--rand) 2.25rem;
-  display: grid; grid-template-columns: 1fr 1fr .8fr; gap: 1.5rem;
+.menue.offen { display: block; }
+.menue__liste { list-style: none; margin: 0; padding: 0; }
+.menue__liste li + li { border-top: 1px solid var(--linie); }
+.menue__link {
+  display: block; padding: .6rem 0;
+  font-family: var(--display); font-weight: 800; font-size: 1.25rem; text-decoration: none; color: inherit;
 }
-.paneel__bild { text-decoration: none; }
-.paneel__bild img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; border-radius: var(--radius); }
-.paneel__bild span { display: block; margin-top: .75rem; color: var(--grau); }
-.paneel__bild strong { display: block; font-family: var(--display); font-size: 1.375rem; color: var(--tinte); }
-.paneel__bild:hover strong { color: var(--wein-text); }
-.paneel__links, .paneel__gross { list-style: none; margin: 0; padding: 0; }
-.paneel__links li + li { border-top: 1px solid var(--linie); }
-.paneel__links a { display: block; padding: .8rem 0; font-weight: 600; text-decoration: none; }
-.paneel__links a:hover { color: var(--wein-text); }
-.paneel__innen--text { grid-template-columns: 1fr; }
-.paneel__gross { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
-.paneel__gross a {
-  display: block; text-decoration: none;
-  font-family: var(--display); font-weight: 800; font-size: 1.5rem;
-  padding-top: 1rem; border-top: 2px solid var(--akzent);
+.menue__liste--klein .menue__link { font-family: var(--text); font-weight: 600; font-size: 1rem; padding: .5rem 0; }
+.menue__link:hover, .menue__link[aria-current="page"] { color: var(--wein-text); }
+.menue__titel { margin: 1rem 0 .5rem; font-size: .8125rem; font-weight: 600; color: var(--grau); }
+.menue__teams { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; }
+.menue__teams a {
+  display: block; min-width: 3.25rem; padding: .45rem .7rem; border-radius: var(--radius); text-align: center;
+  background: var(--nacht); color: #fff; font-family: var(--display); font-weight: 800; text-decoration: none;
 }
-.paneel__gross a:hover { color: var(--wein-text); border-color: var(--wein); }
-.paneel__gross span { display: block; font-family: var(--text); font-weight: 400; font-size: .9375rem; color: var(--grau); margin-top: .35rem; }
+.menue__teams a:hover, .menue__teams a[aria-current="page"] { background: var(--wein); }
 
 .band__aktion {
   flex: none;
@@ -214,7 +208,6 @@ button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); m
   font-weight: 700; font-size: .9375rem; text-decoration: none;
 }
 .band__aktion:hover { background: #fff; }
-.band__schalter { display: none; }
 
 .band__spiel {
   background: var(--tief); color: var(--mint-hell);
@@ -230,45 +223,8 @@ button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); m
   :root { --band-h: 60px; }
   .band__wappen, .band__wappen img { width: 52px; }
   .band__wappen { margin-top: 8px; }
-  /* Name schiebt alles Weitere nach rechts: das Menü sitzt immer oben rechts in der Ecke. */
-  .band__name { margin-right: auto; }
-  .band__schalter {
-    display: grid; place-items: center;
-    width: 44px; height: 44px; background: none; border: 0; color: #fff; cursor: pointer;
-  }
-  .band__striche, .band__striche::before, .band__striche::after {
-    display: block; width: 22px; height: 2px; background: currentColor; transition: transform .2s;
-  }
-  .band__striche { position: relative; }
-  .band__striche::before, .band__striche::after { content: ""; position: absolute; left: 0; }
-  .band__striche::before { top: -7px; }
-  .band__striche::after { top: 7px; }
-  .band__schalter[aria-expanded="true"] .band__striche { background: transparent; }
-  .band__schalter[aria-expanded="true"] .band__striche::before { transform: translateY(7px) rotate(45deg); }
-  .band__schalter[aria-expanded="true"] .band__striche::after { transform: translateY(-7px) rotate(-45deg); }
-
-  .menue {
-    display: none;
-    position: fixed; inset: var(--band-h) 0 0 0;
-    background: var(--wein); overflow-y: auto;
-    padding: 1.5rem var(--rand) 3rem;
-  }
-  .menue.offen { display: block; }
-  .menue__liste { flex-direction: column; gap: 0; }
-  .menue__liste > li { border-bottom: 1px solid rgb(255 255 255 / .12); }
-  .menue__link { width: 100%; text-align: left; padding: 1rem 0; font-family: var(--display); font-weight: 800; font-size: 1.75rem; }
-  .menue__link::after { display: none; }
-  button.menue__link::before { margin-top: 1.1rem; }
-  .paneel { position: static; background: none; color: #fff; border: 0; box-shadow: none; }
-  .paneel__innen, .paneel__gross { display: block; padding: 0 0 1rem; }
-  .paneel__bild { display: block; margin-bottom: 1rem; }
-  .paneel__bild img { display: none; }
-  .paneel__bild span, .paneel__bild strong, .paneel__gross span { color: rgb(255 255 255 / .75); margin: 0; }
-  .paneel__bild strong { color: #fff; font-size: 1.125rem; }
-  .paneel__links li + li { border-color: rgb(255 255 255 / .12); }
-  .paneel__gross a { border: 0; padding: .5rem 0; font-size: 1.125rem; color: #fff; }
   .band__spiel { padding-left: calc(var(--rand) + 64px); }
-  body.menue-offen { overflow: hidden; }
+  .menue { right: .75rem; }
 }
 
 /* ---------- Bühne (Startseite): Wappen groß auf Weinrot ---------- */
@@ -519,12 +475,13 @@ button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); m
 .teams__feld .u-banner__name { font-size: clamp(3rem, 6vw, 5.25rem); }
 /* Platz unten für die Beschreibung, damit sie den Namen nicht überdeckt */
 .teams__feld .u-banner { padding-bottom: 3.25rem; }
+/* Kacheln schlicht: einfarbig, ohne Streifen und Wappen */
+.teams__feld .u-banner { background: var(--nacht); transition: transform .6s cubic-bezier(.2,.7,.2,1), background-color .25s; }
+.teams__feld .u-banner__wappen { display: none; }
 @media (max-width: 640px) { .teams__feld .u-banner__name { font-size: 2.75rem; } .teams__feld .u-banner { padding-bottom: 3.75rem; } .teams__text { font-size: .8125rem; left: .75rem; right: .75rem; } }
 .teams__feld:hover .u-banner, .teams__feld:focus-visible .u-banner {
   transform: scale(1.08);
-  background:
-    repeating-linear-gradient(115deg, transparent 0 46px, rgb(255 255 255 / .1) 46px 50px),
-    radial-gradient(ellipse 80% 90% at 30% 40%, #c8142c, var(--wein) 70%);
+  background: var(--wein);
 }
 .teams__feld:hover .u-banner__name, .teams__feld:focus-visible .u-banner__name { text-shadow: 0 .06em 0 var(--nacht); }
 .teams__feld:focus-visible { outline-offset: 3px; }
@@ -579,6 +536,22 @@ article.seite { max-width: var(--breite); margin-inline: auto; padding-inline: v
 .block h2 { font-size: clamp(1.75rem, 3.5vw, 2.75rem); margin-bottom: 1.5rem; }
 .block h3 { font-size: 1.375rem; margin-bottom: 1rem; }
 .block__unter { margin-top: 2rem; }
+/* Torschützen: Porträt, Name, Torzahl groß */
+.tore { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(10.5rem, 1fr)); gap: .75rem; }
+@media (max-width: 640px) { .tore { grid-template-columns: 1fr 1fr; } .tore__zahl { font-size: 2.5rem; } .tore__name { font-size: .875rem; padding-right: 3.25rem; } }
+.tore__eintrag {
+  position: relative; display: grid; grid-template-rows: auto auto; overflow: hidden;
+  background: var(--nacht); color: #fff; border-radius: var(--radius);
+}
+.tore__bild { width: 100%; aspect-ratio: 1; object-fit: cover; display: block; }
+.tore__name { padding: .7rem .85rem .9rem; font-weight: 700; line-height: 1.25; padding-right: 4.25rem; }
+.tore__zahl {
+  position: absolute; right: .6rem; bottom: .35rem;
+  font-family: var(--display); font-weight: 800; font-size: 3.25rem; line-height: 1; letter-spacing: -0.04em;
+  color: var(--mint); text-shadow: 0 .05em 0 var(--wein);
+}
+.tore__eintrag:first-child { background: var(--wein); }
+.tore__eintrag:first-child .tore__zahl { color: #fff; text-shadow: 0 .05em 0 var(--nacht); }
 .quelle { font-size: .875rem; color: var(--grau); margin-top: .75rem; }
 .quelle a { color: var(--wein-text); }
 
@@ -594,9 +567,11 @@ article.seite { max-width: var(--breite); margin-inline: auto; padding-inline: v
 .tabelle .t { text-align: left; font-weight: 500; }
 .tabelle tbody th { font-weight: 500; }
 .tabelle .pkt { font-weight: 700; }
-.tabelle tr.eigen { background: var(--mint-flaeche); }
-.tabelle tr.eigen th, .tabelle tr.eigen td { font-weight: 700; }
-.tabelle tr.eigen td:first-child { box-shadow: inset 4px 0 0 var(--wein); }
+/* Eigene Zeile: Vereinsblau, weiße Schrift, kleines Wappen */
+.tabelle tr.eigen { background: var(--nacht); color: #fff; }
+.tabelle tr.eigen th, .tabelle tr.eigen td { font-weight: 700; border-bottom-color: var(--nacht); }
+.tabelle tr.eigen td:first-child { box-shadow: inset 4px 0 0 var(--mint); }
+.tabelle__wappen { display: inline-block; vertical-align: middle; width: 1.25rem; height: auto; margin: -.2rem .5rem 0 0; }
 .tabelle--kompakt tbody tr:last-child th, .tabelle--kompakt tbody tr:last-child td { border-bottom: 0; }
 @media (max-width: 640px) { .tabelle .weg { display: none; } }
 
@@ -615,7 +590,11 @@ article.seite { max-width: var(--breite); margin-inline: auto; padding-inline: v
 .spiel__heim { text-align: right; }
 .spiel .wir { font-weight: 700; }
 .spiel__mitte { text-align: center; }
-.spiel__stand { display: inline-block; min-width: 3.5rem; padding: .2rem .5rem; border-radius: 4px; background: var(--fuell); color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
+.spiel__stand { display: inline-block; min-width: 3.5rem; padding: .3rem .55rem; border-radius: 4px; background: var(--fuell); color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
+/* Ergebnis eingefärbt: Sieg Türkis, Unentschieden Grau, Niederlage Weinrot */
+.spiel--s .spiel__stand { background: var(--mint); color: var(--tief); }
+.spiel--u .spiel__stand { background: #8d89a3; color: #fff; }
+.spiel--n .spiel__stand { background: var(--wein); color: #fff; }
 .spiel__zeit { color: var(--grau); font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) {
   .spiel { grid-template-columns: 1fr 4.5rem 1fr; }
@@ -671,7 +650,9 @@ article.seite { max-width: var(--breite); margin-inline: auto; padding-inline: v
 }
 .ergebnis__team { font-family: var(--display); font-weight: 700; font-size: 1.125rem; line-height: 1.2; }
 .ergebnis__team:first-child { text-align: right; }
-.ergebnis__stand { font-family: var(--display); font-weight: 800; font-size: 2.75rem; letter-spacing: -0.03em; color: var(--mint); font-variant-numeric: tabular-nums; }
+.ergebnis__stand { font-family: var(--display); font-weight: 800; font-size: 2.75rem; letter-spacing: -0.03em; color: #fff; padding: .1rem .9rem; border-radius: var(--radius); background: #8d89a3; font-variant-numeric: tabular-nums; }
+.ergebnis--s .ergebnis__stand { background: var(--mint); color: var(--tief); }
+.ergebnis--n .ergebnis__stand { background: var(--wein); }
 .beitrag__bild { margin: 0 0 2.5rem; }
 .beitrag__bild img { width: 100%; aspect-ratio: 2 / 1; object-fit: cover; border-radius: var(--radius); }
 .beitrag__ohnebild { display: grid; place-items: center; aspect-ratio: 4 / 1; border-radius: var(--radius); background: var(--nacht); margin-bottom: 2.5rem; }
