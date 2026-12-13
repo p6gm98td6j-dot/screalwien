@@ -10,7 +10,7 @@
     {%- if wir > die -%}{%- assign wertung = "s" -%}{%- elsif wir == die -%}{%- assign wertung = "u" -%}{%- else -%}{%- assign wertung = "n" -%}{%- endif -%}
   {%- endif -%}
   <li class="spiel{% if wertung != '' %} spiel--{{ wertung }}{% endif %}">
-    <span class="spiel__datum"><time datetime="{{ g.datum }}">{% include datum.html d=g.datum %}</time><span class="spiel__runde">{{ g.runde }}. Runde, {% if heim %}Heimspiel{% else %}Auswärts{% endif %}</span></span>
+    <span class="spiel__datum"><time datetime="{{ g.datum }}">{% include datum.html d=g.datum %}</time><span class="spiel__runde">{{ g.bewerb | default: "Meisterschaft" }}{% if g.runde %}, {{ g.runde }}. Runde{% endif %}, {% if heim %}Heimspiel{% else %}Auswärts{% endif %}</span></span>
     <span class="spiel__heim{% if heim %} wir{% endif %}">{{ g.heim }}</span>
     <span class="spiel__mitte">
       {%- if g.tore_heim != nil -%}

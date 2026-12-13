@@ -22,18 +22,25 @@ koerper: start
     </div>
     <div class="filter filter--termine" role="group" aria-label="Spiele nach Mannschaft filtern" data-termine-filter hidden>
       <button type="button" aria-pressed="true" data-wert="alle">Alle</button>
-      <button type="button" aria-pressed="false" data-wert="Kampfmannschaft">Kampfmannschaft</button>
-      <button type="button" aria-pressed="false" data-wert="U23">U23</button>
+      <button type="button" aria-pressed="false" data-wert="KM &amp; U23">KM &amp; U23</button>
       {%- for t in site.data.nachwuchs.teams %}
       <button type="button" aria-pressed="false" data-wert="{{ t.name }}">{{ t.name }}</button>
       {%- endfor %}
     </div>
   </div>
   <ol class="querleiste termine__leiste" id="termine-liste" tabindex="0" aria-labelledby="h-termine">
-    {%- for g in site.data.km.testspiele -%}{% include termin.html g=g team="Kampfmannschaft" gruppe="kader" %}{%- endfor -%}
-    {%- for g in site.data.km.spiele -%}{%- if g.tore_heim == nil -%}{% include termin.html g=g team="Kampfmannschaft" gruppe="kader" %}{%- endif -%}{%- endfor -%}
-    {%- for g in site.data.reserve.testspiele -%}{% include termin.html g=g team="U23" gruppe="kader" %}{%- endfor -%}
-    {%- for g in site.data.reserve.spiele -%}{%- if g.tore_heim == nil -%}{% include termin.html g=g team="U23" gruppe="kader" %}{%- endif -%}{%- endfor -%}
+    {%- comment -%} KM und U23 spielen meist am selben Tag gegen denselben Gegner: dann eine gemeinsame Karte. {%- endcomment -%}
+    {%- assign offen_u23 = site.data.reserve.spiele | where: "tore_heim", nil -%}
+    {%- for g in site.data.km.testspiele -%}{% include termin.html g=g team="Kampfmannschaft" gruppe="kader" filter="KM & U23" %}{%- endfor -%}
+    {%- for g in site.data.km.spiele -%}{%- if g.tore_heim == nil -%}
+      {%- assign paar = offen_u23 | where: "datum", g.datum | where: "heim", g.heim | where: "gast", g.gast | first -%}
+      {%- if paar -%}{% include termin.html g=g g2=paar team="KM & U23" gruppe="kader" filter="KM & U23" %}{%- else -%}{% include termin.html g=g team="Kampfmannschaft" gruppe="kader" filter="KM & U23" %}{%- endif -%}
+    {%- endif -%}{%- endfor -%}
+    {%- for g in site.data.reserve.testspiele -%}{% include termin.html g=g team="U23" gruppe="kader" filter="KM & U23" %}{%- endfor -%}
+    {%- for g in offen_u23 -%}
+      {%- assign paar = site.data.km.spiele | where: "datum", g.datum | where: "heim", g.heim | where: "gast", g.gast | first -%}
+      {%- unless paar -%}{% include termin.html g=g team="U23" gruppe="kader" filter="KM & U23" %}{%- endunless -%}
+    {%- endfor -%}
     {%- for t in site.data.nachwuchs.teams -%}
       {%- for g in t.spiele -%}{%- if g.tore_heim == nil -%}{% include termin.html g=g team=t.name gruppe="nachwuchs" %}{%- endif -%}{%- endfor -%}
     {%- endfor %}

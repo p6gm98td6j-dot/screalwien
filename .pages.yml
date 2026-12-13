@@ -62,7 +62,8 @@ content:
         type: object
         list: true
         fields:
-          - { name: runde, label: "Runde", type: number }
+          - { name: runde, label: "Runde (optional)", type: number }
+          - { name: bewerb, label: "Bewerb (leer = Meisterschaft, z. B. Cup)", type: string }
           - { name: datum, label: "Datum", type: date }
           - { name: zeit, label: "Anpfiff (z. B. 16:00)", type: string }
           - { name: heim, label: "Heim", type: string }

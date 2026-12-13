@@ -1,13 +1,18 @@
 {%- comment -%}
   Eine Karte in der Leiste „Nächste Spiele“ auf der Startseite.
-  Aufruf: include termin.html g=SPIEL team="Kampfmannschaft" gruppe="kader|nachwuchs"
+  Aufruf: include termin.html g=SPIEL team="Kampfmannschaft" gruppe="kader|nachwuchs" [filter="KM & U23"] [g2=U23-SPIEL am selben Tag]
 {%- endcomment -%}
 {%- assign g = include.g -%}
 {%- assign heim = false -%}{%- if g.heim == "SC Real Wien" -%}{%- assign heim = true -%}{%- endif -%}
 {%- assign auswaerts = false -%}{%- if g.turnier == nil and heim == false -%}{%- assign auswaerts = true -%}{%- endif -%}
-<li class="termin termin--{{ include.gruppe }}{% if auswaerts %} termin--auswaerts{% endif %}" data-beginn="{{ g.datum }}T{{ g.zeit }}" data-team="{{ include.team }}">
+<li class="termin termin--{{ include.gruppe }}{% if auswaerts %} termin--auswaerts{% endif %}" data-beginn="{{ g.datum }}T{% if include.g2 %}{{ include.g2.zeit }}{% else %}{{ g.zeit }}{% endif %}" data-team="{{ include.filter | default: include.team }}">
   <span class="termin__kopf"><span class="termin__team">{{ include.team }}</span>{% if auswaerts %}<span class="termin__auswaerts">Auswärts</span>{% elsif g.turnier == nil %}<span class="termin__heim">Heimspiel</span>{% endif %}</span>
+  {%- if include.g2 %}
+  <span class="termin__wann"><time datetime="{{ g.datum }}T{{ include.g2.zeit }}">{% include datum.html d=g.datum %}</time></span>
+  <span class="termin__zeiten"><span>U23 {{ include.g2.zeit }} Uhr</span><span>KM {{ g.zeit }} Uhr</span></span>
+  {%- else %}
   <span class="termin__wann"><time datetime="{{ g.datum }}T{{ g.zeit }}">{% include datum.html d=g.datum %}</time>, {{ g.zeit }} Uhr</span>
+  {%- endif %}
   {%- if g.turnier %}
   <span class="termin__paarung"><span class="wir">{{ g.turnier }}</span></span>
   {%- else %}

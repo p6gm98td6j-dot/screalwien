@@ -1,4 +1,4 @@
-# Tabelle: ECHTE DATEN (Stand Dezember 2026). Spielplan darunter noch BEISPIELDATEN.
+# Tabelle und Herbst-Ergebnisse: ECHTE DATEN (Stand 13.12.2026). Frühjahrstermine und Testspiele: BEISPIELDATEN.
 # Tabelle: nach jeder Runde die Werte aus der offiziellen Tabelle übernehmen.
 # Spiele: nach dem Spiel tore_heim und tore_gast eintragen (null = noch nicht gespielt).
 liga: "1. Klasse B U23"
@@ -17,217 +17,148 @@ tabelle:
   - { platz: 10, verein: "SC Kopten", sp: 10, s: 1, u: 1, n: 8, tore: 15, gegentore: 32, diff: -17, punkte: 4 }
   - { platz: 11, verein: "Patron Wien", sp: 10, s: 0, u: 1, n: 9, tore: 15, gegentore: 60, diff: -45, punkte: 1 }
 spiele:
-  - runde: 1
-    datum: "2026-08-22"
-    zeit: "13:45"
-    heim: "SC Real Wien"
-    gast: "FC Alte Donau"
-    tore_heim: 2
-    tore_gast: 1
-    ort: "Sportanlage Beispielgasse"
-  - runde: 2
-    datum: "2026-08-29"
-    zeit: "13:45"
-    heim: "SK Simmering Ost"
+  - datum: "2026-09-12"
+    zeit: "14:00"
+    heim: "WBC - IX"
     gast: "SC Real Wien"
-    tore_heim: 0
-    tore_gast: 2
-    ort: "Sportplatz SK Simmering Ost"
-  - runde: 3
-    datum: "2026-09-05"
-    zeit: "13:45"
+    tore_heim: 9
+    tore_gast: 0
+    ort: ""
+  - datum: "2026-09-20"
+    zeit: "11:45"
     heim: "SC Real Wien"
-    gast: "Kaisermühlen United"
-    tore_heim: 0
-    tore_gast: 1
-    ort: "Sportanlage Beispielgasse"
-  - runde: 4
-    datum: "2026-09-12"
-    zeit: "13:45"
-    heim: "FC Gürtel 05"
-    gast: "SC Real Wien"
-    tore_heim: 2
-    tore_gast: 2
-    ort: "Sportplatz FC Gürtel 05"
-  - runde: 5
-    datum: "2026-09-19"
-    zeit: "13:45"
-    heim: "SC Real Wien"
-    gast: "ESV Westbahn"
-    tore_heim: 1
-    tore_gast: 2
-    ort: "Sportanlage Beispielgasse"
-  - runde: 6
-    datum: "2026-09-26"
-    zeit: "13:45"
-    heim: "1. FC Ottakring Nord"
-    gast: "SC Real Wien"
-    tore_heim: 1
-    tore_gast: 1
-    ort: "Sportplatz 1. FC Ottakring Nord"
-  - runde: 7
-    datum: "2026-10-03"
-    zeit: "13:45"
-    heim: "SC Real Wien"
-    gast: "SV Steinhof"
-    tore_heim: 1
-    tore_gast: 1
-    ort: "Sportanlage Beispielgasse"
-  - runde: 8
-    datum: "2026-10-10"
-    zeit: "13:45"
-    heim: "FC Laaer Berg"
-    gast: "SC Real Wien"
-    tore_heim: 0
+    gast: "Teco7 FC"
+    tore_heim: 8
     tore_gast: 3
-    ort: "Sportplatz FC Laaer Berg"
-  - runde: 9
-    datum: "2026-10-17"
-    zeit: "13:45"
-    heim: "SC Real Wien"
-    gast: "SC Wienfluss"
-    tore_heim: 1
-    tore_gast: 1
     ort: "Sportanlage Beispielgasse"
-  - runde: 10
-    datum: "2026-10-24"
-    zeit: "13:45"
-    heim: "Union Kahlenberg"
+  - datum: "2026-10-03"
+    zeit: "19:30"
+    heim: "RB Jedlesee"
+    gast: "SC Real Wien"
+    tore_heim: 3
+    tore_gast: 3
+    ort: ""
+  - datum: "2026-10-11"
+    zeit: "11:45"
+    heim: "SC Real Wien"
+    gast: "Wollers Komet"
+    tore_heim: 5
+    tore_gast: 0
+    ort: "Sportanlage Beispielgasse"
+  - datum: "2026-10-18"
+    zeit: "16:00"
+    heim: "SC Kopten"
     gast: "SC Real Wien"
     tore_heim: 1
     tore_gast: 4
-    ort: "Sportplatz Union Kahlenberg"
-  - runde: 11
-    datum: "2026-10-31"
-    zeit: "13:45"
+    ort: ""
+  - datum: "2026-10-25"
+    zeit: "11:45"
     heim: "SC Real Wien"
-    gast: "ASV Lobau"
-    tore_heim: 0
-    tore_gast: 2
-    ort: "Sportanlage Beispielgasse"
-  - runde: 12
-    datum: "2026-11-07"
-    zeit: "13:45"
-    heim: "SV Donaukanal"
-    gast: "SC Real Wien"
-    tore_heim: 4
-    tore_gast: 2
-    ort: "Sportplatz SV Donaukanal"
-  - runde: 13
-    datum: "2026-11-14"
-    zeit: "13:45"
-    heim: "SC Real Wien"
-    gast: "FC Praterstern"
+    gast: "Football ProSchool Vienna"
     tore_heim: 1
+    tore_gast: 1
+    ort: "Sportanlage Beispielgasse"
+  - datum: "2026-11-08"
+    zeit: "11:45"
+    heim: "SC Real Wien"
+    gast: "Bozok Wien"
+    tore_heim: 5
     tore_gast: 5
     ort: "Sportanlage Beispielgasse"
-  - runde: 14
-    datum: "2027-03-13"
-    zeit: "13:45"
-    heim: "FC Alte Donau"
+  - datum: "2026-11-15"
+    zeit: "13:30"
+    heim: "Austria XVII"
     gast: "SC Real Wien"
-    tore_heim: null
-    tore_gast: null
-    ort: "Sportplatz FC Alte Donau"
-  - runde: 15
-    datum: "2027-03-20"
-    zeit: "13:45"
+    tore_heim: 1
+    tore_gast: 2
+    ort: ""
+  - datum: "2026-11-22"
+    zeit: "11:45"
     heim: "SC Real Wien"
-    gast: "SK Simmering Ost"
+    gast: "Patron Wien"
+    tore_heim: 3
+    tore_gast: 1
+    ort: "Sportanlage Beispielgasse"
+  - datum: "2026-12-13"
+    zeit: "13:00"
+    heim: "FC Brigittenau"
+    gast: "SC Real Wien"
+    tore_heim: 0
+    tore_gast: 8
+    ort: ""
+  # --- Frühjahr: BEISPIELTERMINE (Gegner stimmen, Datum und Uhrzeit erfunden) ---
+  - datum: "2027-03-14"
+    zeit: "11:45"
+    heim: "SC Real Wien"
+    gast: "WBC - IX"
     tore_heim: null
     tore_gast: null
     ort: "Sportanlage Beispielgasse"
-  - runde: 16
-    datum: "2027-03-27"
+  - datum: "2027-03-21"
     zeit: "13:45"
-    heim: "Kaisermühlen United"
+    heim: "Teco7 FC"
     gast: "SC Real Wien"
     tore_heim: null
     tore_gast: null
-    ort: "Sportplatz Kaisermühlen United"
-  - runde: 17
-    datum: "2027-04-03"
-    zeit: "13:45"
+    ort: ""
+  - datum: "2027-04-04"
+    zeit: "11:45"
     heim: "SC Real Wien"
-    gast: "FC Gürtel 05"
+    gast: "RB Jedlesee"
     tore_heim: null
     tore_gast: null
     ort: "Sportanlage Beispielgasse"
-  - runde: 18
-    datum: "2027-04-10"
+  - datum: "2027-04-11"
     zeit: "13:45"
-    heim: "ESV Westbahn"
+    heim: "Wollers Komet"
     gast: "SC Real Wien"
     tore_heim: null
     tore_gast: null
-    ort: "Sportplatz ESV Westbahn"
-  - runde: 19
-    datum: "2027-04-17"
-    zeit: "13:45"
+    ort: ""
+  - datum: "2027-04-18"
+    zeit: "11:45"
     heim: "SC Real Wien"
-    gast: "1. FC Ottakring Nord"
+    gast: "SC Kopten"
     tore_heim: null
     tore_gast: null
     ort: "Sportanlage Beispielgasse"
-  - runde: 20
-    datum: "2027-04-24"
+  - datum: "2027-04-25"
     zeit: "13:45"
-    heim: "SV Steinhof"
+    heim: "Football ProSchool Vienna"
     gast: "SC Real Wien"
     tore_heim: null
     tore_gast: null
-    ort: "Sportplatz SV Steinhof"
-  - runde: 21
-    datum: "2027-05-01"
+    ort: ""
+  - datum: "2027-05-09"
     zeit: "13:45"
+    heim: "Bozok Wien"
+    gast: "SC Real Wien"
+    tore_heim: null
+    tore_gast: null
+    ort: ""
+  - datum: "2027-05-16"
+    zeit: "11:45"
     heim: "SC Real Wien"
-    gast: "FC Laaer Berg"
+    gast: "Austria XVII"
     tore_heim: null
     tore_gast: null
     ort: "Sportanlage Beispielgasse"
-  - runde: 22
-    datum: "2027-05-08"
+  - datum: "2027-05-23"
     zeit: "13:45"
-    heim: "SC Wienfluss"
+    heim: "Patron Wien"
     gast: "SC Real Wien"
     tore_heim: null
     tore_gast: null
-    ort: "Sportplatz SC Wienfluss"
-  - runde: 23
-    datum: "2027-05-15"
-    zeit: "13:45"
+    ort: ""
+  - datum: "2027-05-30"
+    zeit: "11:45"
     heim: "SC Real Wien"
-    gast: "Union Kahlenberg"
+    gast: "FC Brigittenau"
     tore_heim: null
     tore_gast: null
     ort: "Sportanlage Beispielgasse"
-  - runde: 24
-    datum: "2027-05-22"
-    zeit: "13:45"
-    heim: "ASV Lobau"
-    gast: "SC Real Wien"
-    tore_heim: null
-    tore_gast: null
-    ort: "Sportplatz ASV Lobau"
-  - runde: 25
-    datum: "2027-05-29"
-    zeit: "13:45"
-    heim: "SC Real Wien"
-    gast: "SV Donaukanal"
-    tore_heim: null
-    tore_gast: null
-    ort: "Sportanlage Beispielgasse"
-  - runde: 26
-    datum: "2027-06-05"
-    zeit: "13:45"
-    heim: "FC Praterstern"
-    gast: "SC Real Wien"
-    tore_heim: null
-    tore_gast: null
-    ort: "Sportplatz FC Praterstern"
 
-# Vorbereitung: Testspiele und Turniere außerhalb der Meisterschaft.
-# Bei Turnieren steht statt heim/gast der Name des Turniers (turnier).
 testspiele:
   - datum: "2027-02-06"
     zeit: "14:30"

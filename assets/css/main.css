@@ -337,6 +337,7 @@ p { margin: 0 0 1em; }
 .termin__heim { color: var(--grau); font-weight: 600; padding-inline: 0; }
 .termin__auswaerts { background: var(--rot); color: #fff; }
 .termin__wann { font-size: .9375rem; font-weight: 600; }
+.termin__zeiten { display: flex; flex-wrap: wrap; gap: .25rem .9rem; font-weight: 700; font-variant-numeric: tabular-nums; }
 .termin__paarung {
   display: grid; gap: .15rem; margin-block: .35rem auto;
   font-family: var(--display); font-weight: 700; font-size: 1.125rem; line-height: 1.2;
