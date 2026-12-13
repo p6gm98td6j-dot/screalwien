@@ -19,10 +19,6 @@ koerper: start
   <div class="huelle">
     <div class="abschnitt__kopf">
       <h2 id="h-termine">Nächste Spiele</h2>
-      <div class="leiste-pfeile" data-pfeile-fuer="termine-liste" hidden>
-        <button type="button" class="pfeil pfeil--zurueck" data-schritt="-1"><span class="sr">Frühere Spiele</span></button>
-        <button type="button" class="pfeil" data-schritt="1"><span class="sr">Spätere Spiele</span></button>
-      </div>
     </div>
     <div class="filter filter--termine" role="group" aria-label="Spiele nach Mannschaft filtern" data-termine-filter hidden>
       <button type="button" aria-pressed="true" data-wert="alle">Alle</button>
@@ -47,7 +43,10 @@ koerper: start
   </ol>
   <p class="huelle termine__leer" data-termine-leer hidden>Für diese Mannschaft sind derzeit keine Spiele angesetzt.</p>
   <div class="huelle termine__fuss">
-    <a class="mehr" href="{{ '/spiele/' | relative_url }}">Tabellen und Ergebnisse</a>
+    <div class="leiste-pfeile" data-pfeile-fuer="termine-liste" hidden>
+      <button type="button" class="pfeil pfeil--zurueck" data-schritt="-1"><span class="sr">Frühere Spiele</span></button>
+      <button type="button" class="pfeil" data-schritt="1"><span class="sr">Spätere Spiele</span></button>
+    </div>
   </div>
 </section>
 
@@ -75,24 +74,21 @@ koerper: start
 </section>
 
 <section class="teams" aria-label="Mannschaften">
-  <div class="teams__gross">
+  {%- assign res = site.data.reserve -%}
   <a class="teams__feld" href="{{ '/mannschaften/kampfmannschaft/' | relative_url }}">
-    <img src="{{ '/assets/img/kampfmannschaft-1200.jpg' | relative_url }}" alt="" loading="lazy" width="1200" height="800">
-    <span class="teams__text"><strong>Kampfmannschaft</strong><span>{{ km.liga }}, Platz {{ km.tabelle | where: "verein", "SC Real Wien" | map: "platz" | first }}</span></span>
+    {% include u-banner.html name="KM" %}
+    <span class="teams__text"><strong class="sr">Kampfmannschaft</strong><span>Kampfmannschaft, {{ km.liga }}, Platz {{ km.tabelle | where: "verein", "SC Real Wien" | map: "platz" | first }}</span></span>
   </a>
   <a class="teams__feld" href="{{ '/mannschaften/u23/' | relative_url }}">
-    <img src="{{ '/assets/img/reserve-1200.jpg' | relative_url }}" alt="" loading="lazy" width="1200" height="800">
-    <span class="teams__text"><strong>U23</strong><span>{{ site.data.reserve.liga }}, Platz {{ site.data.reserve.tabelle | where: "verein", "SC Real Wien" | map: "platz" | first }}</span></span>
+    {% include u-banner.html name="U23" %}
+    <span class="teams__text"><strong class="sr">U23</strong><span>{{ res.liga }}, Platz {{ res.tabelle | where: "verein", "SC Real Wien" | map: "platz" | first }}</span></span>
   </a>
-  </div>
-  <div class="teams__nachwuchs">
-    {%- for t in site.data.nachwuchs.teams %}
-    <a class="teams__feld teams__feld--u" href="{{ t.seite | relative_url }}">
-      {% include u-banner.html name=t.name %}
-      <span class="teams__text"><strong class="sr">{{ t.name }}</strong><span>Nachwuchs, Jahrgang {{ t.jahrgang }}</span></span>
-    </a>
-    {%- endfor %}
-  </div>
+  {%- for t in site.data.nachwuchs.teams %}
+  <a class="teams__feld" href="{{ t.seite | relative_url }}">
+    {% include u-banner.html name=t.name %}
+    <span class="teams__text"><strong class="sr">{{ t.name }}</strong><span>Nachwuchs, Jahrgang {{ t.jahrgang }}</span></span>
+  </a>
+  {%- endfor %}
 </section>
 
 <section class="abschnitt abschnitt--mitspielen" aria-labelledby="h-mit">
