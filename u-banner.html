@@ -1,0 +1,5 @@
+{%- comment -%} Banner als Platzhalter für ein Teamfoto. Aufruf: include u-banner.html name="U16" {%- endcomment -%}
+<span class="u-banner" aria-hidden="true">
+  <img class="u-banner__wappen" src="{{ '/assets/img/wappen-256.png' | relative_url }}" alt="" width="206" height="256" loading="lazy">
+  <span class="u-banner__name">{{ include.name }}</span>
+</span>

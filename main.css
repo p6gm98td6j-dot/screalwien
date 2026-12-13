@@ -3,17 +3,25 @@
    vorinstalliert, auf Windows/Android greift die jeweilige Systemschrift. */
 
 :root {
-  --nacht: #211452;
-  --nacht-2: #2e1d6e;
-  --tief: #160d3a;
-  --mint: #60beb3;
-  --mint-hell: #e7f4f1;
-  --wein: #961424;
-  --wein-tief: #6a0d19;
+  --nacht: #1b0a5c;      /* Dunkelblau (Vereinsfarbe) */
+  --nacht-2: #2a1880;
+  --tief: #110540;
+  --mint: #52ccbe;       /* Türkis (Vereinsfarbe) */
+  --mint-hell: #e0f6f3;
+  --wein: #aa0015;       /* Weinrot (Vereinsfarbe) */
+  --wein-tief: #74000e;
+  /* Helles Design */
+  color-scheme: light;
   --papier: #f4f2f7;
   --grund: #e2dfe8;
   --rot: #c8283c;
-  --tinte: #1b1340;
+  --wein-text: #aa0015;
+  --mint-flaeche: #e0f6f3;
+  --kader-flaeche: #e3e0f1;
+  --kader-rand: #1b0a5c;
+  --akzent: #1b0a5c;
+  --fuell: #1b0a5c;
+  --tinte: #170b47;
   --grau: #5d5878;
   --linie: #cdc9d8;
 
@@ -24,6 +32,56 @@
   --rand: clamp(1rem, 4vw, 3rem);
   --breite: 1240px;
   --radius: 6px;
+}
+
+/* Dunkles Design: per Schalter im Menüband oder automatisch nach der Einstellung des Geräts */
+:root[data-thema="dunkel"] {
+  color-scheme: dark;
+  --papier: #34333a;
+  --grund: #27262c;
+  --tinte: #f1eff5;
+  --grau: #b5b0c1;
+  --linie: #4b4853;
+  --rot: #e3485c;
+  --wein-text: #f2909c;
+  --mint-flaeche: #22393a;
+  --kader-flaeche: #25204a;
+  --kader-rand: #6a58d6;
+  --akzent: #d3cdee;
+  --fuell: #3c2a9c;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-thema="hell"]) {
+    color-scheme: dark;
+    --papier: #34333a;
+    --grund: #27262c;
+    --tinte: #f1eff5;
+    --grau: #b5b0c1;
+    --linie: #4b4853;
+    --rot: #e3485c;
+    --wein-text: #f2909c;
+    --mint-flaeche: #22393a;
+    --kader-flaeche: #25204a;
+    --kader-rand: #6a58d6;
+    --akzent: #d3cdee;
+    --fuell: #3c2a9c;
+  }
+}
+
+/* Schalter hell/dunkel im Menüband */
+.band__thema {
+  flex: none; display: grid; place-items: center;
+  width: 2.5rem; height: 2.5rem; border-radius: 50%;
+  border: 0; background: none; color: #fff; cursor: pointer;
+}
+.band__thema:hover { background: rgb(255 255 255 / .12); }
+.band__thema svg { width: 1.3rem; height: 1.3rem; }
+.band__thema .sonne { display: none; }
+:root[data-thema="dunkel"] .band__thema .sonne { display: block; }
+:root[data-thema="dunkel"] .band__thema .mond { display: none; }
+@media (prefers-color-scheme: dark) {
+  :root:not([data-thema="hell"]) .band__thema .sonne { display: block; }
+  :root:not([data-thema="hell"]) .band__thema .mond { display: none; }
 }
 
 @view-transition { navigation: auto; }
@@ -73,8 +131,8 @@ p { margin: 0 0 1em; }
   position: sticky; top: 0; z-index: 50;
   color: #fff;
   /* --deck: 0 = durchsichtig, 1 = deckend. Auf der Startseite setzt das Skript den Wert beim Scrollen. */
-  background: rgb(150 20 36 / var(--deck, 1));
-  box-shadow: 0 10px 30px rgb(60 5 15 / calc(var(--deck, 1) * .3));
+  background: rgb(170 0 21 / var(--deck, 1));
+  box-shadow: 0 10px 30px rgb(70 0 10 / calc(var(--deck, 1) * .3));
   view-transition-name: band;
 }
 .menue-offen .band { --deck: 1; }
@@ -89,7 +147,7 @@ p { margin: 0 0 1em; }
 }
 .band__wappen img {
   width: 64px; height: auto;
-  filter: drop-shadow(0 6px 10px rgb(10 5 30 / .35));
+  filter: drop-shadow(0 6px 10px rgb(12 4 40 / .35));
   transition: opacity .2s;
 }
 .band__name {
@@ -123,7 +181,7 @@ button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); m
   position: absolute; left: 0; right: 0; top: var(--band-h);
   background: var(--papier); color: var(--tinte);
   border-bottom: 4px solid var(--mint);
-  box-shadow: 0 24px 40px rgb(22 13 58 / .18);
+  box-shadow: 0 24px 40px rgb(17 5 64 / .18);
 }
 .menue__gruppe.offen .paneel { display: block; }
 .paneel__innen {
@@ -134,19 +192,19 @@ button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); m
 .paneel__bild img { aspect-ratio: 16 / 9; object-fit: cover; width: 100%; border-radius: var(--radius); }
 .paneel__bild span { display: block; margin-top: .75rem; color: var(--grau); }
 .paneel__bild strong { display: block; font-family: var(--display); font-size: 1.375rem; color: var(--tinte); }
-.paneel__bild:hover strong { color: var(--wein); }
+.paneel__bild:hover strong { color: var(--wein-text); }
 .paneel__links, .paneel__gross { list-style: none; margin: 0; padding: 0; }
 .paneel__links li + li { border-top: 1px solid var(--linie); }
 .paneel__links a { display: block; padding: .8rem 0; font-weight: 600; text-decoration: none; }
-.paneel__links a:hover { color: var(--wein); }
+.paneel__links a:hover { color: var(--wein-text); }
 .paneel__innen--text { grid-template-columns: 1fr; }
 .paneel__gross { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; }
 .paneel__gross a {
   display: block; text-decoration: none;
   font-family: var(--display); font-weight: 800; font-size: 1.5rem;
-  padding-top: 1rem; border-top: 2px solid var(--nacht);
+  padding-top: 1rem; border-top: 2px solid var(--akzent);
 }
-.paneel__gross a:hover { color: var(--wein); border-color: var(--wein); }
+.paneel__gross a:hover { color: var(--wein-text); border-color: var(--wein); }
 .paneel__gross span { display: block; font-family: var(--text); font-weight: 400; font-size: .9375rem; color: var(--grau); margin-top: .35rem; }
 
 .band__aktion {
@@ -172,8 +230,10 @@ button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); m
   :root { --band-h: 60px; }
   .band__wappen, .band__wappen img { width: 52px; }
   .band__wappen { margin-top: 8px; }
+  /* Name schiebt alles Weitere nach rechts: das Menü sitzt immer oben rechts in der Ecke. */
+  .band__name { margin-right: auto; }
   .band__schalter {
-    display: grid; place-items: center; margin-left: auto;
+    display: grid; place-items: center;
     width: 44px; height: 44px; background: none; border: 0; color: #fff; cursor: pointer;
   }
   .band__striche, .band__striche::before, .band__striche::after {
@@ -217,7 +277,7 @@ button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); m
 .start .band__spiel { display: none; }
 .buehne {
   position: relative;
-  background: radial-gradient(ellipse 70% 60% at 50% 45%, #b3203a 0%, var(--wein) 45%, var(--wein-tief) 100%) var(--wein);
+  background: radial-gradient(ellipse 70% 60% at 50% 45%, #c8142c 0%, var(--wein) 45%, var(--wein-tief) 100%) var(--wein);
   color: #fff;
 }
 .buehne__bild {
@@ -270,7 +330,7 @@ button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); m
 .abschnitt { padding-block: clamp(3.5rem, 8vw, 7rem); }
 .abschnitt__kopf { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; margin-bottom: 2rem; }
 .abschnitt__kopf h2 { font-size: clamp(2rem, 4.5vw, 3.5rem); }
-.mehr { font-weight: 600; color: var(--wein); text-decoration: none; white-space: nowrap; }
+.mehr { font-weight: 600; color: var(--wein-text); text-decoration: none; white-space: nowrap; }
 .mehr:hover { text-decoration: underline; }
 
 
@@ -299,7 +359,7 @@ button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); m
   border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(45deg);
 }
 .pfeil--zurueck::before { transform: rotate(-135deg); margin: 0 -.2rem 0 0; }
-.pfeil:hover:not(:disabled) { border-color: var(--wein); color: var(--wein); }
+.pfeil:hover:not(:disabled) { border-color: var(--wein); color: var(--wein-text); }
 .pfeil:disabled { opacity: .35; cursor: default; }
 
 /* ---------- Nächste Spiele ---------- */
@@ -330,9 +390,9 @@ button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); m
 .termin__art { margin-top: .75rem; }
 
 /* Kampfmannschaft und U23: dezent in Violett, Nachwuchs: dezent in Mint */
-.termin--kader { background: #e9e6f4; color: var(--tinte); box-shadow: inset 0 0 0 2px #a59cc8; }
-.termin--kader .termin__team { background: var(--nacht); color: #fff; }
-.termin--nachwuchs { background: var(--mint-hell); color: var(--tinte); box-shadow: inset 0 0 0 2px var(--mint); }
+.termin--kader { background: var(--kader-flaeche); color: var(--tinte); box-shadow: inset 0 0 0 2px var(--kader-rand); }
+.termin--kader .termin__team { background: var(--fuell); color: #fff; }
+.termin--nachwuchs { background: var(--mint-flaeche); color: var(--tinte); box-shadow: inset 0 0 0 2px var(--mint); }
 .termin--nachwuchs .termin__team { background: var(--mint); color: var(--tief); }
 /* Auswärtsspiele: roter Rand, egal welche Mannschaft */
 .termin--auswaerts { box-shadow: inset 0 0 0 2px var(--rot), inset 0 5px 0 var(--rot); }
@@ -345,7 +405,7 @@ button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); m
   border: 2px dashed var(--linie); border-radius: var(--radius);
   background: none; color: var(--tinte); font: inherit; cursor: pointer;
 }
-.termin-mehr button:hover { border-color: var(--nacht); background: var(--papier); }
+.termin-mehr button:hover { border-color: var(--akzent); background: var(--papier); }
 .termin-mehr__titel { font-family: var(--display); font-weight: 800; font-size: 1.25rem; }
 .termin-mehr__zahl { color: var(--grau); font-size: .9375rem; }
 .termine__leer { color: var(--grau); }
@@ -361,6 +421,13 @@ button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); m
 .news-leiste .karte__bild { border-radius: 0; }
 .news-leiste .karte__text { display: block; padding: 1rem 1.25rem 1.4rem; }
 .news-leiste .karte__kurz { display: block; margin-top: .5rem; color: var(--grau); font-size: .9375rem; }
+.news-leiste__eintrag[hidden], .news-leiste__archiv[hidden] { display: none; }
+.termin-mehr a {
+  width: 100%; height: 100%; min-height: 13rem;
+  display: grid; place-content: center; gap: .35rem; text-align: center; text-decoration: none;
+  border: 2px dashed var(--linie); border-radius: var(--radius); color: var(--tinte);
+}
+.termin-mehr a:hover { border-color: var(--akzent); background: var(--papier); }
 
 .news-raster {
   display: grid; gap: 1.25rem 2.5rem;
@@ -379,13 +446,13 @@ button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); m
   display: block; margin-top: .2rem;
   font-family: var(--display); font-weight: 800; font-size: 1.25rem; line-height: 1.15; letter-spacing: -0.01em;
 }
-.karte__link:hover .karte__titel { color: var(--wein); }
+.karte__link:hover .karte__titel { color: var(--wein-text); }
 .karte--gross .karte__titel { font-size: clamp(1.75rem, 3vw, 2.5rem); }
 .karte--gross .karte__kurz { display: block; margin-top: .6rem; color: var(--grau); font-size: 1.125rem; max-width: 46ch; }
 .news-raster .karte:not(.karte--gross) .karte__link { grid-template-columns: 9.5rem 1fr; align-items: center; }
 .news-raster .karte:not(.karte--gross) .karte__bild { aspect-ratio: 4 / 3; }
 
-.abschnitt--spiel { background: var(--mint-hell); }
+.abschnitt--spiel { background: var(--mint-flaeche); }
 .spieltag { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 1.25rem; align-items: stretch; }
 .spieltag__karte {
   background: var(--papier); border-radius: var(--radius); padding: 1.5rem;
@@ -397,7 +464,7 @@ button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); m
   margin-top: auto; display: grid; gap: .3rem;
   font-family: var(--display); font-weight: 700; font-size: 1.25rem; line-height: 1.15;
 }
-.spieltag__paarung strong { font-size: 2.75rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--wein); }
+.spieltag__paarung strong { font-size: 2.75rem; font-weight: 800; letter-spacing: -0.03em; line-height: 1; color: var(--wein-text); }
 .spieltag__karte--naechstes { background: var(--nacht); color: #fff; }
 .spieltag__karte--naechstes .spieltag__datum, .spieltag__ort { color: var(--mint-hell); }
 .spieltag__karte--naechstes .spieltag__paarung strong { color: var(--mint); }
@@ -413,14 +480,49 @@ button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); m
   font-size: clamp(2rem, 5.4vw, 4.75rem);
   color: var(--nacht);
 }
-.js .satz__text .w { color: rgb(33 20 82 / .16); transition: color .25s; }
+.js .satz__text .w { color: rgb(27 10 92 / .16); transition: color .25s; }
 .js .satz__text .w.an { color: var(--nacht); }
 
-.teams { display: grid; grid-template-columns: 1fr 1fr; }
+.teams__gross { display: grid; grid-template-columns: 1fr 1fr; }
+.teams__nachwuchs { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.teams__feld--u { aspect-ratio: 16 / 10; }
+.teams__feld--u::after { background: linear-gradient(180deg, transparent 55%, rgb(17 5 64 / .75)); }
+.teams__feld--u .teams__text { bottom: clamp(1rem, 2.5vw, 1.75rem); }
+@media (max-width: 760px) { .teams__gross { grid-template-columns: 1fr; } }
+
+/* Banner mit dem Teamnamen, Platzhalter für ein Teamfoto */
+.u-banner {
+  position: absolute; inset: 0; overflow: hidden;
+  display: grid; place-items: center;
+  background:
+    repeating-linear-gradient(115deg, transparent 0 46px, rgb(82 204 190 / .14) 46px 50px),
+    radial-gradient(ellipse 80% 90% at 30% 40%, var(--nacht-2), var(--nacht) 70%);
+  transition: transform .6s cubic-bezier(.2,.7,.2,1);
+}
+.u-banner__wappen { position: absolute; right: -6%; bottom: -14%; width: 46%; max-width: 15rem; opacity: .16; transform: rotate(-8deg); }
+.u-banner__name {
+  position: relative; color: #fff;
+  font-family: var(--display); font-weight: 800; letter-spacing: -0.04em; line-height: 1;
+  font-size: clamp(4rem, 9vw, 7.5rem);
+  text-shadow: 0 .06em 0 var(--wein);
+}
+.teams__feld:hover .u-banner, .teams__feld:focus-visible .u-banner { transform: scale(1.08); }
+.teams__feld:focus-visible img { transform: scale(1.04); }
+.team-kopf--banner { height: min(60svh, 34rem); overflow: hidden; }
+.team-kopf--banner .u-banner__name { font-size: clamp(6rem, 18vw, 14rem); }
+.team-kopf--banner .team-kopf__text h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.teams__feld .u-banner .u-banner__wappen, .team-kopf .u-banner .u-banner__wappen {
+  position: absolute; inset: auto -6% -14% auto; width: 46%; max-width: 15rem; height: auto; max-height: none;
+  object-fit: contain; opacity: .16; transform: rotate(-8deg); transition: none;
+}
+.team-kopf .u-banner .u-banner__wappen { max-width: 24rem; }
+.nachwuchs__mit { margin-top: 1.5rem; }
+.nachwuchs__mit a { color: var(--wein-text); font-weight: 600; }
+.termine-raster { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: 1rem; }
 .teams__feld { position: relative; display: block; overflow: hidden; color: #fff; text-decoration: none; aspect-ratio: 4 / 3.4; }
 .teams__feld img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
 .teams__feld:hover img { transform: scale(1.04); }
-.teams__feld::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgb(22 13 58 / .9)); }
+.teams__feld::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgb(17 5 64 / .9)); }
 .teams__text { position: absolute; z-index: 1; left: var(--rand); right: var(--rand); bottom: clamp(1.5rem, 4vw, 3rem); }
 .teams__text strong { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 4.5vw, 3.75rem); letter-spacing: -0.03em; line-height: 1; }
 .teams__text span { display: block; margin-top: .5rem; color: var(--mint-hell); }
@@ -428,18 +530,18 @@ button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); m
 .abschnitt--mitspielen { background: var(--mint); color: var(--tief); }
 .mitspielen h2 { font-size: clamp(2.25rem, 5vw, 4rem); max-width: 14ch; }
 .mitspielen p { margin: 1.25rem 0 2rem; font-size: 1.1875rem; max-width: 44ch; }
-.mitspielen--hell { background: var(--mint-hell); padding: clamp(1.5rem, 4vw, 3rem); border-radius: var(--radius); }
+.mitspielen--hell { background: var(--mint-flaeche); padding: clamp(1.5rem, 4vw, 3rem); border-radius: var(--radius); }
 .mitspielen--hell h2 { font-size: clamp(1.75rem, 3vw, 2.5rem); }
 .knopf {
   display: inline-block; padding: .85rem 1.5rem; border-radius: 999px;
-  background: var(--nacht); color: #fff; font-weight: 700; text-decoration: none;
+  background: var(--fuell); color: #fff; font-weight: 700; text-decoration: none;
 }
 .knopf:hover { background: var(--wein); }
 
 .sponsorenleiste { padding-block: 3.5rem; border-top: 1px solid var(--linie); }
 .sponsorenleiste__titel { font-family: var(--text); font-weight: 600; font-size: .9375rem; letter-spacing: 0; color: var(--grau); margin-bottom: 1.25rem; }
 .sponsorenleiste ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 1rem 3rem; }
-.sponsorenleiste li { font-family: var(--display); font-weight: 800; font-size: clamp(1.25rem, 2.2vw, 1.75rem); color: #8f8aa6; letter-spacing: -0.01em; }
+.sponsorenleiste li { font-family: var(--display); font-weight: 800; font-size: clamp(1.25rem, 2.2vw, 1.75rem); color: var(--grau); letter-spacing: -0.01em; }
 
 /* ---------- Unterseiten ---------- */
 .seite { padding-block: clamp(2.5rem, 6vw, 5rem) clamp(3rem, 8vw, 6rem); }
@@ -449,7 +551,7 @@ article.seite { max-width: var(--breite); margin-inline: auto; padding-inline: v
 .seite__lead { margin: 1rem 0 0; font-size: clamp(1.125rem, 1.8vw, 1.375rem); color: var(--grau); max-width: 48ch; }
 .text { max-width: 68ch; }
 .text h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); margin: 2.5rem 0 .75rem; }
-.text a { color: var(--wein); }
+.text a { color: var(--wein-text); }
 .text .tabelle { margin-block: 1rem; }
 .liste-zwei { list-style: none; padding: 0; margin: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(14rem, 1fr)); gap: 1rem 2rem; }
 .liste-zwei span { display: block; font-size: .875rem; color: var(--grau); }
@@ -464,7 +566,7 @@ article.seite { max-width: var(--breite); margin-inline: auto; padding-inline: v
 .block h3 { font-size: 1.375rem; margin-bottom: 1rem; }
 .block__unter { margin-top: 2rem; }
 .quelle { font-size: .875rem; color: var(--grau); margin-top: .75rem; }
-.quelle a { color: var(--wein); }
+.quelle a { color: var(--wein-text); }
 
 /* Tabelle */
 .tabelle { overflow-x: auto; }
@@ -478,7 +580,7 @@ article.seite { max-width: var(--breite); margin-inline: auto; padding-inline: v
 .tabelle .t { text-align: left; font-weight: 500; }
 .tabelle tbody th { font-weight: 500; }
 .tabelle .pkt { font-weight: 700; }
-.tabelle tr.eigen { background: var(--mint-hell); }
+.tabelle tr.eigen { background: var(--mint-flaeche); }
 .tabelle tr.eigen th, .tabelle tr.eigen td { font-weight: 700; }
 .tabelle tr.eigen td:first-child { box-shadow: inset 4px 0 0 var(--wein); }
 .tabelle--kompakt tbody tr:last-child th, .tabelle--kompakt tbody tr:last-child td { border-bottom: 0; }
@@ -499,7 +601,7 @@ article.seite { max-width: var(--breite); margin-inline: auto; padding-inline: v
 .spiel__heim { text-align: right; }
 .spiel .wir { font-weight: 700; }
 .spiel__mitte { text-align: center; }
-.spiel__stand { display: inline-block; min-width: 3.5rem; padding: .2rem .5rem; border-radius: 4px; background: var(--nacht); color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
+.spiel__stand { display: inline-block; min-width: 3.5rem; padding: .2rem .5rem; border-radius: 4px; background: var(--fuell); color: #fff; font-weight: 700; font-variant-numeric: tabular-nums; }
 .spiel__zeit { color: var(--grau); font-variant-numeric: tabular-nums; }
 @media (max-width: 640px) {
   .spiel { grid-template-columns: 1fr 4.5rem 1fr; }
@@ -508,12 +610,12 @@ article.seite { max-width: var(--breite); margin-inline: auto; padding-inline: v
 }
 
 /* Reiter */
-.reiter__leiste { display: inline-flex; gap: .25rem; padding: .25rem; border-radius: 999px; background: var(--mint-hell); }
+.reiter__leiste { display: inline-flex; gap: .25rem; padding: .25rem; border-radius: 999px; background: var(--mint-flaeche); }
 .reiter__leiste button {
   font: inherit; font-weight: 600; padding: .6rem 1.25rem; border: 0; border-radius: 999px;
   background: none; color: var(--tinte); cursor: pointer;
 }
-.reiter__leiste button[aria-selected="true"] { background: var(--nacht); color: #fff; }
+.reiter__leiste button[aria-selected="true"] { background: var(--fuell); color: #fff; }
 .js .reiter__inhalt[data-versteckt] { display: none; }
 .reiter__inhalt { padding-top: .5rem; }
 .block--tabelle { max-width: 54rem; }
@@ -521,24 +623,24 @@ article.seite { max-width: var(--breite); margin-inline: auto; padding-inline: v
 /* Mannschaft */
 .team-kopf { position: relative; background: var(--tief); color: #fff; }
 .team-kopf img { width: 100%; max-height: 78svh; object-fit: cover; object-position: 50% 60%; opacity: .92; }
-.team-kopf::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgb(22 13 58 / .88)); }
+.team-kopf::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgb(17 5 64 / .88)); }
 .team-kopf__text { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; max-width: var(--breite); margin-inline: auto; padding: 0 var(--rand) clamp(1.5rem, 4vw, 3.5rem); }
 .team-kopf h1 { font-size: clamp(2.75rem, 8vw, 7rem); letter-spacing: -0.04em; }
 .team-kopf p { margin: .75rem 0 0; max-width: 44ch; font-size: clamp(1rem, 1.6vw, 1.25rem); color: var(--mint-hell); }
 .kader { display: grid; grid-template-columns: repeat(auto-fill, minmax(13rem, 1fr)); gap: 2rem; }
-.kader h3 { font-size: 1rem; color: var(--grau); font-family: var(--text); font-weight: 600; letter-spacing: 0; padding-bottom: .5rem; border-bottom: 2px solid var(--nacht); margin-bottom: .5rem; }
+.kader h3 { font-size: 1rem; color: var(--grau); font-family: var(--text); font-weight: 600; letter-spacing: 0; padding-bottom: .5rem; border-bottom: 2px solid var(--akzent); margin-bottom: .5rem; }
 .kader ul { list-style: none; margin: 0; padding: 0; }
 .kader li { padding: .4rem 0; display: flex; gap: .75rem; align-items: baseline; }
-.kader__nr { width: 1.75rem; font-family: var(--display); font-weight: 800; color: var(--wein); font-variant-numeric: tabular-nums; text-align: right; }
+.kader__nr { width: 1.75rem; font-family: var(--display); font-weight: 800; color: var(--wein-text); font-variant-numeric: tabular-nums; text-align: right; }
 .kader__rolle { display: block; min-width: 7.5rem; font-size: .8125rem; color: var(--grau); }
 
 /* News-Übersicht */
 .filter { display: flex; flex-wrap: wrap; gap: .5rem; margin-bottom: 2rem; }
 .filter button {
   font: inherit; font-weight: 600; font-size: .9375rem; padding: .5rem 1.1rem; border-radius: 999px; cursor: pointer;
-  border: 1.5px solid var(--nacht); background: none; color: var(--nacht);
+  border: 1.5px solid var(--akzent); background: none; color: var(--akzent);
 }
-.filter button[aria-pressed="true"] { background: var(--nacht); color: #fff; }
+.filter button[aria-pressed="true"] { background: var(--fuell); border-color: var(--fuell); color: #fff; }
 .news-liste { display: grid; grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr)); gap: 2.5rem 1.5rem; }
 .news-liste .karte[hidden] { display: none; }
 
@@ -546,7 +648,7 @@ article.seite { max-width: var(--breite); margin-inline: auto; padding-inline: v
 .beitrag { max-width: var(--breite); margin-inline: auto; padding: clamp(2rem, 5vw, 4rem) var(--rand) clamp(3rem, 7vw, 5rem); }
 .beitrag__kopf { max-width: 52rem; margin-bottom: 2rem; }
 .beitrag__meta { color: var(--grau); font-size: .9375rem; }
-.beitrag__meta a { color: var(--wein); font-weight: 600; text-decoration: none; }
+.beitrag__meta a { color: var(--wein-text); font-weight: 600; text-decoration: none; }
 .beitrag__kopf h1 { font-size: clamp(2.25rem, 5.5vw, 4.25rem); letter-spacing: -0.035em; }
 .ergebnis {
   display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; gap: 1.25rem;
@@ -563,13 +665,13 @@ article.seite { max-width: var(--breite); margin-inline: auto; padding-inline: v
 .beitrag__text { font-size: 1.1875rem; line-height: 1.65; }
 .beitrag__weiter { display: grid; grid-template-columns: 1fr 1fr; gap: 1.5rem; margin-top: 3.5rem; padding-top: 1.5rem; border-top: 1px solid var(--linie); max-width: 68ch; }
 .beitrag__weiter a { text-decoration: none; font-weight: 600; }
-.beitrag__weiter a:hover { color: var(--wein); }
+.beitrag__weiter a:hover { color: var(--wein-text); }
 .beitrag__weiter a:last-child:not(:first-child) { text-align: right; }
 .beitrag__weiter span { display: block; font-weight: 400; font-size: .875rem; color: var(--grau); }
 
 /* Sponsoren */
 .sponsoren { list-style: none; margin: 0 0 1rem; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(16rem, 1fr)); gap: 1.5rem; }
-.sponsor { padding: 1.5rem 0; border-top: 2px solid var(--nacht); }
+.sponsor { padding: 1.5rem 0; border-top: 2px solid var(--akzent); }
 .sponsor--haupt { grid-column: 1 / -1; border-top-color: var(--wein); }
 .sponsor__art { display: block; font-size: .875rem; color: var(--grau); }
 .sponsor__name { display: block; font-family: var(--display); font-weight: 800; font-size: 1.75rem; letter-spacing: -0.02em; margin: .25rem 0; }

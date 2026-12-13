@@ -1,0 +1,30 @@
+---
+layout: default
+---
+{%- assign t = site.data.nachwuchs.teams | where: "name", page.team | first -%}
+<section class="team-kopf team-kopf--banner">
+  {% include u-banner.html name=t.name %}
+  <div class="team-kopf__text">
+    <h1>{{ t.name }}</h1>
+    <p>Jahrgang {{ t.jahrgang }}, {{ t.liga }}</p>
+  </div>
+</section>
+
+<div class="huelle">
+  <section class="block" aria-labelledby="h-team">
+    <h2 id="h-team">Mannschaft</h2>
+    <ul class="liste-zwei">
+      <li><span>Trainer</span>{{ t.trainer }}</li>
+      <li><span>Training</span>{{ t.training }}, {{ site.data.verein.platz.name }}</li>
+      <li><span>Jahrgang</span>{{ t.jahrgang }}</li>
+    </ul>
+    <p class="nachwuchs__mit">Du bist im Jahrgang {{ t.jahrgang }} geboren und willst mitspielen? <a href="{{ '/kontakt/#probetraining' | relative_url }}">Probetraining vereinbaren</a></p>
+  </section>
+
+  <section class="block" aria-labelledby="h-spiele">
+    <h2 id="h-spiele">Nächste Spiele</h2>
+    <ol class="termine-raster">
+      {%- for g in t.spiele -%}{%- if g.tore_heim == nil -%}{% include termin.html g=g team=t.name gruppe="nachwuchs" %}{%- endif -%}{%- endfor -%}
+    </ol>
+  </section>
+</div>

@@ -51,21 +51,31 @@ koerper: start
   </div>
 </section>
 
-<section class="abschnitt abschnitt--news" aria-labelledby="h-news">
+<section class="abschnitt abschnitt--news" aria-labelledby="h-news" data-mehr-leiste="3">
   <div class="huelle">
     <div class="abschnitt__kopf">
       <h2 id="h-news">Aktuelles</h2>
-      <a class="mehr" href="{{ '/news/' | relative_url }}">Alle News</a>
+      <div class="leiste-pfeile" data-pfeile-fuer="news-liste" hidden>
+        <button type="button" class="pfeil pfeil--zurueck" data-schritt="-1"><span class="sr">Neuere Beiträge</span></button>
+        <button type="button" class="pfeil" data-schritt="1"><span class="sr">Ältere Beiträge</span></button>
+      </div>
     </div>
   </div>
-  <ol class="querleiste news-leiste" aria-labelledby="h-news">
-    {%- for post in site.posts limit: 3 %}
-    <li>{% include news-karte.html post=post text=true %}</li>
+  <ol class="querleiste news-leiste" id="news-liste" tabindex="0" aria-labelledby="h-news">
+    {%- for post in site.posts limit: 10 %}
+    <li class="news-leiste__eintrag">{% include news-karte.html post=post text=true %}</li>
     {%- endfor %}
+    <li class="termin-mehr news-leiste__mehr" data-mehr-kachel hidden>
+      <button type="button" aria-controls="news-liste" aria-expanded="false"><span class="termin-mehr__titel">Weitere Beiträge</span><span class="termin-mehr__zahl"></span></button>
+    </li>
+    <li class="termin-mehr news-leiste__archiv" data-archiv>
+      <a href="{{ '/news/' | relative_url }}"><span class="termin-mehr__titel">Alle News</span><span class="termin-mehr__zahl">Zum Archiv</span></a>
+    </li>
   </ol>
 </section>
 
 <section class="teams" aria-label="Mannschaften">
+  <div class="teams__gross">
   <a class="teams__feld" href="{{ '/mannschaften/kampfmannschaft/' | relative_url }}">
     <img src="{{ '/assets/img/kampfmannschaft-1200.jpg' | relative_url }}" alt="" loading="lazy" width="1200" height="800">
     <span class="teams__text"><strong>Kampfmannschaft</strong><span>{{ km.liga }}, Platz {{ km.tabelle | where: "verein", "SC Real Wien" | map: "platz" | first }}</span></span>
@@ -74,6 +84,15 @@ koerper: start
     <img src="{{ '/assets/img/reserve-1200.jpg' | relative_url }}" alt="" loading="lazy" width="1200" height="800">
     <span class="teams__text"><strong>U23</strong><span>{{ site.data.reserve.liga }}, Platz {{ site.data.reserve.tabelle | where: "verein", "SC Real Wien" | map: "platz" | first }}</span></span>
   </a>
+  </div>
+  <div class="teams__nachwuchs">
+    {%- for t in site.data.nachwuchs.teams %}
+    <a class="teams__feld teams__feld--u" href="{{ t.seite | relative_url }}">
+      {% include u-banner.html name=t.name %}
+      <span class="teams__text"><strong class="sr">{{ t.name }}</strong><span>Nachwuchs, Jahrgang {{ t.jahrgang }}</span></span>
+    </a>
+    {%- endfor %}
+  </div>
 </section>
 
 <section class="abschnitt abschnitt--mitspielen" aria-labelledby="h-mit">

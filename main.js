@@ -268,6 +268,30 @@
     anfang();
   }
 
+  /* ---------- Aktuelles: erst wenige Beiträge, auf Wunsch mehr in derselben Zeile ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mehr-leiste]'), function (box) {
+    var zuerst = Number(box.getAttribute('data-mehr-leiste')) || 3;
+    var leiste = box.querySelector('.querleiste');
+    var eintraege = Array.prototype.slice.call(leiste.querySelectorAll('.news-leiste__eintrag'));
+    var kachel = box.querySelector('[data-mehr-kachel]');
+    var archiv = box.querySelector('[data-archiv]');
+    if (eintraege.length <= zuerst) return;
+    eintraege.forEach(function (li, i) { li.hidden = i >= zuerst; });
+    archiv.hidden = true;
+    kachel.hidden = false;
+    kachel.querySelector('.termin-mehr__zahl').textContent = 'Noch ' + (eintraege.length - zuerst) + ' weitere';
+    kachel.querySelector('button').addEventListener('click', function () {
+      eintraege.forEach(function (li) { li.hidden = false; });
+      kachel.hidden = true;
+      archiv.hidden = false;
+      var neu = eintraege[zuerst];
+      leiste.scrollTo({ left: neu.offsetLeft - parseFloat(getComputedStyle(leiste).paddingLeft), behavior: ruhig.matches ? 'auto' : 'smooth' });
+      neu.querySelector('a').focus({ preventScroll: true });
+      if (leiste.pruefePfeile) leiste.pruefePfeile();
+    });
+    if (leiste.pruefePfeile) leiste.pruefePfeile();
+  });
+
   /* ---------- Satz füllt sich Wort für Wort ---------- */
   var satz = document.querySelector('.satz__text');
   if (satz && !ruhig.matches) {
