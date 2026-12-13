@@ -1,0 +1,117 @@
+# Einstellungen für Pages CMS (https://pagescms.org) – ein kostenloser Editor für GitHub-Webseiten.
+# Damit können News, Ergebnisse und Tabellen über Formulare gepflegt werden, ohne Dateien selbst zu bearbeiten.
+media:
+  input: assets/img
+  output: /assets/img
+content:
+  - name: news
+    label: News & Spielberichte
+    type: collection
+    path: _posts
+    filename: "{year}-{month}-{day}-{primary}.md"
+    view:
+      fields: [title, kategorie, date]
+    fields:
+      - { name: title, label: "Titel", type: string, required: true }
+      - { name: date, label: "Datum", type: date }
+      - name: kategorie
+        label: Art
+        type: select
+        options: { values: [News, Spielbericht] }
+      - name: mannschaft
+        label: Mannschaft (bei Spielberichten)
+        type: select
+        options: { values: [Kampfmannschaft, U23, U16, U14, U12] }
+      - { name: kurz, label: "Kurztext für die Übersicht", type: text }
+      - { name: bild, label: "Foto", type: image }
+      - { name: bild_alt, label: "Was ist auf dem Foto zu sehen?", type: string }
+      - name: spiel
+        label: Ergebnis (nur bei Spielberichten)
+        type: object
+        fields:
+          - { name: heim, label: "Heimmannschaft", type: string }
+          - { name: gast, label: "Gastmannschaft", type: string }
+          - { name: tore_heim, label: "Tore Heim", type: number }
+          - { name: tore_gast, label: "Tore Gast", type: number }
+      - { name: body, label: "Text", type: rich-text }
+  - name: km
+    label: "Kampfmannschaft: Tabelle und Spiele"
+    type: file
+    path: _data/km.yml
+    fields: &liga
+      - { name: liga, label: "Liga", type: string }
+      - { name: saison, label: "Saison", type: string }
+      - { name: stand, label: "Stand (z. B. „nach der 14. Runde“)", type: string }
+      - name: tabelle
+        label: Tabelle
+        type: object
+        list: true
+        fields:
+          - { name: platz, label: "Platz", type: number }
+          - { name: verein, label: "Verein", type: string }
+          - { name: sp, label: "Spiele", type: number }
+          - { name: s, label: "Siege", type: number }
+          - { name: u, label: "Unentschieden", type: number }
+          - { name: n, label: "Niederlagen", type: number }
+          - { name: tore, label: "Tore", type: number }
+          - { name: gegentore, label: "Gegentore", type: number }
+          - { name: diff, label: "Tordifferenz", type: number }
+          - { name: punkte, label: "Punkte", type: number }
+      - name: spiele
+        label: Spiele
+        type: object
+        list: true
+        fields:
+          - { name: runde, label: "Runde", type: number }
+          - { name: datum, label: "Datum", type: date }
+          - { name: zeit, label: "Anpfiff (z. B. 16:00)", type: string }
+          - { name: heim, label: "Heim", type: string }
+          - { name: gast, label: "Gast", type: string }
+          - { name: tore_heim, label: "Tore Heim (leer = noch nicht gespielt)", type: number }
+          - { name: tore_gast, label: "Tore Gast", type: number }
+          - { name: ort, label: "Ort", type: string }
+      - name: testspiele
+        label: Testspiele und Turniere
+        type: object
+        list: true
+        fields: &termin
+          - { name: datum, label: "Datum", type: date }
+          - { name: zeit, label: "Anpfiff (z. B. 10:00)", type: string }
+          - { name: bewerb, label: "Bewerb (Meisterschaft, Testspiel, Hallenturnier)", type: string }
+          - { name: runde, label: "Runde (nur Meisterschaft)", type: number }
+          - { name: turnier, label: "Turniername (statt Heim/Gast)", type: string }
+          - { name: heim, label: "Heim", type: string }
+          - { name: gast, label: "Gast", type: string }
+          - { name: tore_heim, label: "Tore Heim (leer = noch nicht gespielt)", type: number }
+          - { name: tore_gast, label: "Tore Gast", type: number }
+          - { name: ort, label: "Ort", type: string }
+  - name: reserve
+    label: "U23: Tabelle und Spiele"
+    type: file
+    path: _data/reserve.yml
+    fields: *liga
+  - name: nachwuchs
+    label: "Nachwuchs: Spiele"
+    type: file
+    path: _data/nachwuchs.yml
+    fields:
+      - name: teams
+        label: Mannschaften
+        type: object
+        list: true
+        fields:
+          - { name: name, label: "Name (z. B. U14)", type: string }
+          - { name: liga, label: "Liga", type: string }
+          - { name: spiele, label: "Spiele", type: object, list: true, fields: *termin }
+  - name: kader
+    label: Kader
+    type: file
+    path: _data/kader.yml
+  - name: verein
+    label: Vereinsdaten
+    type: file
+    path: _data/verein.yml
+  - name: sponsoren
+    label: Sponsoren
+    type: file
+    path: _data/sponsoren.yml

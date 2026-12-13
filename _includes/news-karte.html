@@ -10,7 +10,7 @@
     <span class="karte__text">
       <span class="karte__meta">{{ p.kategorie | default: "News" }}, <time datetime="{{ p.date | date: '%Y-%m-%d' }}">{% include datum.html d=p.date stil="tag" %}</time></span>
       <span class="karte__titel">{{ p.title }}</span>
-      {% if include.gross and p.kurz %}<span class="karte__kurz">{{ p.kurz }}</span>{% endif %}
+      {% if include.gross or include.text %}{% if p.kurz %}<span class="karte__kurz">{{ p.kurz }}</span>{% endif %}{% endif %}
     </span>
   </a>
 </article>

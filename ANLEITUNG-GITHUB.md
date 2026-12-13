@@ -43,6 +43,24 @@ Unter dem Reiter **Actions** siehst du bei jeder Änderung, ob die Seite fertig 
 
 ---
 
+### 5. Größere Änderungen hochladen: GitHub Desktop
+
+Beim Hochladen im Browser gehen Ordner leicht verloren: Wer Dateien über „choose your files“ auswählt,
+bekommt sie alle in den Hauptordner, und die Seite lässt sich dann nicht mehr bauen. Für mehrere Dateien
+auf einmal daher **GitHub Desktop** verwenden:
+
+1. Einmalig: GitHub Desktop von **desktop.github.com** installieren, anmelden und das Repository
+   `screalwien` klonen (**File → Clone repository**, Speicherort `Dokumente/GitHub`).
+2. Die geänderten Dateien in den Ordner `Dokumente/GitHub/screalwien` kopieren, jeweils in den
+   passenden Unterordner. Den versteckten Ordner `.git` nie löschen.
+3. In GitHub Desktop erscheinen links alle Änderungen. Unten bei **Summary** kurz beschreiben,
+   was geändert wurde, dann **Commit to main** und oben **Push origin** klicken.
+4. Nach 1–2 Minuten ist die Seite aktuell. Unter **Actions** auf github.com zeigt ein grünes Häkchen,
+   dass alles geklappt hat; ein rotes X heißt, dass die Seite nicht gebaut werden konnte und die alte
+   Fassung online bleibt.
+
+---
+
 ## Teil 2: News oder Spielbericht schreiben
 
 Jeder Beitrag ist eine eigene Datei im Ordner `_posts`.

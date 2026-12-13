@@ -3,25 +3,25 @@
    vorinstalliert, auf Windows/Android greift die jeweilige Systemschrift. */
 
 :root {
-  --nacht: #211452;
-  --nacht-2: #2e1d6e;
-  --tief: #160d3a;
-  --mint: #60beb3;
-  --mint-hell: #e7f4f1;
-  --wein: #961424;
-  --wein-tief: #6a0d19;
+  --nacht: #1b0a5c;      /* Dunkelblau (Vereinsfarbe) */
+  --nacht-2: #2a1880;
+  --tief: #110540;
+  --mint: #52ccbe;       /* Türkis (Vereinsfarbe) */
+  --mint-hell: #e0f6f3;
+  --wein: #aa0015;       /* Weinrot (Vereinsfarbe) */
+  --wein-tief: #74000e;
   /* Helles Design */
   color-scheme: light;
   --papier: #f4f2f7;
   --grund: #e2dfe8;
   --rot: #c8283c;
-  --wein-text: #961424;
-  --mint-flaeche: #e7f4f1;
-  --kader-flaeche: #e9e6f4;
-  --kader-rand: #a59cc8;
-  --akzent: #211452;
-  --fuell: #211452;
-  --tinte: #1b1340;
+  --wein-text: #aa0015;
+  --mint-flaeche: #e0f6f3;
+  --kader-flaeche: #e3e0f1;
+  --kader-rand: #1b0a5c;
+  --akzent: #1b0a5c;
+  --fuell: #1b0a5c;
+  --tinte: #170b47;
   --grau: #5d5878;
   --linie: #cdc9d8;
 
@@ -45,10 +45,10 @@
   --rot: #e3485c;
   --wein-text: #f2909c;
   --mint-flaeche: #22393a;
-  --kader-flaeche: #302d40;
-  --kader-rand: #6f65a3;
+  --kader-flaeche: #25204a;
+  --kader-rand: #6a58d6;
   --akzent: #d3cdee;
-  --fuell: #4b3d92;
+  --fuell: #3c2a9c;
 }
 @media (prefers-color-scheme: dark) {
   :root:not([data-thema="hell"]) {
@@ -61,10 +61,10 @@
     --rot: #e3485c;
     --wein-text: #f2909c;
     --mint-flaeche: #22393a;
-    --kader-flaeche: #302d40;
-    --kader-rand: #6f65a3;
+    --kader-flaeche: #25204a;
+    --kader-rand: #6a58d6;
     --akzent: #d3cdee;
-    --fuell: #4b3d92;
+    --fuell: #3c2a9c;
   }
 }
 
@@ -131,8 +131,8 @@ p { margin: 0 0 1em; }
   position: sticky; top: 0; z-index: 50;
   color: #fff;
   /* --deck: 0 = durchsichtig, 1 = deckend. Auf der Startseite setzt das Skript den Wert beim Scrollen. */
-  background: rgb(150 20 36 / var(--deck, 1));
-  box-shadow: 0 10px 30px rgb(60 5 15 / calc(var(--deck, 1) * .3));
+  background: rgb(170 0 21 / var(--deck, 1));
+  box-shadow: 0 10px 30px rgb(70 0 10 / calc(var(--deck, 1) * .3));
   view-transition-name: band;
 }
 .menue-offen .band { --deck: 1; }
@@ -147,7 +147,7 @@ p { margin: 0 0 1em; }
 }
 .band__wappen img {
   width: 64px; height: auto;
-  filter: drop-shadow(0 6px 10px rgb(10 5 30 / .35));
+  filter: drop-shadow(0 6px 10px rgb(12 4 40 / .35));
   transition: opacity .2s;
 }
 .band__name {
@@ -181,7 +181,7 @@ button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); m
   position: absolute; left: 0; right: 0; top: var(--band-h);
   background: var(--papier); color: var(--tinte);
   border-bottom: 4px solid var(--mint);
-  box-shadow: 0 24px 40px rgb(22 13 58 / .18);
+  box-shadow: 0 24px 40px rgb(17 5 64 / .18);
 }
 .menue__gruppe.offen .paneel { display: block; }
 .paneel__innen {
@@ -230,7 +230,8 @@ button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); m
   :root { --band-h: 60px; }
   .band__wappen, .band__wappen img { width: 52px; }
   .band__wappen { margin-top: 8px; }
-  .band__thema { margin-left: auto; }
+  /* Name schiebt alles Weitere nach rechts: das Menü sitzt immer oben rechts in der Ecke. */
+  .band__name { margin-right: auto; }
   .band__schalter {
     display: grid; place-items: center;
     width: 44px; height: 44px; background: none; border: 0; color: #fff; cursor: pointer;
@@ -276,7 +277,7 @@ button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); m
 .start .band__spiel { display: none; }
 .buehne {
   position: relative;
-  background: radial-gradient(ellipse 70% 60% at 50% 45%, #b3203a 0%, var(--wein) 45%, var(--wein-tief) 100%) var(--wein);
+  background: radial-gradient(ellipse 70% 60% at 50% 45%, #c8142c 0%, var(--wein) 45%, var(--wein-tief) 100%) var(--wein);
   color: #fff;
 }
 .buehne__bild {
@@ -420,6 +421,13 @@ button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); m
 .news-leiste .karte__bild { border-radius: 0; }
 .news-leiste .karte__text { display: block; padding: 1rem 1.25rem 1.4rem; }
 .news-leiste .karte__kurz { display: block; margin-top: .5rem; color: var(--grau); font-size: .9375rem; }
+.news-leiste__eintrag[hidden], .news-leiste__archiv[hidden] { display: none; }
+.termin-mehr a {
+  width: 100%; height: 100%; min-height: 13rem;
+  display: grid; place-content: center; gap: .35rem; text-align: center; text-decoration: none;
+  border: 2px dashed var(--linie); border-radius: var(--radius); color: var(--tinte);
+}
+.termin-mehr a:hover { border-color: var(--akzent); background: var(--papier); }
 
 .news-raster {
   display: grid; gap: 1.25rem 2.5rem;
@@ -472,14 +480,49 @@ button.menue__link[aria-expanded="true"]::before { transform: rotate(-135deg); m
   font-size: clamp(2rem, 5.4vw, 4.75rem);
   color: var(--nacht);
 }
-.js .satz__text .w { color: rgb(33 20 82 / .16); transition: color .25s; }
+.js .satz__text .w { color: rgb(27 10 92 / .16); transition: color .25s; }
 .js .satz__text .w.an { color: var(--nacht); }
 
-.teams { display: grid; grid-template-columns: 1fr 1fr; }
+.teams__gross { display: grid; grid-template-columns: 1fr 1fr; }
+.teams__nachwuchs { display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); }
+.teams__feld--u { aspect-ratio: 16 / 10; }
+.teams__feld--u::after { background: linear-gradient(180deg, transparent 55%, rgb(17 5 64 / .75)); }
+.teams__feld--u .teams__text { bottom: clamp(1rem, 2.5vw, 1.75rem); }
+@media (max-width: 760px) { .teams__gross { grid-template-columns: 1fr; } }
+
+/* Banner mit dem Teamnamen, Platzhalter für ein Teamfoto */
+.u-banner {
+  position: absolute; inset: 0; overflow: hidden;
+  display: grid; place-items: center;
+  background:
+    repeating-linear-gradient(115deg, transparent 0 46px, rgb(82 204 190 / .14) 46px 50px),
+    radial-gradient(ellipse 80% 90% at 30% 40%, var(--nacht-2), var(--nacht) 70%);
+  transition: transform .6s cubic-bezier(.2,.7,.2,1);
+}
+.u-banner__wappen { position: absolute; right: -6%; bottom: -14%; width: 46%; max-width: 15rem; opacity: .16; transform: rotate(-8deg); }
+.u-banner__name {
+  position: relative; color: #fff;
+  font-family: var(--display); font-weight: 800; letter-spacing: -0.04em; line-height: 1;
+  font-size: clamp(4rem, 9vw, 7.5rem);
+  text-shadow: 0 .06em 0 var(--wein);
+}
+.teams__feld:hover .u-banner, .teams__feld:focus-visible .u-banner { transform: scale(1.08); }
+.teams__feld:focus-visible img { transform: scale(1.04); }
+.team-kopf--banner { height: min(60svh, 34rem); overflow: hidden; }
+.team-kopf--banner .u-banner__name { font-size: clamp(6rem, 18vw, 14rem); }
+.team-kopf--banner .team-kopf__text h1 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+.teams__feld .u-banner .u-banner__wappen, .team-kopf .u-banner .u-banner__wappen {
+  position: absolute; inset: auto -6% -14% auto; width: 46%; max-width: 15rem; height: auto; max-height: none;
+  object-fit: contain; opacity: .16; transform: rotate(-8deg); transition: none;
+}
+.team-kopf .u-banner .u-banner__wappen { max-width: 24rem; }
+.nachwuchs__mit { margin-top: 1.5rem; }
+.nachwuchs__mit a { color: var(--wein-text); font-weight: 600; }
+.termine-raster { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(15.5rem, 1fr)); gap: 1rem; }
 .teams__feld { position: relative; display: block; overflow: hidden; color: #fff; text-decoration: none; aspect-ratio: 4 / 3.4; }
 .teams__feld img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transition: transform .6s cubic-bezier(.2,.7,.2,1); }
 .teams__feld:hover img { transform: scale(1.04); }
-.teams__feld::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgb(22 13 58 / .9)); }
+.teams__feld::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 45%, rgb(17 5 64 / .9)); }
 .teams__text { position: absolute; z-index: 1; left: var(--rand); right: var(--rand); bottom: clamp(1.5rem, 4vw, 3rem); }
 .teams__text strong { display: block; font-family: var(--display); font-weight: 800; font-size: clamp(2rem, 4.5vw, 3.75rem); letter-spacing: -0.03em; line-height: 1; }
 .teams__text span { display: block; margin-top: .5rem; color: var(--mint-hell); }
@@ -580,7 +623,7 @@ article.seite { max-width: var(--breite); margin-inline: auto; padding-inline: v
 /* Mannschaft */
 .team-kopf { position: relative; background: var(--tief); color: #fff; }
 .team-kopf img { width: 100%; max-height: 78svh; object-fit: cover; object-position: 50% 60%; opacity: .92; }
-.team-kopf::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgb(22 13 58 / .88)); }
+.team-kopf::after { content: ""; position: absolute; inset: 0; background: linear-gradient(180deg, transparent 50%, rgb(17 5 64 / .88)); }
 .team-kopf__text { position: absolute; z-index: 1; left: 0; right: 0; bottom: 0; max-width: var(--breite); margin-inline: auto; padding: 0 var(--rand) clamp(1.5rem, 4vw, 3.5rem); }
 .team-kopf h1 { font-size: clamp(2.75rem, 8vw, 7rem); letter-spacing: -0.04em; }
 .team-kopf p { margin: .75rem 0 0; max-width: 44ch; font-size: clamp(1rem, 1.6vw, 1.25rem); color: var(--mint-hell); }

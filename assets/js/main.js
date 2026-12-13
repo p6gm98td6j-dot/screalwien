@@ -18,11 +18,17 @@
       g.classList.remove('offen');
       g.querySelector('button').setAttribute('aria-expanded', 'false');
     });
+    merkeOffen();
   }
   function setzeGruppe(g, offen) {
     if (offen) schliesseGruppen(g);
     g.classList.toggle('offen', offen);
     g.querySelector('button').setAttribute('aria-expanded', String(offen));
+    merkeOffen();
+  }
+  // Solange ein Paneel offen ist, liegt das fliegende Wappen der Startseite darunter.
+  function merkeOffen() {
+    document.body.classList.toggle('paneel-offen', gruppen.some(function (x) { return x.classList.contains('offen'); }));
   }
 
   gruppen.forEach(function (g) {
@@ -66,6 +72,31 @@
     if (!band.contains(e.target)) schliesseGruppen(null);
   });
   schmal.addEventListener('change', function () { setzeMobil(false); schliesseGruppen(null); });
+
+  /* ---------- Hell / Dunkel ---------- */
+  var themaKnopf = document.querySelector('[data-thema-schalter]');
+  var geraetDunkel = window.matchMedia('(prefers-color-scheme: dark)');
+  var istDunkel = function () {
+    var t = document.documentElement.getAttribute('data-thema');
+    return t ? t === 'dunkel' : geraetDunkel.matches;
+  };
+  var zeigeThema = function () {
+    var d = istDunkel();
+    themaKnopf.setAttribute('aria-pressed', String(d));
+    themaKnopf.querySelector('.sr').textContent = d ? 'Helles Design' : 'Dunkles Design';
+    themaKnopf.title = d ? 'Helles Design' : 'Dunkles Design';
+  };
+  if (themaKnopf) {
+    themaKnopf.hidden = false;
+    themaKnopf.addEventListener('click', function () {
+      var neu = istDunkel() ? 'hell' : 'dunkel';
+      document.documentElement.setAttribute('data-thema', neu);
+      try { localStorage.setItem('thema', neu); } catch (e) { /* Speichern nicht erlaubt: gilt nur für diese Seite */ }
+      zeigeThema();
+    });
+    geraetDunkel.addEventListener('change', zeigeThema);
+    zeigeThema();
+  }
 
   /* ---------- Nächstes Spiel ---------- */
   var tage = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
@@ -158,57 +189,108 @@
     aktiviere();
   }
 
-  /* ---------- Nächste Spiele: sortieren, Vergangenes ausblenden, aufklappen ---------- */
+  /* ---------- Pfeile für Querleisten ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pfeile-fuer]'), function (pfeile) {
+    var leiste = document.getElementById(pfeile.getAttribute('data-pfeile-fuer'));
+    var knoepfe = pfeile.querySelectorAll('button');
+    var pruefe = function () {
+      knoepfe[0].disabled = leiste.scrollLeft <= 2;
+      knoepfe[1].disabled = leiste.scrollLeft + leiste.clientWidth >= leiste.scrollWidth - 2;
+    };
+    pfeile.addEventListener('click', function (e) {
+      var k = e.target.closest('[data-schritt]');
+      if (!k) return;
+      leiste.scrollBy({ left: leiste.clientWidth * 0.8 * Number(k.getAttribute('data-schritt')), behavior: ruhig.matches ? 'auto' : 'smooth' });
+    });
+    leiste.addEventListener('scroll', function () { requestAnimationFrame(pruefe); }, { passive: true });
+    window.addEventListener('resize', pruefe);
+    leiste.pruefePfeile = pruefe;
+    pfeile.hidden = false;
+    pruefe();
+  });
+
+  /* ---------- Nächste Spiele: sortieren, filtern, weitere einblenden ---------- */
   var termine = document.querySelector('[data-termine]');
   if (termine) {
     var liste = termine.querySelector('.termine__leiste');
-    var alleKnopf = termine.querySelector('[data-termine-alle]');
-    var pfeile = termine.querySelector('.termine__pfeile');
+    var mehr = termine.querySelector('[data-termine-mehr]');
+    var mehrKnopf = mehr.querySelector('button');
+    var filterBox = termine.querySelector('[data-termine-filter]');
+    var leer = termine.querySelector('[data-termine-leer]');
     var ZUERST = 10;
     var beginn = function (li) { return new Date(li.getAttribute('data-beginn') + ':00'); };
-    var karten = Array.prototype.slice.call(liste.children)
-      .filter(function (li) { return beginn(li) > jetzt; })
+    var karten = Array.prototype.slice.call(liste.querySelectorAll('.termin'))
+      .filter(function (li) { if (beginn(li) > jetzt) return true; li.remove(); return false; })
       .sort(function (a, b) { return beginn(a) - beginn(b); });
-    Array.prototype.forEach.call(liste.children, function (li) { if (karten.indexOf(li) < 0) li.remove(); });
-    karten.forEach(function (li) { liste.appendChild(li); });
+    karten.forEach(function (li) { liste.insertBefore(li, mehr); });
 
+    var team = 'alle';
     var offenAlle = false;
     var zeige = function () {
-      karten.forEach(function (li, i) { li.hidden = !offenAlle && i >= ZUERST; });
-      liste.classList.toggle('alle', offenAlle);
-      alleKnopf.setAttribute('aria-expanded', String(offenAlle));
-      alleKnopf.textContent = offenAlle ? 'Weniger anzeigen' : 'Alle Spiele anzeigen (' + karten.length + ')';
-      pfeile.hidden = offenAlle;
-      if (!offenAlle) liste.scrollLeft = 0;
-      pruefePfeile();
+      var passend = karten.filter(function (li) { return team === 'alle' || li.getAttribute('data-team') === team; });
+      karten.forEach(function (li) { li.hidden = true; });
+      passend.forEach(function (li, i) { li.hidden = !offenAlle && i >= ZUERST; });
+      var rest = passend.length - ZUERST;
+      mehr.hidden = rest <= 0;
+      mehrKnopf.setAttribute('aria-expanded', String(offenAlle));
+      mehrKnopf.querySelector('.termin-mehr__titel').textContent = offenAlle ? 'Weniger anzeigen' : 'Alle Spiele anzeigen';
+      mehrKnopf.querySelector('.termin-mehr__zahl').textContent = offenAlle ? 'Zurück zu den nächsten ' + ZUERST : 'Noch ' + rest + ' weitere';
+      liste.hidden = !passend.length;
+      leer.hidden = passend.length > 0;
+      if (liste.pruefePfeile) liste.pruefePfeile();
     };
-    var pruefePfeile = function () {
-      var knoepfe = pfeile.querySelectorAll('button');
-      knoepfe[0].disabled = liste.scrollLeft <= 2;
-      knoepfe[1].disabled = liste.scrollLeft + liste.clientWidth >= liste.scrollWidth - 2;
-    };
-    if (karten.length > ZUERST) {
-      alleKnopf.hidden = false;
-      alleKnopf.addEventListener('click', function () {
-        offenAlle = !offenAlle;
-        zeige();
-        if (!offenAlle) termine.scrollIntoView({ block: 'start', behavior: ruhig.matches ? 'auto' : 'smooth' });
-      });
-    }
-    pfeile.addEventListener('click', function (e) {
-      var k = e.target.closest('[data-termine-schritt]');
-      if (!k) return;
-      var schritt = (karten[0] ? karten[0].offsetWidth + 16 : 300) * 2;
-      liste.scrollBy({ left: schritt * Number(k.getAttribute('data-termine-schritt')), behavior: ruhig.matches ? 'auto' : 'smooth' });
+    mehrKnopf.addEventListener('click', function () {
+      offenAlle = !offenAlle;
+      zeige();
+      if (offenAlle) {
+        // Weiter in derselben Zeile: zum ersten neu eingeblendeten Spiel scrollen.
+        var neu = karten.filter(function (li) { return !li.hidden; })[ZUERST];
+        if (neu) { liste.scrollTo({ left: neu.offsetLeft - liste.offsetLeft - parseFloat(getComputedStyle(liste).paddingLeft), behavior: ruhig.matches ? 'auto' : 'smooth' }); }
+      } else {
+        liste.scrollTo({ left: 0, behavior: ruhig.matches ? 'auto' : 'smooth' });
+      }
     });
-    liste.addEventListener('scroll', function () { requestAnimationFrame(pruefePfeile); }, { passive: true });
-    pfeile.hidden = false;
+    filterBox.hidden = false;
+    filterBox.addEventListener('click', function (e) {
+      var knopf = e.target.closest('button');
+      if (!knopf) return;
+      Array.prototype.forEach.call(filterBox.querySelectorAll('button'), function (b) {
+        b.setAttribute('aria-pressed', String(b === knopf));
+      });
+      team = knopf.getAttribute('data-wert');
+      offenAlle = false;
+      zeige();
+      anfang();
+    });
+    // Nach dem Umsortieren rastet der Browser sonst an der alten Karte ein: an den Anfang springen.
+    var anfang = function () { liste.scrollLeft = 0; requestAnimationFrame(function () { liste.scrollLeft = 0; }); };
     zeige();
-    if (!karten.length) {
-      termine.querySelector('.termine__legende').hidden = true;
-      liste.outerHTML = '<p class="huelle">Derzeit sind keine Spiele angesetzt.</p>';
-    }
+    anfang();
   }
+
+  /* ---------- Aktuelles: erst wenige Beiträge, auf Wunsch mehr in derselben Zeile ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll('[data-mehr-leiste]'), function (box) {
+    var zuerst = Number(box.getAttribute('data-mehr-leiste')) || 3;
+    var leiste = box.querySelector('.querleiste');
+    var eintraege = Array.prototype.slice.call(leiste.querySelectorAll('.news-leiste__eintrag'));
+    var kachel = box.querySelector('[data-mehr-kachel]');
+    var archiv = box.querySelector('[data-archiv]');
+    if (eintraege.length <= zuerst) return;
+    eintraege.forEach(function (li, i) { li.hidden = i >= zuerst; });
+    archiv.hidden = true;
+    kachel.hidden = false;
+    kachel.querySelector('.termin-mehr__zahl').textContent = 'Noch ' + (eintraege.length - zuerst) + ' weitere';
+    kachel.querySelector('button').addEventListener('click', function () {
+      eintraege.forEach(function (li) { li.hidden = false; });
+      kachel.hidden = true;
+      archiv.hidden = false;
+      var neu = eintraege[zuerst];
+      leiste.scrollTo({ left: neu.offsetLeft - parseFloat(getComputedStyle(leiste).paddingLeft), behavior: ruhig.matches ? 'auto' : 'smooth' });
+      neu.querySelector('a').focus({ preventScroll: true });
+      if (leiste.pruefePfeile) leiste.pruefePfeile();
+    });
+    if (leiste.pruefePfeile) leiste.pruefePfeile();
+  });
 
   /* ---------- Satz füllt sich Wort für Wort ---------- */
   var satz = document.querySelector('.satz__text');

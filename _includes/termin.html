@@ -4,8 +4,9 @@
 {%- endcomment -%}
 {%- assign g = include.g -%}
 {%- assign heim = false -%}{%- if g.heim == "SC Real Wien" -%}{%- assign heim = true -%}{%- endif -%}
-<li class="termin termin--{{ include.gruppe }}" data-beginn="{{ g.datum }}T{{ g.zeit }}">
-  <span class="termin__team">{{ include.team }}</span>
+{%- assign auswaerts = false -%}{%- if g.turnier == nil and heim == false -%}{%- assign auswaerts = true -%}{%- endif -%}
+<li class="termin termin--{{ include.gruppe }}{% if auswaerts %} termin--auswaerts{% endif %}" data-beginn="{{ g.datum }}T{{ g.zeit }}" data-team="{{ include.team }}">
+  <span class="termin__kopf"><span class="termin__team">{{ include.team }}</span>{% if auswaerts %}<span class="termin__auswaerts">Auswärts</span>{% elsif g.turnier == nil %}<span class="termin__heim">Heimspiel</span>{% endif %}</span>
   <span class="termin__wann"><time datetime="{{ g.datum }}T{{ g.zeit }}">{% include datum.html d=g.datum %}</time>, {{ g.zeit }} Uhr</span>
   {%- if g.turnier %}
   <span class="termin__paarung"><span class="wir">{{ g.turnier }}</span></span>
@@ -15,6 +16,6 @@
     <span{% unless heim %} class="wir"{% endunless %}>{{ g.gast }}</span>
   </span>
   {%- endif %}
-  <span class="termin__art">{{ g.bewerb | default: "Meisterschaft" }}{% if g.runde %}, {{ g.runde }}. Runde{% endif %}{% unless g.turnier %}, {% if heim %}Heimspiel{% else %}Auswärts{% endif %}{% endunless %}</span>
+  <span class="termin__art">{{ g.bewerb | default: "Meisterschaft" }}{% if g.runde %}, {{ g.runde }}. Runde{% endif %}</span>
   <span class="termin__ort">{{ g.ort }}</span>
 </li>
