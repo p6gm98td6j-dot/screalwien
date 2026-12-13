@@ -30,7 +30,7 @@ koerper: start
   </div>
   <ol class="querleiste termine__leiste" id="termine-liste" tabindex="0" aria-labelledby="h-termine">
     {%- comment -%} KM und U23 spielen meist am selben Tag gegen denselben Gegner: dann eine gemeinsame Karte. {%- endcomment -%}
-    {%- assign offen_u23 = site.data.reserve.spiele | where: "tore_heim", nil -%}
+    {%- assign offen_u23 = site.data.reserve.spiele | where_exp: "g", "g.tore_heim == nil" -%}
     {%- for g in site.data.km.testspiele -%}{% include termin.html g=g team="Kampfmannschaft" gruppe="kader" filter="KM & U23" %}{%- endfor -%}
     {%- for g in site.data.km.spiele -%}{%- if g.tore_heim == nil -%}
       {%- assign paar = offen_u23 | where: "datum", g.datum | where: "heim", g.heim | where: "gast", g.gast | first -%}

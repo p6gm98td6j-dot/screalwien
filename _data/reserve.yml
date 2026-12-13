@@ -1,4 +1,4 @@
-# Tabelle und Herbst-Ergebnisse: ECHTE DATEN (Stand 13.12.2026). Frühjahrstermine und Testspiele: BEISPIELDATEN.
+# ECHTE DATEN: Tabelle und Herbst-Ergebnisse (Stand 13.12.2026). Frühjahrstermine folgen.
 # Tabelle: nach jeder Runde die Werte aus der offiziellen Tabelle übernehmen.
 # Spiele: nach dem Spiel tore_heim und tore_gast eintragen (null = noch nicht gespielt).
 liga: "1. Klasse B U23"
@@ -87,100 +87,6 @@ spiele:
     tore_heim: 0
     tore_gast: 8
     ort: ""
-  # --- Frühjahr: BEISPIELTERMINE (Gegner stimmen, Datum und Uhrzeit erfunden) ---
-  - datum: "2027-03-14"
-    zeit: "11:45"
-    heim: "SC Real Wien"
-    gast: "WBC - IX"
-    tore_heim: null
-    tore_gast: null
-    ort: "Sportanlage Beispielgasse"
-  - datum: "2027-03-21"
-    zeit: "13:45"
-    heim: "Teco7 FC"
-    gast: "SC Real Wien"
-    tore_heim: null
-    tore_gast: null
-    ort: ""
-  - datum: "2027-04-04"
-    zeit: "11:45"
-    heim: "SC Real Wien"
-    gast: "RB Jedlesee"
-    tore_heim: null
-    tore_gast: null
-    ort: "Sportanlage Beispielgasse"
-  - datum: "2027-04-11"
-    zeit: "13:45"
-    heim: "Wollers Komet"
-    gast: "SC Real Wien"
-    tore_heim: null
-    tore_gast: null
-    ort: ""
-  - datum: "2027-04-18"
-    zeit: "11:45"
-    heim: "SC Real Wien"
-    gast: "SC Kopten"
-    tore_heim: null
-    tore_gast: null
-    ort: "Sportanlage Beispielgasse"
-  - datum: "2027-04-25"
-    zeit: "13:45"
-    heim: "Football ProSchool Vienna"
-    gast: "SC Real Wien"
-    tore_heim: null
-    tore_gast: null
-    ort: ""
-  - datum: "2027-05-09"
-    zeit: "13:45"
-    heim: "Bozok Wien"
-    gast: "SC Real Wien"
-    tore_heim: null
-    tore_gast: null
-    ort: ""
-  - datum: "2027-05-16"
-    zeit: "11:45"
-    heim: "SC Real Wien"
-    gast: "Austria XVII"
-    tore_heim: null
-    tore_gast: null
-    ort: "Sportanlage Beispielgasse"
-  - datum: "2027-05-23"
-    zeit: "13:45"
-    heim: "Patron Wien"
-    gast: "SC Real Wien"
-    tore_heim: null
-    tore_gast: null
-    ort: ""
-  - datum: "2027-05-30"
-    zeit: "11:45"
-    heim: "SC Real Wien"
-    gast: "FC Brigittenau"
-    tore_heim: null
-    tore_gast: null
-    ort: "Sportanlage Beispielgasse"
 
-testspiele:
-  - datum: "2027-02-06"
-    zeit: "14:30"
-    bewerb: "Testspiel"
-    heim: "SC Real Wien"
-    gast: "SV Marchfeld Nord"
-    tore_heim: null
-    tore_gast: null
-    ort: "Kunstrasen Beispielgasse"
-  - datum: "2027-02-20"
-    zeit: "15:30"
-    bewerb: "Testspiel"
-    heim: "FC Bisamberg Süd"
-    gast: "SC Real Wien"
-    tore_heim: null
-    tore_gast: null
-    ort: "Sportplatz FC Bisamberg Süd"
-  - datum: "2027-03-06"
-    zeit: "14:00"
-    bewerb: "Testspiel"
-    heim: "SC Real Wien"
-    gast: "ASK Leopoldsau"
-    tore_heim: null
-    tore_gast: null
-    ort: "Kunstrasen Beispielgasse"
+# Testspiele und Turniere (Format wie oben, zusätzlich bewerb: "Testspiel" oder "Hallenturnier")
+testspiele: []

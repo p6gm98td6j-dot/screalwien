@@ -600,6 +600,7 @@ article.seite { max-width: var(--breite); margin-inline: auto; padding-inline: v
   padding: .85rem 0 .85rem 1rem; border-bottom: 1px solid var(--linie);
   box-shadow: inset 3px 0 0 var(--linie);
 }
+.spiele__leer { color: var(--grau); }
 .spiel--s { box-shadow: inset 3px 0 0 var(--mint); }
 .spiel--u { box-shadow: inset 3px 0 0 #a9a4bf; }
 .spiel--n { box-shadow: inset 3px 0 0 var(--wein); }

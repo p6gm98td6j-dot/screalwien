@@ -1,4 +1,8 @@
 {%- comment -%} Aufruf: include spiele.html liga=site.data.km art="gespielt|offen" {%- endcomment -%}
+{%- if include.art == "offen" -%}{%- assign treffer = include.liga.spiele | where_exp: "g", "g.tore_heim == nil" -%}{%- else -%}{%- assign treffer = include.liga.spiele | where_exp: "g", "g.tore_heim != nil" -%}{%- endif -%}
+{%- if treffer.size == 0 -%}
+<p class="spiele__leer">{% if include.art == "offen" %}Die Termine fürs Frühjahr stehen noch nicht fest.{% else %}Noch keine Ergebnisse.{% endif %}</p>
+{%- else -%}
 <ol class="spiele">
 {%- for g in include.liga.spiele -%}
   {%- if include.art == "gespielt" and g.tore_heim == nil -%}{%- continue -%}{%- endif -%}
@@ -24,3 +28,4 @@
   </li>
 {%- endfor -%}
 </ol>
+{%- endif -%}
