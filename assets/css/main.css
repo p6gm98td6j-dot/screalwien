@@ -135,7 +135,7 @@ p { margin: 0 0 1em; }
   box-shadow: 0 10px 30px rgb(70 0 10 / calc(var(--deck, 1) * .3));
   view-transition-name: band;
 }
-.menue-offen .band { --deck: 1; }
+.menue-offen .band { --deck: 1 !important; }
 .band__leiste {
   max-width: var(--breite); margin-inline: auto; padding-inline: var(--rand);
   height: var(--band-h);
@@ -261,8 +261,8 @@ p { margin: 0 0 1em; }
 .js .start.inszeniert .buehne__text {
   position: absolute; left: 0; right: 0; top: 50%;
   padding-inline: var(--rand);
-  opacity: var(--text, 0);
-  transform: translateY(calc(-50% + (1 - var(--text, 0)) * 2.5rem));
+  opacity: var(--textein, 0);
+  transform: translateY(calc(-50% + (1 - var(--textein, 0)) * 2.5rem));
 }
 .js .start.inszeniert .buehne__wappen {
   position: fixed; left: 0; top: 0; z-index: 60;
@@ -277,6 +277,24 @@ p { margin: 0 0 1em; }
   display: block; position: absolute; left: 50%; bottom: 1.5rem; transform: translateX(-50%);
   margin: 0; color: #fff; font-size: .875rem; opacity: calc(1 - var(--flug, 0) * 4);
 }
+/* Mit scroll-gesteuerten Animationen läuft alles synchron zum Scrollen, auch mit 120 Hz.
+   Die Strecken (animation-range) und Koordinaten setzt das Skript nach dem Messen. */
+@property --deck { syntax: "<number>"; inherits: true; initial-value: 1; }
+@property --textein { syntax: "<number>"; inherits: true; initial-value: 0; }
+@keyframes wappen-flug {
+  from { transform: translate3d(var(--x0), var(--y0), 0) scale(1); }
+  to { transform: translate3d(var(--x1), var(--y1), 0) scale(var(--s1)); }
+}
+@keyframes band-deck { from { --deck: 0; } to { --deck: 1; } }
+@keyframes text-ein { from { --textein: 0; } to { --textein: 1; } }
+@keyframes ausblenden { to { opacity: 0; } }
+.js .start.scrollzeit .buehne__wappen {
+  animation: wappen-flug both cubic-bezier(.45, 0, .55, 1);
+  animation-timeline: scroll(root);
+}
+.js .start.scrollzeit .band { animation: band-deck both linear; animation-timeline: scroll(root); }
+.js .start.scrollzeit .buehne { animation: text-ein both cubic-bezier(.33, 1, .68, 1); animation-timeline: scroll(root); }
+.js .start.scrollzeit .buehne__scroll { opacity: 1; animation: ausblenden both linear; animation-timeline: scroll(root); }
 .js .start.inszeniert .buehne__scroll::after {
   content: ""; display: block; width: 1px; height: 2.5rem; margin: .5rem auto 0;
   background: linear-gradient(#fff, transparent);
@@ -731,3 +749,106 @@ article.seite { max-width: var(--breite); margin-inline: auto; padding-inline: v
   *, *::before, *::after { transition: none !important; animation: none !important; }
   @view-transition { navigation: none; }
 }
+
+/* ---------- Videos ---------- */
+.video { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #0d0630; }
+.video video, .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: contain; background: #000; }
+.video__leer {
+  position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem;
+  color: var(--mint);
+  background:
+    radial-gradient(ellipse 60% 70% at 50% 50%, rgb(82 204 190 / .14), transparent 70%),
+    repeating-linear-gradient(135deg, rgb(255 255 255 / .035) 0 14px, transparent 14px 28px),
+    var(--nacht);
+}
+.video__leer svg { width: clamp(2.5rem, 8vw, 4rem); height: auto; }
+.video__leer span { font-weight: 600; font-size: .875rem; color: rgb(255 255 255 / .75); }
+
+/* ---------- Tor des Monats ---------- */
+.tdm__sponsor {
+  display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem;
+  margin: 0; padding: 1rem 1.25rem; border-radius: var(--radius) var(--radius) 0 0;
+  background: var(--mint); color: var(--tief);
+}
+.tdm__sponsor span { font-size: .9375rem; font-weight: 600; }
+.tdm__sponsor strong { font-family: var(--display); font-weight: 800; font-size: clamp(1.25rem, 2.6vw, 1.75rem); letter-spacing: -0.01em; }
+.tdm__monat { padding-block: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--linie); }
+.tdm__monat--aktuell {
+  padding: clamp(1.25rem, 4vw, 2.5rem); border: 0; border-radius: 0 0 var(--radius) var(--radius);
+  background: var(--nacht); color: #fff; margin-bottom: clamp(1rem, 3vw, 2rem);
+}
+.tdm__kopf { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-bottom: 1.5rem; }
+.tdm__kopf h2 { margin: 0; font-size: clamp(2rem, 4.5vw, 3.25rem); }
+.tdm__marke { padding: .3rem .7rem; border-radius: 999px; background: var(--wein); color: #fff; font-size: .8125rem; font-weight: 700; }
+.tdm__sieger { display: grid; grid-template-columns: minmax(0, 1.7fr) minmax(0, 1fr); gap: clamp(1rem, 3vw, 2.5rem); align-items: center; }
+.tdm__sieger-text p { margin: 0 0 .75rem; max-width: 40ch; }
+.tdm__titel { font-size: .9375rem; font-weight: 700; color: var(--wein-text); }
+.tdm__monat--aktuell .tdm__titel { color: var(--mint); }
+.tdm__sieger .tdm__name { font-family: var(--display); font-weight: 800; font-size: clamp(1.75rem, 3.5vw, 2.75rem); line-height: 1.05; letter-spacing: -0.02em; }
+.tdm__info { color: var(--grau); font-size: .9375rem; }
+.tdm__monat--aktuell .tdm__info, .tdm__monat--aktuell .tdm__sieger-text p:last-child { color: rgb(255 255 255 / .8); }
+.tdm__wahl { margin: 0; padding: 1rem 1.25rem; border-left: 4px solid var(--mint); background: rgb(82 204 190 / .12); font-weight: 600; }
+.tdm__zwischen { margin: clamp(2rem, 4vw, 3rem) 0 1rem; font-family: var(--text); font-size: 1rem; font-weight: 700; letter-spacing: 0; color: var(--grau); }
+.tdm__monat--aktuell .tdm__zwischen { color: rgb(255 255 255 / .75); }
+.tdm__kandidaten { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; }
+.tdm__kandidat .video { outline: 3px solid transparent; outline-offset: 0; }
+.tdm__kandidat--sieger .video { outline-color: var(--mint); }
+.tdm__kandidat .tdm__name { margin: .75rem 0 .2rem; font-weight: 700; }
+.tdm__kandidat .tdm__info { margin: 0; font-size: .875rem; line-height: 1.45; }
+.tdm__pokal { display: inline-block; margin-left: .35rem; padding: .1rem .5rem; border-radius: 999px; background: var(--mint); color: var(--tief); font-size: .75rem; font-weight: 700; vertical-align: .1em; }
+@media (max-width: 860px) {
+  .tdm__sieger { grid-template-columns: 1fr; }
+  .tdm__kandidaten { grid-template-columns: none; grid-auto-flow: column; grid-auto-columns: 78%; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: .5rem; }
+  .tdm__kandidat { scroll-snap-align: start; }
+}
+
+/* ---------- Verein: Mitgliedschaft und Saisonkarte ---------- */
+.verein__punkte { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: clamp(1.5rem, 4vw, 3rem); align-items: start; }
+.verein__punkt { padding: clamp(1.25rem, 3.5vw, 2.25rem); border-radius: var(--radius); background: var(--papier); border-top: 4px solid var(--wein); scroll-margin-top: calc(var(--band-h) + 1rem); }
+.verein__punkt + .verein__punkt { border-top-color: var(--mint); }
+.verein__punkt h2 { margin: 0 0 .75rem; font-size: clamp(1.75rem, 3.5vw, 2.5rem); }
+.verein__punkt > p { margin: 0 0 1.25rem; max-width: 52ch; }
+.verein__preise { list-style: none; margin: 0 0 1.25rem; padding: 0; }
+.verein__preise li { display: grid; grid-template-columns: 1fr auto; gap: 0 1rem; padding: .7rem 0; border-top: 1px solid var(--linie); }
+.verein__preise li:last-child { border-bottom: 1px solid var(--linie); }
+.verein__preis-name { font-weight: 700; }
+.verein__preis { font-family: var(--display); font-weight: 800; white-space: nowrap; }
+.verein__preis-text { grid-column: 1 / -1; font-size: .875rem; color: var(--grau); }
+.verein__klein { font-size: .9375rem; color: var(--grau); }
+.verein__mehr { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1rem; margin-top: clamp(2.5rem, 5vw, 4rem); }
+.verein__mehr a { display: block; padding: 1rem 1.25rem; border: 1px solid var(--linie); border-radius: var(--radius); color: inherit; text-decoration: none; }
+.verein__mehr a:hover { border-color: var(--wein-text); }
+.verein__mehr strong { display: block; font-family: var(--display); font-size: 1.25rem; }
+.verein__mehr span { font-size: .875rem; color: var(--grau); }
+@media (max-width: 860px) { .verein__punkte, .verein__mehr { grid-template-columns: 1fr; } }
+
+.formular { display: grid; gap: 1rem; margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--linie); }
+.formular[hidden] { display: none; }
+.formular h3 { margin: 0; font-size: 1.375rem; }
+.formular__hinweis { margin: -.5rem 0 0; font-size: .875rem; color: var(--grau); }
+.formular label { display: grid; gap: .3rem; font-weight: 600; font-size: .9375rem; }
+.formular input:not([type="radio"]):not([type="checkbox"]), .formular textarea {
+  width: 100%; padding: .7rem .8rem; font: inherit; font-weight: 400; font-size: 1rem;
+  color: CanvasText; background: Canvas; border: 1px solid var(--linie); border-radius: var(--radius);
+}
+.formular input:focus-visible, .formular textarea:focus-visible { outline: 3px solid var(--mint); outline-offset: 1px; border-color: var(--nacht); }
+.formular .feld-fehler { border-color: var(--rot) !important; box-shadow: 0 0 0 1px var(--rot); }
+.formular__reihe { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+.formular__reihe--plz { grid-template-columns: 8rem 1fr; }
+@media (max-width: 520px) { .formular__reihe { grid-template-columns: 1fr; } .formular__reihe--plz { grid-template-columns: 7rem 1fr; } }
+.formular fieldset { margin: 0; padding: 0; border: 0; display: grid; gap: .5rem; }
+.formular legend { margin-bottom: .5rem; font-weight: 600; font-size: .9375rem; }
+.formular__wahl label, .formular__check { display: flex !important; align-items: flex-start; gap: .6rem !important; font-weight: 400 !important; }
+.formular__wahl input, .formular__check input { width: 1.2rem; height: 1.2rem; margin: .15rem 0 0; flex: none; accent-color: var(--nacht); }
+.formular__anzahl { grid-template-columns: 1fr 1fr; gap: 1rem !important; }
+.formular__anzahl legend { grid-column: 1 / -1; }
+.formular__summe { grid-column: 1 / -1; margin: 0; }
+.formular__opt { font-weight: 400; color: var(--grau); }
+.formular__check a { color: var(--wein-text); }
+.formular .knopf { justify-self: start; border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.formular__status { margin: 0; font-weight: 600; }
+.formular__status:empty { display: none; }
+.formular__status--ok { padding: .9rem 1rem; border-left: 4px solid var(--mint); background: var(--mint-flaeche); color: var(--tief); }
+.formular__status--fehler { color: var(--rot); }
+.verein__punkt > .knopf { border: 0; cursor: pointer; font: inherit; font-weight: 700; }
+.tdm__monat--aktuell .video__leer { background-color: var(--nacht-2); }

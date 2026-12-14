@@ -1,0 +1,14 @@
+{%- comment -%} Video oder Platzhalter. Aufruf: include video.html src=… titel=… {%- endcomment -%}
+{%- assign _v = include.src | default: "" -%}
+<div class="video{% if _v == '' %} video--platzhalter{% endif %}">
+  {%- if _v == "" %}
+  <div class="video__leer" role="img" aria-label="Platzhalter: {{ include.titel }}, Video folgt">
+    <svg viewBox="0 0 64 64" aria-hidden="true"><circle cx="32" cy="32" r="30" fill="none" stroke="currentColor" stroke-width="3"/><path d="M26 20v24l19-12z" fill="currentColor"/></svg>
+    <span>Video folgt</span>
+  </div>
+  {%- elsif _v contains ".mp4" or _v contains ".mov" or _v contains ".webm" %}
+  <video controls playsinline preload="metadata" src="{{ _v | relative_url }}" aria-label="{{ include.titel }}"></video>
+  {%- else %}
+  <iframe src="https://www.youtube-nocookie.com/embed/{{ _v }}" title="{{ include.titel }}" loading="lazy" allow="encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>
+  {%- endif %}
+</div>

@@ -1,0 +1,101 @@
+# BEISPIELDATEN – Spieler und Videos sind erfunden, die Spiele sind echt.
+# Neuer Monat: ganz oben einfügen. Der oberste Monat ist der aktuelle.
+# video: leer = Platzhalter. Eigene Datei: "/assets/video/name.mp4" (unter 100 MB),
+#        oder nur die YouTube-ID, z. B. "dQw4w9WgXcQ".
+# sieger: Nummer des Gewinnertors (1, 2 oder 3). Leer = Wahl läuft noch.
+sponsor:
+  name: Autohaus Wienerberg
+  text: Bus für die Auswärtsfahrten und Partner des Tor des Monats
+monate:
+  - monat: "2026-12-01"
+    sieger: 2
+    sieger_video: ""
+    sieger_text: Luka Novak erzählt, wie der Treffer zum 3:3 in Brigittenau entstanden ist.
+    kandidaten:
+      - spieler: Dominik Weiß
+        team: KM
+        spiel: FC Brigittenau – SC Real Wien 3:3
+        datum: "2026-12-13"
+        minute: 34
+        video: ""
+      - spieler: Luka Novak
+        team: KM
+        spiel: FC Brigittenau – SC Real Wien 3:3
+        datum: "2026-12-13"
+        minute: 88
+        video: ""
+      - spieler: Ivan Marić
+        team: U23
+        spiel: FC Brigittenau – SC Real Wien 0:8
+        datum: "2026-12-13"
+        minute: 61
+        video: ""
+  - monat: "2026-11-01"
+    sieger: 1
+    sieger_video: ""
+    sieger_text: Fabian Schwarz über seinen Distanzschuss gegen Austria XVII.
+    kandidaten:
+      - spieler: Fabian Schwarz
+        team: KM
+        spiel: Austria XVII – SC Real Wien 2:4
+        datum: "2026-11-15"
+        minute: 71
+        video: ""
+      - spieler: Kevin Hofer
+        team: KM
+        spiel: SC Real Wien – Patron Wien 11:2
+        datum: "2026-11-22"
+        minute: 23
+        video: ""
+      - spieler: Leon Auer
+        team: U23
+        spiel: SC Real Wien – Bozok Wien 5:5
+        datum: "2026-11-08"
+        minute: 90
+        video: ""
+  - monat: "2026-10-01"
+    sieger: 3
+    sieger_video: ""
+    sieger_text: Philipp Brunner über seinen Fallrückzieher gegen Wollers Komet.
+    kandidaten:
+      - spieler: Luka Novak
+        team: KM
+        spiel: SC Kopten – SC Real Wien 3:4
+        datum: "2026-10-18"
+        minute: 85
+        video: ""
+      - spieler: Dominik Weiß
+        team: KM
+        spiel: RB Jedlesee – SC Real Wien 1:4
+        datum: "2026-10-03"
+        minute: 12
+        video: ""
+      - spieler: Philipp Brunner
+        team: U23
+        spiel: SC Real Wien – Wollers Komet 5:0
+        datum: "2026-10-11"
+        minute: 56
+        video: ""
+  - monat: "2026-09-01"
+    sieger: 1
+    sieger_video: ""
+    sieger_text: Dominik Weiß über das erste Heimtor der Vereinsgeschichte.
+    kandidaten:
+      - spieler: Dominik Weiß
+        team: KM
+        spiel: SC Real Wien – 1210 Wien 7:1
+        datum: "2026-09-06"
+        minute: 9
+        video: ""
+      - spieler: Kevin Hofer
+        team: KM
+        spiel: SC Real Wien – Donau Kickers 7:0
+        datum: "2026-09-23"
+        minute: 47
+        video: ""
+      - spieler: Sebastian Kraus
+        team: U23
+        spiel: SC Real Wien – Teco7 FC 8:3
+        datum: "2026-09-20"
+        minute: 77
+        video: ""

@@ -1,5 +1,6 @@
 ---
 title: Über uns
+permalink: /verein/ueber-uns/
 kurz: Der SC Real Wien wurde 2024 gegründet. Wir sind ein junger Verein mit zwei Mannschaften im Wiener Unterhaus.
 ---
 

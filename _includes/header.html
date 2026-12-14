@@ -14,6 +14,8 @@
         <li><a class="menue__link" href="{{ '/' | relative_url }}" {% if page.url == '/' %}aria-current="page"{% endif %}>Start</a></li>
         <li><a class="menue__link" href="{{ '/news/' | relative_url }}" {% if page.url contains '/news/' %}aria-current="page"{% endif %}>News</a></li>
         <li><a class="menue__link" href="{{ '/spiele/' | relative_url }}" {% if page.url == '/spiele/' %}aria-current="page"{% endif %}>Spiele &amp; Tabellen</a></li>
+        <li><a class="menue__link" href="{{ '/tor-des-monats/' | relative_url }}" {% if page.url contains 'tor-des-monats' %}aria-current="page"{% endif %}>Tor des Monats</a></li>
+        <li><a class="menue__link" href="{{ '/verein/' | relative_url }}" {% if page.url == '/verein/' %}aria-current="page"{% endif %}>Verein</a></li>
       </ul>
       <p class="menue__titel" id="menue-teams">Mannschaften</p>
       <ul class="menue__teams" aria-labelledby="menue-teams">
@@ -23,9 +25,11 @@
         <li><a href="{{ t.seite | relative_url }}" {% if page.url == t.seite %}aria-current="page"{% endif %}>{{ t.name }}</a></li>
         {%- endfor %}
       </ul>
-      <p class="menue__titel" id="menue-verein">Verein</p>
+      <p class="menue__titel" id="menue-verein">Mehr vom Verein</p>
       <ul class="menue__liste menue__liste--klein" aria-labelledby="menue-verein">
-        <li><a class="menue__link" href="{{ '/verein/' | relative_url }}">Über uns</a></li>
+        <li><a class="menue__link" href="{{ '/verein/#mitgliedschaft' | relative_url }}">Mitgliedschaft</a></li>
+        <li><a class="menue__link" href="{{ '/verein/#saisonkarte' | relative_url }}">Saisonkarte</a></li>
+        <li><a class="menue__link" href="{{ '/verein/ueber-uns/' | relative_url }}" {% if page.url contains 'ueber-uns' %}aria-current="page"{% endif %}>Über uns</a></li>
         <li><a class="menue__link" href="{{ '/sponsoren/' | relative_url }}">Sponsoren</a></li>
         <li><a class="menue__link" href="{{ '/kontakt/' | relative_url }}">Kontakt</a></li>
         <li><a class="menue__link" href="{{ '/kontakt/#probetraining' | relative_url }}">Probetraining</a></li>

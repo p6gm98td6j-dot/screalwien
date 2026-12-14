@@ -1,0 +1,61 @@
+---
+title: Tor des Monats
+kurz: Jeden Monat stehen drei Tore zur Wahl. Das schönste wird zum Tor des Monats gekürt, der Torschütze erzählt im Video, wie es dazu kam.
+layout: default
+---
+{%- assign tdm = site.data.tor_des_monats -%}
+{%- assign monatsnamen = "Jänner,Februar,März,April,Mai,Juni,Juli,August,September,Oktober,November,Dezember" | split: "," -%}
+<div class="huelle seite tdm">
+  <header class="seite__kopf">
+    <h1>{{ page.title }}</h1>
+    <p class="seite__lead">{{ page.kurz }}</p>
+  </header>
+
+  {%- for m in tdm.monate %}
+  {%- assign mi = m.monat | date: "%-m" | minus: 1 -%}
+  {%- capture monat %}{{ monatsnamen[mi] }} {{ m.monat | date: "%Y" }}{% endcapture -%}
+  {%- assign sieger = nil -%}
+  {%- if m.sieger -%}{%- assign si = m.sieger | minus: 1 -%}{%- assign sieger = m.kandidaten[si] -%}{%- endif %}
+
+  {%- if forloop.first %}
+  <p class="tdm__sponsor">
+    <span>Tor des Monats, sponsored by</span>
+    <strong>{{ tdm.sponsor.name }}</strong>
+  </p>
+  {%- endif %}
+
+  <section class="tdm__monat{% if forloop.first %} tdm__monat--aktuell{% endif %}" id="{{ m.monat | date: '%Y-%m' }}" aria-labelledby="tdm-{{ m.monat | date: '%Y-%m' }}">
+    <div class="tdm__kopf">
+      <h2 id="tdm-{{ m.monat | date: '%Y-%m' }}">{{ monat }}</h2>
+      {%- if forloop.first %}<span class="tdm__marke">Aktueller Monat</span>{% endif %}
+    </div>
+
+    {%- if sieger %}
+    <div class="tdm__sieger">
+      {%- capture vt %}{{ sieger.spieler }} über sein Tor des Monats{% endcapture %}
+      {% include video.html src=m.sieger_video titel=vt %}
+      <div class="tdm__sieger-text">
+        <p class="tdm__titel">Tor des Monats {{ monat }}</p>
+        <p class="tdm__name">{{ sieger.spieler }}</p>
+        <p class="tdm__info">{{ sieger.team }}, {{ sieger.spiel }}, {{ sieger.minute }}. Minute</p>
+        {%- if m.sieger_text %}<p>{{ m.sieger_text }}</p>{% endif %}
+      </div>
+    </div>
+    {%- else %}
+    <p class="tdm__wahl">Die Wahl läuft. Das Tor des Monats steht zu Beginn des nächsten Monats fest.</p>
+    {%- endif %}
+
+    <h3 class="tdm__zwischen">Die drei Tore zur Wahl</h3>
+    <ol class="tdm__kandidaten">
+      {%- for k in m.kandidaten %}
+      <li class="tdm__kandidat{% if m.sieger == forloop.index %} tdm__kandidat--sieger{% endif %}">
+        {%- capture vt %}Tor von {{ k.spieler }}, {{ k.spiel }}{% endcapture %}
+        {% include video.html src=k.video titel=vt %}
+        <p class="tdm__name">{{ k.spieler }}{% if m.sieger == forloop.index %} <span class="tdm__pokal">Tor des Monats</span>{% endif %}</p>
+        <p class="tdm__info">{{ k.team }}, {{ k.spiel }}<br>{% include datum.html d=k.datum stil="tag" %}, {{ k.minute }}. Minute</p>
+      </li>
+      {%- endfor %}
+    </ol>
+  </section>
+  {%- endfor %}
+</div>

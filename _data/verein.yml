@@ -33,3 +33,29 @@ vorstand:
     name: Julia Wimmer
   - funktion: Sportlicher Leiter
     name: Patrick Steiner
+
+# Mitgliedschaft und Saisonkarte (BEISPIELDATEN: Preise und Adressen bitte anpassen).
+# Die Formulare öffnen das E-Mail-Programm mit einer fertigen Nachricht an diese Adresse.
+mitgliedschaft:
+  email: mitglied@screalwien.example
+  arten:
+    - name: Unterstützendes Mitglied
+      preis: 50 € pro Jahr
+      text: Du hilfst dem Verein und bist bei Generalversammlung und Weihnachtsfeier dabei.
+    - name: Spielendes Mitglied
+      preis: 120 € pro Jahr
+      text: Für Spieler der Kampfmannschaft und der U23. Trainingsgewand inklusive.
+    - name: Nachwuchs
+      preis: 90 € pro Jahr
+      text: Für Kinder und Jugendliche von U12 bis U16. Das Formular füllt ein Elternteil aus.
+saisonkarte:
+  email: saisonkarte@screalwien.example
+  saison: Frühjahr 2027
+  abholung: beim ersten Heimspiel an der Kassa
+  arten:
+    - name: Vollpreis
+      preis: 30
+    - name: Ermäßigt
+      preis: 20
+      text: Schüler, Studierende, Pensionisten
+  frei: Kinder bis 14 Jahre haben freien Eintritt.

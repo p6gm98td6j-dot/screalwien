@@ -128,63 +128,98 @@
     else if (rest === 1) { countdown.textContent = 'Morgen ist Spieltag'; countdown.hidden = false; }
   }
 
-  /* ---------- Bühne: Wappen schrumpft und wandert ins Menüband, das Band wird deckend ---------- */
+  /* ---------- Bühne: Wappen schrumpft und wandert ins Menüband, das Band wird deckend ----------
+     Wo der Browser scroll-gesteuerte Animationen kann (Safari 26, Chrome), läuft der Flug als CSS-Animation
+     direkt mit dem Scrollen, ohne Skript pro Bild. Sonst rechnet das Skript, aber nur noch das Nötigste:
+     die Maße werden einmal gemessen, pro Bild ändert sich nur die Verschiebung. */
   var buehne = document.querySelector('[data-buehne]');
   var wappen = document.querySelector('[data-wappen]');
   var ziel = document.querySelector('[data-band-wappen]');
   if (buehne && wappen && ziel) {
     var buehneBild = buehne.querySelector('.buehne__bild');
+    var hinweisScroll = buehne.querySelector('.buehne__scroll');
     var platz = wappen.parentNode;
+    var scrollzeit = window.CSS && CSS.supports && CSS.supports('animation-timeline: scroll()') && CSS.supports('animation-range: 0px 10px');
     var laeuft = false;
+    var m = null;
     var ease = function (t) { return 1 - Math.pow(1 - t, 3); };
     var sanft = function (t) { return t * t * (3 - 2 * t); };
 
-    var zeichne = function () {
-      laeuft = false;
-      var start = buehne.getBoundingClientRect().top + window.scrollY;
-      var weg = buehne.offsetHeight - buehneBild.offsetHeight;
-      var p = klemm((window.scrollY - start) / Math.max(weg, 1), 0, 1);
-
-      // Flug in der ersten Hälfte, der Name erscheint danach.
-      var roh = klemm(p / 0.5, 0, 1);
-      var flug = sanft(roh);
-      buehne.style.setProperty('--flug', roh.toFixed(4));
-      buehne.style.setProperty('--text', ease(klemm((p - 0.5) / 0.3, 0, 1)).toFixed(4));
-      // Das Band wird deckend, während das Wappen die letzten Meter nach oben wandert.
-      band.style.setProperty('--deck', klemm((roh - 0.55) / 0.45, 0, 1).toFixed(3));
-
+    // Maße für den Flug: Start in der Bühnenmitte, Ziel im Menüband, E = Scrollweg bis zur Landung.
+    var miss = function () {
+      var sy = window.scrollY;
+      var oben = buehne.getBoundingClientRect().top + sy;
+      var weg = Math.max(buehne.offsetHeight - buehneBild.offsetHeight, 1);
       var r = buehneBild.getBoundingClientRect();
       var hoehe = Math.min(r.height * 0.56, r.width * 0.7);
       var breite = hoehe * (829 / 1024);
-      var x0 = r.left + (r.width - breite) / 2;
-      var y0 = r.top + (r.height - hoehe) / 2;
       var z = ziel.getBoundingClientRect();
-      var x = x0 + (z.left - x0) * flug;
-      var y = y0 + (z.top - y0) * flug;
-      var s = 1 + (z.width / breite - 1) * flug;
-
+      var b = band.getBoundingClientRect();
+      m = {
+        oben: oben, weg: weg, E: Math.max(oben + weg * 0.5, 1), breite: breite,
+        x0: r.left + (r.width - breite) / 2, y0: oben + (r.height - hoehe) / 2,
+        x1: z.left, y1: z.top - b.top, s1: z.width / breite
+      };
       wappen.style.width = breite + 'px';
-      wappen.style.transform = 'translate3d(' + x.toFixed(2) + 'px,' + y.toFixed(2) + 'px,0) scale(' + s.toFixed(4) + ')';
-      wappen.style.filter = 'drop-shadow(0 ' + (24 * (1 - flug) + 6).toFixed(1) + 'px ' + (40 * (1 - flug) + 10).toFixed(1) + 'px rgb(40 0 10 / .45))';
-      document.body.classList.toggle('wappen-gelandet', roh >= 1);
+      if (scrollzeit) {
+        wappen.style.setProperty('--x0', m.x0.toFixed(2) + 'px');
+        wappen.style.setProperty('--y0', m.y0.toFixed(2) + 'px');
+        wappen.style.setProperty('--x1', m.x1.toFixed(2) + 'px');
+        wappen.style.setProperty('--y1', m.y1.toFixed(2) + 'px');
+        wappen.style.setProperty('--s1', m.s1.toFixed(4));
+        wappen.style.animationRange = '0px ' + m.E + 'px';
+        band.style.animationRange = (m.E * 0.55) + 'px ' + m.E + 'px';
+        buehne.style.animationRange = (m.oben + m.weg * 0.5) + 'px ' + (m.oben + m.weg * 0.8) + 'px';
+        if (hinweisScroll) hinweisScroll.style.animationRange = '0px ' + (m.E * 0.25) + 'px';
+      }
     };
-    var anfordern = function () { if (!laeuft) { laeuft = true; requestAnimationFrame(zeichne); } };
+
+    var gelandet = function () {
+      document.body.classList.toggle('wappen-gelandet', window.scrollY >= m.E - 0.5);
+    };
+
+    var zeichne = function () {
+      laeuft = false;
+      var sy = window.scrollY;
+      var roh = klemm(sy / m.E, 0, 1);
+      var flug = sanft(roh);
+      buehne.style.setProperty('--flug', roh.toFixed(3));
+      buehne.style.setProperty('--textein', ease(klemm((sy - m.oben - m.weg * 0.5) / (m.weg * 0.3), 0, 1)).toFixed(3));
+      band.style.setProperty('--deck', klemm((roh - 0.55) / 0.45, 0, 1).toFixed(3));
+      var x = m.x0 + (m.x1 - m.x0) * flug;
+      var y = m.y0 + (m.y1 - m.y0) * flug;
+      var s = 1 + (m.s1 - 1) * flug;
+      wappen.style.transform = 'translate3d(' + x.toFixed(1) + 'px,' + y.toFixed(1) + 'px,0) scale(' + s.toFixed(4) + ')';
+      gelandet();
+    };
+    var anfordern = function () {
+      if (scrollzeit) { gelandet(); return; }
+      if (!laeuft) { laeuft = true; requestAnimationFrame(zeichne); }
+    };
+    var neuMessen = function () { miss(); if (scrollzeit) gelandet(); else zeichne(); };
 
     var aktiviere = function () {
       var an = !ruhig.matches;
       document.body.classList.toggle('inszeniert', an);
+      document.body.classList.toggle('scrollzeit', an && scrollzeit);
       if (an) {
         // Ins body, damit das Wappen über dem Menüband fliegen kann.
         document.body.appendChild(wappen);
         window.addEventListener('scroll', anfordern, { passive: true });
-        window.addEventListener('resize', anfordern);
-        zeichne();
+        window.addEventListener('resize', neuMessen);
+        window.addEventListener('load', neuMessen);
+        neuMessen();
       } else {
         platz.insertBefore(wappen, platz.firstChild);
         wappen.removeAttribute('style');
-        band.style.removeProperty('--deck');
+        [band, buehne, hinweisScroll].forEach(function (el) {
+          if (!el) return;
+          el.style.removeProperty('animation-range');
+          el.style.removeProperty('--deck');
+        });
         window.removeEventListener('scroll', anfordern);
-        window.removeEventListener('resize', anfordern);
+        window.removeEventListener('resize', neuMessen);
+        window.removeEventListener('load', neuMessen);
         document.body.classList.remove('wappen-gelandet');
       }
     };
@@ -371,3 +406,94 @@ document.querySelectorAll('[data-tore-mehr]').forEach(function (knopf) {
   knopf.hidden = false;
   knopf.addEventListener('click', function () { zeige(knopf.getAttribute('aria-expanded') !== 'true'); });
 });
+
+/* Formulare (Mitgliedschaft, Saisonkarte): aufklappen und als fertige E-Mail ans Mailprogramm übergeben */
+(function () {
+  'use strict';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-formular-oeffnen]'), function (knopf) {
+    var form = document.getElementById(knopf.getAttribute('aria-controls'));
+    if (!form) return;
+    form.hidden = true;
+    knopf.addEventListener('click', function () {
+      var auf = knopf.getAttribute('aria-expanded') !== 'true';
+      knopf.setAttribute('aria-expanded', String(auf));
+      form.hidden = !auf;
+      if (auf) {
+        var erstes = form.querySelector('input:not([type="radio"]), textarea');
+        if (erstes) erstes.focus({ preventScroll: true });
+        form.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    });
+  });
+
+  Array.prototype.forEach.call(document.querySelectorAll('[data-formular]'), function (form) {
+    var status = form.querySelector('[data-formular-status]');
+    var karten = form.querySelector('[data-karten]');
+    var summeFeld = form.querySelector('[data-summe]');
+    form.noValidate = true;
+
+    var summe = function () {
+      if (!karten) return 0;
+      var s = 0, n = 0;
+      Array.prototype.forEach.call(karten.querySelectorAll('input[data-preis]'), function (f) {
+        var a = Math.max(0, parseInt(f.value, 10) || 0);
+        n += a; s += a * Number(f.getAttribute('data-preis'));
+      });
+      if (summeFeld) summeFeld.textContent = n + (n === 1 ? ' Karte, ' : ' Karten, ') + s + ' €';
+      return n;
+    };
+    if (karten) { karten.addEventListener('input', summe); summe(); }
+
+    form.addEventListener('input', function (e) {
+      if (e.target.classList.contains('feld-fehler') && e.target.checkValidity()) {
+        e.target.classList.remove('feld-fehler');
+        e.target.removeAttribute('aria-invalid');
+      }
+    });
+
+    form.addEventListener('submit', function (e) {
+      e.preventDefault();
+      status.className = 'formular__status';
+      var fehler = Array.prototype.filter.call(form.elements, function (f) {
+        var falsch = f.willValidate && !f.checkValidity();
+        f.classList.toggle('feld-fehler', falsch && f.type !== 'checkbox' && f.type !== 'radio');
+        if (falsch) f.setAttribute('aria-invalid', 'true'); else f.removeAttribute('aria-invalid');
+        return falsch;
+      });
+      if (karten && summe() < 1) {
+        status.textContent = 'Bitte gib mindestens eine Karte an.';
+        status.classList.add('formular__status--fehler');
+        karten.querySelector('input').focus();
+        return;
+      }
+      if (fehler.length) {
+        status.textContent = 'Bitte fülle die markierten Pflichtfelder aus' + (fehler.some(function (f) { return f.type === 'checkbox'; }) ? ' und bestätige das Einverständnis.' : '.');
+        status.classList.add('formular__status--fehler');
+        fehler[0].focus();
+        return;
+      }
+
+      var zeilen = [];
+      Array.prototype.forEach.call(form.elements, function (f) {
+        if (!f.name || f.type === 'submit') return;
+        if ((f.type === 'radio' || f.type === 'checkbox') && !f.checked) return;
+        if (f.value.trim() === '') return;
+        var wert = f.value.trim();
+        if (f.type === 'date' && /^\d{4}-\d{2}-\d{2}$/.test(wert)) wert = wert.split('-').reverse().join('.');
+        zeilen.push(f.name + ': ' + wert);
+      });
+      if (summeFeld) zeilen.push('Summe: ' + summeFeld.textContent);
+      var an = form.getAttribute('data-an');
+      var link = 'mailto:' + an + '?subject=' + encodeURIComponent(form.getAttribute('data-betreff')) +
+        '&body=' + encodeURIComponent(zeilen.join('\n') + '\n');
+      window.location.href = link;
+      status.innerHTML = '';
+      status.appendChild(document.createTextNode('Dein E-Mail-Programm öffnet sich mit der fertigen Nachricht. Tipp dort auf Senden, dann ist sie bei uns. Öffnet sich nichts? Schreib direkt an '));
+      var a = document.createElement('a');
+      a.href = 'mailto:' + an; a.textContent = an;
+      status.appendChild(a);
+      status.appendChild(document.createTextNode('.'));
+      status.classList.add('formular__status--ok');
+    });
+  });
+})();

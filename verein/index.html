@@ -1,0 +1,101 @@
+---
+title: Verein
+permalink: /verein/
+kurz: Werde Teil des SC Real Wien, als Mitglied oder mit der Saisonkarte für alle Heimspiele.
+layout: default
+---
+{%- assign v = site.data.verein -%}
+{%- assign heim_km = site.data.km.spiele | where: "heim", "SC Real Wien" | where_exp: "g", "g.tore_heim == nil" -%}
+<div class="huelle seite verein">
+  <header class="seite__kopf">
+    <h1>{{ page.title }}</h1>
+    <p class="seite__lead">{{ page.kurz }}</p>
+  </header>
+
+  <div class="verein__punkte">
+    <section class="verein__punkt" id="mitgliedschaft" aria-labelledby="h-mitgliedschaft">
+      <h2 id="h-mitgliedschaft">Mitgliedschaft</h2>
+      <p>Als Mitglied trägst du den Verein mit: Dein Beitrag zahlt Platzmiete, Bälle und Schiedsrichter. Du stimmst bei der Generalversammlung mit und bist bei allen Vereinsfesten dabei.</p>
+      <ul class="verein__preise">
+        {%- for a in v.mitgliedschaft.arten %}
+        <li><span class="verein__preis-name">{{ a.name }}</span><span class="verein__preis">{{ a.preis }}</span><span class="verein__preis-text">{{ a.text }}</span></li>
+        {%- endfor %}
+      </ul>
+      <button class="knopf" type="button" aria-expanded="false" aria-controls="form-mitgliedschaft" data-formular-oeffnen>Mitglied werden</button>
+
+      <form class="formular" id="form-mitgliedschaft" action="mailto:{{ v.mitgliedschaft.email }}" method="post" enctype="text/plain"
+            data-formular data-an="{{ v.mitgliedschaft.email }}" data-betreff="Anmeldung Mitgliedschaft">
+        <h3>Anmeldung zur Mitgliedschaft</h3>
+        <p class="formular__hinweis">Felder mit * sind Pflichtfelder.</p>
+        <fieldset class="formular__wahl">
+          <legend>Art der Mitgliedschaft *</legend>
+          {%- for a in v.mitgliedschaft.arten %}
+          <label><input type="radio" name="Mitgliedschaft" value="{{ a.name }} ({{ a.preis }})" required{% if forloop.first %} checked{% endif %}> {{ a.name }}, {{ a.preis }}</label>
+          {%- endfor %}
+        </fieldset>
+        <div class="formular__reihe">
+          <label>Vorname *<input name="Vorname" autocomplete="given-name" required></label>
+          <label>Nachname *<input name="Nachname" autocomplete="family-name" required></label>
+        </div>
+        <div class="formular__reihe">
+          <label>Geburtsdatum *<input name="Geburtsdatum" type="date" autocomplete="bday" required></label>
+          <label>Telefon<input name="Telefon" type="tel" autocomplete="tel"></label>
+        </div>
+        <label>E-Mail *<input name="E-Mail" type="email" autocomplete="email" required></label>
+        <label>Straße und Hausnummer *<input name="Adresse" autocomplete="street-address" required></label>
+        <div class="formular__reihe formular__reihe--plz">
+          <label>PLZ *<input name="PLZ" inputmode="numeric" autocomplete="postal-code" required></label>
+          <label>Ort *<input name="Ort" autocomplete="address-level2" value="Wien" required></label>
+        </div>
+        <label>Name eines Elternteils <span class="formular__opt">(nur bei Nachwuchs)</span><input name="Elternteil" autocomplete="off"></label>
+        <label>Nachricht an den Verein<textarea name="Nachricht" rows="3"></textarea></label>
+        <label class="formular__check"><input type="checkbox" name="Einverständnis" value="Ja" required> Ich bin einverstanden, dass der SC Real Wien meine Angaben für die Mitgliedschaft speichert. Mehr dazu im <a href="{{ '/datenschutz/' | relative_url }}">Datenschutz</a>. *</label>
+        <button class="knopf" type="submit">Anmeldung per E-Mail senden</button>
+        <p class="formular__status" role="status" data-formular-status></p>
+      </form>
+    </section>
+
+    <section class="verein__punkt" id="saisonkarte" aria-labelledby="h-saisonkarte">
+      <h2 id="h-saisonkarte">Saisonkarte</h2>
+      <p>Mit der Saisonkarte {{ v.saisonkarte.saison }} siehst du alle {{ heim_km.size }} Heimspiele der Kampfmannschaft und alle Heimspiele der U23. Du holst sie {{ v.saisonkarte.abholung }} ab.</p>
+      <ul class="verein__preise">
+        {%- for a in v.saisonkarte.arten %}
+        <li><span class="verein__preis-name">{{ a.name }}</span><span class="verein__preis">{{ a.preis }} €</span>{% if a.text %}<span class="verein__preis-text">{{ a.text }}</span>{% endif %}</li>
+        {%- endfor %}
+      </ul>
+      <p class="verein__klein">{{ v.saisonkarte.frei }}</p>
+      <button class="knopf" type="button" aria-expanded="false" aria-controls="form-saisonkarte" data-formular-oeffnen>Saisonkarte bestellen</button>
+
+      <form class="formular" id="form-saisonkarte" action="mailto:{{ v.saisonkarte.email }}" method="post" enctype="text/plain"
+            data-formular data-an="{{ v.saisonkarte.email }}" data-betreff="Bestellung Saisonkarte {{ v.saisonkarte.saison }}">
+        <h3>Saisonkarte {{ v.saisonkarte.saison }} bestellen</h3>
+        <p class="formular__hinweis">Felder mit * sind Pflichtfelder.</p>
+        <fieldset class="formular__anzahl" data-karten>
+          <legend>Wie viele Karten? *</legend>
+          {%- for a in v.saisonkarte.arten %}
+          <label>{{ a.name }}, {{ a.preis }} €<input name="Karten {{ a.name }}" type="number" min="0" max="20" step="1" value="{% if forloop.first %}1{% else %}0{% endif %}" inputmode="numeric" data-preis="{{ a.preis }}"></label>
+          {%- endfor %}
+          <p class="formular__summe" aria-live="polite">Summe: <strong data-summe></strong></p>
+        </fieldset>
+        <div class="formular__reihe">
+          <label>Vorname *<input name="Vorname" autocomplete="given-name" required></label>
+          <label>Nachname *<input name="Nachname" autocomplete="family-name" required></label>
+        </div>
+        <div class="formular__reihe">
+          <label>E-Mail *<input name="E-Mail" type="email" autocomplete="email" required></label>
+          <label>Telefon<input name="Telefon" type="tel" autocomplete="tel"></label>
+        </div>
+        <label>Nachricht an den Verein<textarea name="Nachricht" rows="3"></textarea></label>
+        <label class="formular__check"><input type="checkbox" name="Einverständnis" value="Ja" required> Ich bin einverstanden, dass der SC Real Wien meine Angaben für die Bestellung speichert. Mehr dazu im <a href="{{ '/datenschutz/' | relative_url }}">Datenschutz</a>. *</label>
+        <button class="knopf" type="submit">Bestellung per E-Mail senden</button>
+        <p class="formular__status" role="status" data-formular-status></p>
+      </form>
+    </section>
+  </div>
+
+  <nav class="verein__mehr" aria-label="Mehr zum Verein">
+    <a href="{{ '/verein/ueber-uns/' | relative_url }}"><strong>Über uns</strong><span>Geschichte, Wappen, Training und Vorstand</span></a>
+    <a href="{{ '/sponsoren/' | relative_url }}"><strong>Sponsoren</strong><span>Wer uns unterstützt</span></a>
+    <a href="{{ '/kontakt/' | relative_url }}"><strong>Kontakt</strong><span>Adresse, Platz und Anfahrt</span></a>
+  </nav>
+</div>
