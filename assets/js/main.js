@@ -473,27 +473,58 @@ document.querySelectorAll('[data-tore-mehr]').forEach(function (knopf) {
         return;
       }
 
-      var zeilen = [];
+      var daten = {}, zeilen = [];
       Array.prototype.forEach.call(form.elements, function (f) {
-        if (!f.name || f.type === 'submit') return;
+        if (!f.name || f.type === 'submit' || f.name.charAt(0) === '_') return;
         if ((f.type === 'radio' || f.type === 'checkbox') && !f.checked) return;
         if (f.value.trim() === '') return;
         var wert = f.value.trim();
         if (f.type === 'date' && /^\d{4}-\d{2}-\d{2}$/.test(wert)) wert = wert.split('-').reverse().join('.');
+        daten[f.name] = wert;
         zeilen.push(f.name + ': ' + wert);
       });
-      if (summeFeld) zeilen.push('Summe: ' + summeFeld.textContent);
+      if (summeFeld) { daten.Summe = summeFeld.textContent; zeilen.push('Summe: ' + summeFeld.textContent); }
       var an = form.getAttribute('data-an');
-      var link = 'mailto:' + an + '?subject=' + encodeURIComponent(form.getAttribute('data-betreff')) +
-        '&body=' + encodeURIComponent(zeilen.join('\n') + '\n');
-      window.location.href = link;
-      status.innerHTML = '';
-      status.appendChild(document.createTextNode('Dein E-Mail-Programm öffnet sich mit der fertigen Nachricht. Tipp dort auf Senden, dann ist sie bei uns. Öffnet sich nichts? Schreib direkt an '));
-      var a = document.createElement('a');
-      a.href = 'mailto:' + an; a.textContent = an;
-      status.appendChild(a);
-      status.appendChild(document.createTextNode('.'));
-      status.classList.add('formular__status--ok');
+      var betreff = form.getAttribute('data-betreff');
+      var falle = form.querySelector('[name="_honey"]');
+      if (falle && falle.value) return; // Spam-Bot
+
+      var knopfSenden = form.querySelector('[type="submit"]');
+      var knopfText = knopfSenden.textContent;
+      knopfSenden.disabled = true;
+      knopfSenden.textContent = 'Wird gesendet …';
+      status.textContent = '';
+
+      daten._subject = betreff;
+      daten._template = 'table';
+      if (daten['E-Mail']) daten._replyto = daten['E-Mail'];
+
+      fetch('https://formsubmit.co/ajax/' + an, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(daten)
+      }).then(function (r) {
+        return r.json().then(function (j) { if (!r.ok || String(j.success) !== 'true') throw new Error(j.message || 'Fehler'); });
+      }).then(function () {
+        form.reset();
+        summe();
+        status.textContent = form.getAttribute('data-danke');
+        status.classList.add('formular__status--ok');
+        status.focus();
+      }).catch(function () {
+        // Kein Versand möglich (z. B. offline): Mailprogramm als Ausweg anbieten.
+        status.innerHTML = '';
+        status.appendChild(document.createTextNode('Das Senden hat nicht geklappt. Deine Angaben sind noch da, versuch es gleich noch einmal oder '));
+        var a = document.createElement('a');
+        a.href = 'mailto:' + an + '?subject=' + encodeURIComponent(betreff) + '&body=' + encodeURIComponent(zeilen.join('\n') + '\n');
+        a.textContent = 'schick sie per E-Mail';
+        status.appendChild(a);
+        status.appendChild(document.createTextNode('.'));
+        status.classList.add('formular__status--fehler');
+      }).then(function () {
+        knopfSenden.disabled = false;
+        knopfSenden.textContent = knopfText;
+      });
     });
   });
 })();

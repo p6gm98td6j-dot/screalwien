@@ -35,7 +35,9 @@ vorstand:
     name: Patrick Steiner
 
 # Mitgliedschaft und Saisonkarte (BEISPIELDATEN: Preise und Adressen bitte anpassen).
-# Die Formulare öffnen das E-Mail-Programm mit einer fertigen Nachricht an diese Adresse.
+# Die Formulare senden direkt über FormSubmit (formsubmit.co) an diese Adresse.
+# WICHTIG: Beim allerersten Absenden schickt FormSubmit eine Bestätigungsmail an die Adresse.
+# Erst nach dem Klick auf "Activate Form" kommen die Anmeldungen an.
 mitgliedschaft:
   email: mitglied@screalwien.example
   arten:
