@@ -14,25 +14,25 @@ km:
   spieler:
     - { nr: 1, name: Lukas Brandstätter, position: Tor }
     - { nr: 21, name: Florian Moser, position: Tor }
-    - { nr: 2, name: Elias Huber, position: Abwehr }
+    - { nr: 2, name: Elias Huber, position: Abwehr, tore: 1 }
     - { nr: 3, name: Marko Petrović, position: Abwehr, tore: 1 }
     - { nr: 4, name: Jonas Riegler, position: Abwehr }
     - { nr: 5, name: David Aigner, position: Abwehr }
     - { nr: 13, name: Ahmet Yılmaz, position: Abwehr }
     - { nr: 15, name: Simon Haas, position: Abwehr }
     - { nr: 22, name: Tobias Wagner, position: Abwehr }
-    - { nr: 6, name: Niklas Bauer, position: Mittelfeld }
+    - { nr: 6, name: Niklas Bauer, position: Mittelfeld, tore: 1 }
     - { nr: 8, name: Fabian Schwarz, position: Mittelfeld, tore: 4 }
-    - { nr: 10, name: Luka Novak, position: Mittelfeld, tore: 12 }
-    - { nr: 14, name: Benjamin Eder, position: Mittelfeld, tore: 2 }
+    - { nr: 10, name: Luka Novak, position: Mittelfeld, tore: 7 }
+    - { nr: 14, name: Benjamin Eder, position: Mittelfeld, tore: 1 }
     - { nr: 16, name: Raphael Koller, position: Mittelfeld }
-    - { nr: 18, name: Samuel Mayr, position: Mittelfeld }
+    - { nr: 18, name: Samuel Mayr, position: Mittelfeld, tore: 1 }
     - { nr: 20, name: Emir Hadžić, position: Mittelfeld }
-    - { nr: 23, name: Paul Leitner, position: Mittelfeld }
-    - { nr: 7, name: Kevin Hofer, position: Sturm, tore: 9 }
-    - { nr: 9, name: Dominik Weiß, position: Sturm, tore: 16 }
-    - { nr: 11, name: Jan Kowalski, position: Sturm, tore: 6 }
-    - { nr: 17, name: Mario Lang, position: Sturm, tore: 3 }
+    - { nr: 23, name: Paul Leitner, position: Mittelfeld, tore: 1 }
+    - { nr: 7, name: Kevin Hofer, position: Sturm, tore: 5 }
+    - { nr: 9, name: Dominik Weiß, position: Sturm, tore: 19 }
+    - { nr: 11, name: Jan Kowalski, position: Sturm, tore: 5 }
+    - { nr: 17, name: Mario Lang, position: Sturm, tore: 4 }
     - { nr: 19, name: Noah Strobl, position: Sturm }
 reserve:
   trainer:
@@ -43,18 +43,18 @@ reserve:
   spieler:
     - { nr: 1, name: Alexander Reiter, position: Tor }
     - { nr: 12, name: Matthias Fink, position: Tor }
-    - { nr: 2, name: Leon Auer, position: Abwehr }
-    - { nr: 3, name: Philipp Brunner, position: Abwehr }
-    - { nr: 4, name: Ivan Marić, position: Abwehr }
-    - { nr: 5, name: Sebastian Kraus, position: Abwehr }
+    - { nr: 2, name: Leon Auer, position: Abwehr, tore: 2 }
+    - { nr: 3, name: Philipp Brunner, position: Abwehr, tore: 2 }
+    - { nr: 4, name: Ivan Marić, position: Abwehr, tore: 2 }
+    - { nr: 5, name: Sebastian Kraus, position: Abwehr, tore: 1 }
     - { nr: 14, name: Oliver Seidl, position: Abwehr }
-    - { nr: 6, name: Moritz Ecker, position: Mittelfeld }
-    - { nr: 8, name: Jakob Winter, position: Mittelfeld, tore: 3 }
-    - { nr: 10, name: Can Demir, position: Mittelfeld, tore: 7 }
-    - { nr: 16, name: Felix Hauser, position: Mittelfeld }
-    - { nr: 18, name: Martin Lindner, position: Mittelfeld }
-    - { nr: 20, name: Andrej Horvat, position: Mittelfeld }
+    - { nr: 6, name: Moritz Ecker, position: Mittelfeld, tore: 1 }
+    - { nr: 8, name: Jakob Winter, position: Mittelfeld, tore: 2 }
+    - { nr: 10, name: Can Demir, position: Mittelfeld, tore: 4 }
+    - { nr: 16, name: Felix Hauser, position: Mittelfeld, tore: 1 }
+    - { nr: 18, name: Martin Lindner, position: Mittelfeld, tore: 1 }
+    - { nr: 20, name: Andrej Horvat, position: Mittelfeld, tore: 1 }
     - { nr: 7, name: Julian Pfeiffer, position: Sturm, tore: 8 }
-    - { nr: 9, name: Marcel Ziegler, position: Sturm, tore: 12 }
-    - { nr: 11, name: Erik Holzinger, position: Sturm, tore: 5 }
+    - { nr: 9, name: Marcel Ziegler, position: Sturm, tore: 8 }
+    - { nr: 11, name: Erik Holzinger, position: Sturm, tore: 2 }
     - { nr: 17, name: Thomas Kern, position: Sturm, tore: 2 }

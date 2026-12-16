@@ -1,6 +1,6 @@
 {%- assign p = include.post -%}
 {%- assign slug = p.url | slugify -%}
-<article class="karte{% if include.gross %} karte--gross{% endif %}" data-kategorie="{{ p.kategorie | default: 'News' }}">
+<article class="karte{% if include.gross %} karte--gross{% endif %}{% if include.schlagzeile %} karte--schlagzeile{% endif %}" data-kategorie="{{ p.kategorie | default: 'News' }}">
   <a class="karte__link" href="{{ p.url | relative_url }}">
     {%- if p.bild -%}
     <img class="karte__bild" src="{{ p.bild | relative_url }}" alt="" loading="lazy" width="1200" height="800" style="view-transition-name: b-{{ slug }}; object-position: {{ p.bild_fokus | default: 'center' }}">

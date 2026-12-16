@@ -12,7 +12,7 @@
     <nav class="menue" id="menue" aria-label="Hauptmenü">
       <ul class="menue__liste">
         <li><a class="menue__link" href="{{ '/' | relative_url }}" {% if page.url == '/' %}aria-current="page"{% endif %}>Start</a></li>
-        <li><a class="menue__link" href="{{ '/news/' | relative_url }}" {% if page.url contains '/news/' %}aria-current="page"{% endif %}>News</a></li>
+        <li><a class="menue__link" href="{{ '/news/' | relative_url }}" {% if page.url contains '/news/' %}aria-current="page"{% endif %}>Aktuelles</a></li>
         <li><a class="menue__link" href="{{ '/spiele/' | relative_url }}" {% if page.url == '/spiele/' %}aria-current="page"{% endif %}>Spiele &amp; Tabellen</a></li>
         <li><a class="menue__link" href="{{ '/tor-des-monats/' | relative_url }}" {% if page.url contains 'tor-des-monats' %}aria-current="page"{% endif %}>Tor des Monats</a></li>
         <li><a class="menue__link" href="{{ '/verein/' | relative_url }}" {% if page.url == '/verein/' %}aria-current="page"{% endif %}>Verein</a></li>

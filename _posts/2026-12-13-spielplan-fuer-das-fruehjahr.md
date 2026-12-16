@@ -1,8 +1,8 @@
 ---
-title: Der Spielplan fürs Frühjahr steht
+title: "Jagd auf Platz eins: Am 7. März geht’s los"
 kategorie: News
 mannschaft: Kampfmannschaft
-kurz: Am 7. März geht es für KM und U23 zu Hause gegen FC Brigittenau los, die letzte Runde ist am 13. Juni.
+kurz: Punktgleich mit Tabellenführer Teco7 startet die KM ins Frühjahr. Erster Gegner ist FC Brigittenau, zu Hause, gemeinsam mit der U23.
 ---
 
 Die Termine für die Rückrunde sind da. Kampfmannschaft und U23 starten am Sonntag, 7. März, mit einem Heimspiel gegen FC Brigittenau. Die letzte Runde steigt am 13. Juni bei Patron Wien.

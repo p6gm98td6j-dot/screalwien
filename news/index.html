@@ -1,19 +1,18 @@
 ---
-title: News
-kurz: Berichte von unseren Spielen und alles, was im Verein passiert.
+title: Aktuelles
 layout: default
 ---
-<div class="huelle seite">
-  <header class="seite__kopf">
-    <h1>{{ page.title }}</h1>
-    <p class="seite__lead">{{ page.kurz }}</p>
-  </header>
-  <div class="filter" role="group" aria-label="News filtern" data-filter hidden>
+<div class="huelle seite seite--aktuelles">
+  <h1 class="sr">Aktuelles</h1>
+  {%- comment -%} Der neueste Beitrag steht immer groß als Schlagzeile oben. {%- endcomment -%}
+  {%- assign neu = site.posts.first -%}
+  {% include news-karte.html post=neu gross=true schlagzeile=true %}
+  <div class="filter" role="group" aria-label="Beiträge filtern" data-filter hidden>
     <button type="button" aria-pressed="true" data-wert="alle">Alle</button>
     <button type="button" aria-pressed="false" data-wert="Spielbericht">Spielberichte</button>
     <button type="button" aria-pressed="false" data-wert="News">Vereinsnews</button>
   </div>
   <div class="news-liste" data-filter-ziel>
-    {%- for post in site.posts -%}{% include news-karte.html post=post %}{%- endfor -%}
+    {%- for post in site.posts offset: 1 -%}{% include news-karte.html post=post %}{%- endfor -%}
   </div>
 </div>

@@ -863,3 +863,14 @@ article.seite { max-width: var(--breite); margin-inline: auto; padding-inline: v
 .tdm__monat--aktuell .video__leer { background-color: var(--nacht-2); }
 .formular__falle { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 .formular__status:focus { outline: none; }
+
+/* ---------- Aktuelles: neuester Beitrag als Schlagzeile ---------- */
+.seite--aktuelles { padding-top: clamp(1.5rem, 4vw, 3rem); }
+.karte--schlagzeile { margin-bottom: clamp(2.5rem, 6vw, 4.5rem); }
+.karte--schlagzeile .karte__link { grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr); gap: clamp(1.25rem, 4vw, 3rem); align-items: center; }
+.karte--schlagzeile .karte__bild { aspect-ratio: 4 / 3; }
+.karte--schlagzeile .karte__titel { font-size: clamp(2rem, 4.6vw, 3.75rem); line-height: 1.02; letter-spacing: -0.03em; margin-top: .4rem; }
+.karte--schlagzeile .karte__kurz { font-size: clamp(1.0625rem, 1.6vw, 1.25rem); }
+@media (max-width: 760px) { .karte--schlagzeile .karte__link { grid-template-columns: 1fr; } }
+/* Auch in der Leiste auf der Startseite ist der neueste Beitrag hervorgehoben */
+.news-leiste__eintrag:first-child .karte__titel { font-size: clamp(1.375rem, 2.2vw, 1.75rem); line-height: 1.1; }

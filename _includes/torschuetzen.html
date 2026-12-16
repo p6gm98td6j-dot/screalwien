@@ -11,16 +11,19 @@
       <p class="tore__top-rolle">Bester Torschütze</p>
       <p class="tore__top-name">{{ top.name }}</p>
     </div>
-    <p class="tore__top-zahl">{{ top.tore }}<span>Tore</span></p>
+    <p class="tore__top-zahl">{{ top.tore }}<span>{% if top.tore == 1 %}Tor{% else %}Tore{% endif %}</span></p>
   </div>
   {%- if ts.size > 1 %}
+  {%- comment -%} Gleich viele Tore = gleicher Platz {%- endcomment -%}
+  {%- assign rang = 1 -%}{%- assign vorher = top.tore -%}
   <ol class="tore__liste" start="2" data-tore-liste>
     {%- for s in ts offset: 1 %}
+    {%- if s.tore != vorher -%}{%- assign rang = forloop.index | plus: 1 -%}{%- assign vorher = s.tore -%}{%- endif %}
     <li class="tore__zeile"{% if forloop.index > 4 %} data-tore-weitere{% endif %}>
-      <span class="tore__platz">{{ forloop.index | plus: 1 }}</span>
+      <span class="tore__platz">{{ rang }}</span>
       <img class="tore__bild" src="{{ s.bild | default: platzhalter | relative_url }}" alt="" width="200" height="220" loading="lazy">
       <span class="tore__name">{{ s.name }}</span>
-      <span class="tore__zahl">{{ s.tore }}<span class="sr"> Tore</span></span>
+      <span class="tore__zahl">{{ s.tore }}<span class="sr">{% if s.tore == 1 %} Tor{% else %} Tore{% endif %}</span></span>
     </li>
     {%- endfor %}
   </ol>
