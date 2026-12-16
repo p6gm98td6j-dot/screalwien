@@ -32,6 +32,7 @@
   --rand: clamp(1rem, 4vw, 3rem);
   --breite: 1240px;
   --radius: 6px;
+  --radius-karte: 22px; /* Karten und Kacheln, abgerundet wie beim iPhone */
 }
 
 /* Dunkles Design: per Schalter im Menüband oder automatisch nach der Einstellung des Geräts */
@@ -320,20 +321,29 @@ p { margin: 0 0 1em; }
 .querleiste > li { scroll-snap-align: start; }
 .querleiste:focus-visible { outline: 2px solid var(--wein); outline-offset: -2px; }
 
-.leiste-pfeile { display: flex; gap: .5rem; }
+.leiste-rahmen { position: relative; }
+/* Pfeile liegen über der ersten und der letzten sichtbaren Karte */
 .leiste-pfeile[hidden] { display: none; }
 @media (max-width: 640px) { .leiste-pfeile { display: none; } }
+.leiste-pfeile .pfeil {
+  --aussen: max(var(--rand), calc((100vw - var(--breite)) / 2 + var(--rand)));
+  position: absolute; z-index: 2; top: calc(50% - .5rem); transform: translateY(-50%);
+  right: calc(var(--aussen) + .75rem);
+}
+.leiste-pfeile .pfeil--zurueck { right: auto; left: calc(var(--aussen) + .75rem); }
+.leiste-pfeile .pfeil:disabled { display: none; }
 .pfeil {
   width: 2.75rem; height: 2.75rem; border-radius: 50%;
-  border: 2px solid var(--linie); background: var(--papier); color: var(--tinte); cursor: pointer;
+  border: 0; background: var(--papier); color: var(--tinte); cursor: pointer;
   display: grid; place-items: center;
+  box-shadow: 0 4px 14px rgb(17 5 64 / .28), 0 0 0 1px rgb(17 5 64 / .08);
 }
 .pfeil::before {
   content: ""; width: .55rem; height: .55rem; margin-left: -.2rem;
   border: solid currentColor; border-width: 2px 2px 0 0; transform: rotate(45deg);
 }
 .pfeil--zurueck::before { transform: rotate(-135deg); margin: 0 -.2rem 0 0; }
-.pfeil:hover:not(:disabled) { border-color: var(--wein); color: var(--wein-text); }
+.pfeil:hover:not(:disabled) { background: var(--wein); color: #fff; }
 .pfeil:disabled { opacity: .35; cursor: default; }
 
 /* ---------- Nächste Spiele ---------- */
@@ -343,7 +353,7 @@ p { margin: 0 0 1em; }
 .termine__leiste { grid-auto-columns: min(17rem, 78vw); }
 .termin {
   display: flex; flex-direction: column; gap: .35rem;
-  padding: 1rem 1.2rem 1.2rem; border-radius: var(--radius);
+  padding: 1.1rem 1.3rem 1.3rem; border-radius: var(--radius-karte);
   min-height: 13rem;
 }
 .termin[hidden] { display: none; }
@@ -377,21 +387,20 @@ p { margin: 0 0 1em; }
 .termin-mehr button {
   width: 100%; height: 100%; min-height: 13rem;
   display: grid; place-content: center; gap: .35rem; text-align: center;
-  border: 2px dashed var(--linie); border-radius: var(--radius);
+  border: 2px dashed var(--linie); border-radius: var(--radius-karte);
   background: none; color: var(--tinte); font: inherit; cursor: pointer;
 }
 .termin-mehr button:hover { border-color: var(--akzent); background: var(--papier); }
 .termin-mehr__titel { font-family: var(--display); font-weight: 800; font-size: 1.25rem; }
 .termin-mehr__zahl { color: var(--grau); font-size: .9375rem; }
 .termine__leer { color: var(--grau); }
-.termine__fuss { margin-top: .25rem; display: flex; justify-content: flex-end; }
 
 /* ---------- Aktuelles: die drei neuesten Beiträge ---------- */
 .abschnitt--news { padding-top: clamp(2rem, 4vw, 3rem); }
 .news-leiste {
   grid-auto-columns: max(17rem, calc((min(100vw, var(--breite)) - 2 * var(--rand) - 2rem) / 3));
 }
-.news-leiste .karte { height: 100%; background: var(--papier); border-radius: var(--radius); overflow: hidden; }
+.news-leiste .karte { height: 100%; background: var(--papier); border-radius: var(--radius-karte); overflow: hidden; }
 .news-leiste .karte__link { display: flex; flex-direction: column; gap: 0; }
 .news-leiste .karte__bild { border-radius: 0; }
 .news-leiste .karte__text { display: block; padding: 1rem 1.25rem 1.4rem; }
@@ -400,7 +409,7 @@ p { margin: 0 0 1em; }
 .termin-mehr a {
   width: 100%; height: 100%; min-height: 13rem;
   display: grid; place-content: center; gap: .35rem; text-align: center; text-decoration: none;
-  border: 2px dashed var(--linie); border-radius: var(--radius); color: var(--tinte);
+  border: 2px dashed var(--linie); border-radius: var(--radius-karte); color: var(--tinte);
 }
 .termin-mehr a:hover { border-color: var(--akzent); background: var(--papier); }
 
@@ -411,7 +420,7 @@ p { margin: 0 0 1em; }
 .news-raster .karte--gross { grid-row: span 3; }
 .karte__link { display: grid; gap: .9rem; text-decoration: none; height: 100%; }
 .karte__bild {
-  width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius);
+  width: 100%; aspect-ratio: 3 / 2; object-fit: cover; border-radius: var(--radius-karte);
   background: var(--nacht);
 }
 .karte__bild--leer { display: grid; place-items: center; }
@@ -425,7 +434,7 @@ p { margin: 0 0 1em; }
 .karte--gross .karte__titel { font-size: clamp(1.75rem, 3vw, 2.5rem); }
 .karte--gross .karte__kurz { display: block; margin-top: .6rem; color: var(--grau); font-size: 1.125rem; max-width: 46ch; }
 .news-raster .karte:not(.karte--gross) .karte__link { grid-template-columns: 9.5rem 1fr; align-items: center; }
-.news-raster .karte:not(.karte--gross) .karte__bild { aspect-ratio: 4 / 3; }
+.news-raster .karte:not(.karte--gross) .karte__bild { aspect-ratio: 4 / 3; border-radius: 14px; }
 
 .abschnitt--spiel { background: var(--mint-flaeche); }
 .spieltag { display: grid; grid-template-columns: 1fr 1fr 1.3fr; gap: 1.25rem; align-items: stretch; }
@@ -488,7 +497,7 @@ p { margin: 0 0 1em; }
 @media (max-width: 640px) { .teams { grid-template-columns: 1fr 1fr; } }
 .teams__feld {
   position: relative; display: block; overflow: hidden; isolation: isolate;
-  aspect-ratio: 4 / 4.2; border-radius: var(--radius);
+  aspect-ratio: 4 / 4.2; border-radius: var(--radius-karte);
   color: #fff; text-decoration: none;
 }
 .teams__feld .u-banner__name { font-size: clamp(3rem, 6vw, 5.25rem); }
@@ -751,7 +760,7 @@ article.seite { max-width: var(--breite); margin-inline: auto; padding-inline: v
 }
 
 /* ---------- Videos ---------- */
-.video { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius); overflow: hidden; background: #0d0630; }
+.video { position: relative; aspect-ratio: 16 / 9; border-radius: var(--radius-karte); overflow: hidden; background: #0d0630; }
 .video video, .video iframe { position: absolute; inset: 0; width: 100%; height: 100%; border: 0; object-fit: contain; background: #000; }
 .video__leer {
   position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: .6rem;
@@ -767,14 +776,14 @@ article.seite { max-width: var(--breite); margin-inline: auto; padding-inline: v
 /* ---------- Tor des Monats ---------- */
 .tdm__sponsor {
   display: flex; flex-wrap: wrap; align-items: baseline; gap: .25rem 1rem;
-  margin: 0; padding: 1rem 1.25rem; border-radius: var(--radius) var(--radius) 0 0;
+  margin: 0; padding: 1rem 1.5rem; border-radius: var(--radius-karte) var(--radius-karte) 0 0;
   background: var(--mint); color: var(--tief);
 }
 .tdm__sponsor span { font-size: .9375rem; font-weight: 600; }
 .tdm__sponsor strong { font-family: var(--display); font-weight: 800; font-size: clamp(1.25rem, 2.6vw, 1.75rem); letter-spacing: -0.01em; }
 .tdm__monat { padding-block: clamp(2.5rem, 5vw, 4rem); border-top: 1px solid var(--linie); }
 .tdm__monat--aktuell {
-  padding: clamp(1.25rem, 4vw, 2.5rem); border: 0; border-radius: 0 0 var(--radius) var(--radius);
+  padding: clamp(1.25rem, 4vw, 2.5rem); border: 0; border-radius: 0 0 var(--radius-karte) var(--radius-karte);
   background: var(--nacht); color: #fff; margin-bottom: clamp(1rem, 3vw, 2rem);
 }
 .tdm__kopf { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin-bottom: 1.5rem; }

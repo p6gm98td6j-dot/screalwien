@@ -28,6 +28,7 @@ koerper: start
       {%- endfor %}
     </div>
   </div>
+  <div class="leiste-rahmen">
   <ol class="querleiste termine__leiste" id="termine-liste" tabindex="0" aria-labelledby="h-termine">
     {%- comment -%} KM und U23 spielen meist am selben Tag gegen denselben Gegner: dann eine gemeinsame Karte. {%- endcomment -%}
     {%- assign offen_u23 = site.data.reserve.spiele | where_exp: "g", "g.tore_heim == nil" -%}
@@ -48,13 +49,12 @@ koerper: start
       <button type="button" aria-controls="termine-liste" aria-expanded="false"><span class="termin-mehr__titel">Alle Spiele anzeigen</span><span class="termin-mehr__zahl"></span></button>
     </li>
   </ol>
-  <p class="huelle termine__leer" data-termine-leer hidden>Für diese Mannschaft sind derzeit keine Spiele angesetzt.</p>
-  <div class="huelle termine__fuss">
     <div class="leiste-pfeile" data-pfeile-fuer="termine-liste" hidden>
       <button type="button" class="pfeil pfeil--zurueck" data-schritt="-1"><span class="sr">Frühere Spiele</span></button>
       <button type="button" class="pfeil" data-schritt="1"><span class="sr">Spätere Spiele</span></button>
     </div>
   </div>
+  <p class="huelle termine__leer" data-termine-leer hidden>Für diese Mannschaft sind derzeit keine Spiele angesetzt.</p>
 </section>
 
 <section class="abschnitt abschnitt--news" aria-labelledby="h-news" data-mehr-leiste="3">
@@ -63,6 +63,7 @@ koerper: start
       <h2 id="h-news">Aktuelles</h2>
     </div>
   </div>
+  <div class="leiste-rahmen">
   <ol class="querleiste news-leiste" id="news-liste" tabindex="0" aria-labelledby="h-news">
     {%- for post in site.posts limit: 10 %}
     <li class="news-leiste__eintrag">{% include news-karte.html post=post text=true %}</li>
@@ -74,7 +75,6 @@ koerper: start
       <a href="{{ '/news/' | relative_url }}"><span class="termin-mehr__titel">Alle News</span><span class="termin-mehr__zahl">Zum Archiv</span></a>
     </li>
   </ol>
-  <div class="huelle termine__fuss">
     <div class="leiste-pfeile" data-pfeile-fuer="news-liste" hidden>
       <button type="button" class="pfeil pfeil--zurueck" data-schritt="-1"><span class="sr">Neuere Beiträge</span></button>
       <button type="button" class="pfeil" data-schritt="1"><span class="sr">Ältere Beiträge</span></button>

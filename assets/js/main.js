@@ -238,7 +238,10 @@
     pfeile.addEventListener('click', function (e) {
       var k = e.target.closest('[data-schritt]');
       if (!k) return;
-      leiste.scrollBy({ left: leiste.clientWidth * 0.8 * Number(k.getAttribute('data-schritt')), behavior: ruhig.matches ? 'auto' : 'smooth' });
+      // Immer genau eine Karte weiter (Kartenbreite plus Abstand).
+      var karte = Array.prototype.find.call(leiste.children, function (li) { return li.offsetWidth > 0; });
+      var schritt = karte ? karte.getBoundingClientRect().width + (parseFloat(getComputedStyle(leiste).columnGap) || 0) : leiste.clientWidth * 0.8;
+      leiste.scrollBy({ left: schritt * Number(k.getAttribute('data-schritt')), behavior: ruhig.matches ? 'auto' : 'smooth' });
     });
     leiste.addEventListener('scroll', function () { requestAnimationFrame(pruefe); }, { passive: true });
     window.addEventListener('resize', pruefe);
