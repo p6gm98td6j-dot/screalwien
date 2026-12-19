@@ -673,7 +673,7 @@ Array.prototype.forEach.call(document.querySelectorAll('[data-kalender]'), funct
     var schritt = e.target.closest('[data-monat]');
     if (schritt) { zeigt.setMonth(zeigt.getMonth() + Number(schritt.getAttribute('data-monat'))); zeichne(); return; }
     var tag = e.target.closest('[data-tag]');
-    if (tag) zeigeInfo(tag); else zu();
+    if (tag) zeigeInfo(tag); else klappe(false); // Klick auf den Kalender selbst blendet ihn aus
   });
   feld.addEventListener('pointerover', function (e) {
     if (e.pointerType !== 'mouse') return;
@@ -683,18 +683,25 @@ Array.prototype.forEach.call(document.querySelectorAll('[data-kalender]'), funct
   feld.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') zu(); });
   feld.addEventListener('focusin', function (e) { if (e.target.hasAttribute('data-tag')) zeigeInfo(e.target); });
   feld.addEventListener('focusout', zu);
-  kal.addEventListener('keydown', function (e) { if (e.key === 'Escape') zu(); });
   zeichne();
 
-  // Auf schmalen Fenstern klappt ein Knopf den Kalender auf.
+  // Ausblenden und wieder einblenden. Breite Fenster starten offen.
   var halter = kal.closest('[data-kalender-halter]');
-  if (!halter) return;
   var knopf = halter.querySelector('.kalender-knopf');
-  var klappe = function (auf) { halter.classList.toggle('offen', auf); knopf.setAttribute('aria-expanded', String(auf)); if (!auf) zu(); };
-  knopf.addEventListener('click', function () { klappe(!halter.classList.contains('offen')); });
-  document.addEventListener('click', function (e) { if (e.target.isConnected && !halter.contains(e.target)) klappe(false); });
-  halter.addEventListener('keydown', function (e) {
-    if (e.key === 'Escape' && halter.classList.contains('offen')) { klappe(false); knopf.focus(); }
+  var breit = window.matchMedia('(min-width: 1180px)');
+  function klappe(auf) {
+    var fokus = halter.contains(document.activeElement);
+    halter.classList.toggle('offen', auf);
+    knopf.setAttribute('aria-expanded', String(auf));
+    zu();
+    if (fokus) (auf ? kal.querySelector('[data-kalender-zu]') : knopf).focus({ preventScroll: true });
+  }
+  knopf.addEventListener('click', function (e) { e.stopPropagation(); klappe(true); });
+  // Am Handy schließt auch ein Tippen daneben.
+  document.addEventListener('click', function (e) {
+    if (!breit.matches && e.target.isConnected && !halter.contains(e.target)) klappe(false);
   });
+  halter.addEventListener('keydown', function (e) { if (e.key === 'Escape') klappe(false); });
   halter.hidden = false;
+  klappe(breit.matches);
 });

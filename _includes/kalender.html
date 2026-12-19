@@ -1,12 +1,13 @@
 {%- comment -%}
   Monatskalender mit allen Spielen einer Mannschaft, steht in der mitlaufenden Schiene (.schiene).
-  Breite Fenster: immer offen. Schmale Fenster und Handy: Knopf, der den Kalender aufklappt.
+  Rechts unten fixiert. Klick auf den Kalender blendet ihn aus, der Knopf holt ihn zurück.
+  Breite Fenster starten offen, schmale Fenster und Handys mit dem Knopf.
   Aufruf: include kalender.html liga=site.data.km
 {%- endcomment -%}
 <div class="kalender-halter" data-kalender-halter hidden>
   <button type="button" class="kalender-knopf" aria-expanded="false" aria-controls="kalender-karte">
     <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 9.5h16M8 3v4M16 3v4M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>
-    <span class="sr">Kalender</span>
+    <span class="sr">Kalender einblenden</span>
   </button>
   <section class="kalender" id="kalender-karte" aria-label="Kalender" data-kalender>
     <div class="kalender__kopf">
@@ -16,7 +17,7 @@
     </div>
     <div class="kalender__woche" aria-hidden="true"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div>
     <div class="kalender__tage" data-tage-feld></div>
-    <p class="kalender__legende"><span>Heim</span><span>Auswärts</span></p>
+    <div class="kalender__legende"><span>Heim</span><span>Auswärts</span><button type="button" data-kalender-zu>Ausblenden</button></div>
     <div class="kalender__info" data-info hidden></div>
     <script type="application/json">{{ include.liga.spiele | jsonify }}</script>
   </section>

@@ -934,7 +934,7 @@ article.seite { max-width: var(--breite); margin-inline: auto; padding-inline: v
 /* „Kampfmannschaft“ muss auch auf schmalen Handys in eine Zeile passen */
 @media (max-width: 480px) { .team-kopf h1 { font-size: clamp(1.75rem, 10vw, 2.75rem); } }
 
-/* ---------- Mitlaufende Schiene: nächstes Spiel links, Kalender rechts (Testteam) ---------- */
+/* ---------- Mitlaufende Schiene: nächstes Spiel oben mittig, Kalender rechts unten (Testteam) ---------- */
 .mit-schwebend { --luft: 1.1rem; }
 .mit-schwebend .band__spiel { display: none; } /* stünde sonst doppelt da */
 .mit-schwebend main { position: relative; padding-bottom: clamp(3rem, 7vw, 5rem); }
@@ -943,10 +943,11 @@ html:has(.mit-schwebend) { scroll-padding-top: calc(var(--band-h) + 8rem); }
 .schiene {
   position: absolute; inset: 0; z-index: 40; pointer-events: none;
   max-width: var(--breite); margin-inline: auto; padding: var(--luft) var(--rand);
-  display: flex; align-items: flex-start; justify-content: space-between; gap: .6rem;
+  display: grid;
 }
-.schiene > * { position: sticky; top: calc(var(--band-h) + var(--luft)); pointer-events: auto; }
-.naechste { flex: 0 1 auto; width: max(50%, 20rem); }
+.schiene > * { grid-area: 1 / 1; position: sticky; pointer-events: auto; }
+.naechste { top: calc(var(--band-h) + var(--luft)); place-self: start center; width: max(50%, 20rem); max-width: 100%; }
+.kalender-halter { bottom: var(--luft); place-self: end; }
 .schiene .anstoss {
   grid-template-columns: minmax(0, 1fr) auto; gap: .35rem .75rem; align-items: center;
   padding: .65rem 1rem; box-shadow: 0 12px 32px rgb(17 5 64 / .38);
@@ -966,9 +967,10 @@ html:has(.mit-schwebend) { scroll-padding-top: calc(var(--band-h) + 8rem); }
   background: var(--papier); color: var(--tinte); box-shadow: 0 12px 32px rgb(17 5 64 / .38);
 }
 .kalender-knopf svg { width: 1.5rem; }
-.kalender-knopf[aria-expanded="true"] { background: var(--fuell); color: #fff; }
-.kalender-halter .kalender { display: none; position: absolute; right: 0; top: calc(100% + .6rem); width: min(19rem, calc(100vw - 2 * var(--rand))); }
+.kalender-knopf:hover { background: var(--fuell); color: #fff; }
+.kalender-halter .kalender { display: none; position: relative; width: min(19rem, calc(100vw - 2 * var(--rand))); cursor: pointer; }
 .kalender-halter.offen .kalender { display: block; }
+.kalender-halter.offen .kalender-knopf { display: none; }
 
 @media (min-width: 1180px) {
   .naechste { width: 50%; }
@@ -977,14 +979,6 @@ html:has(.mit-schwebend) { scroll-padding-top: calc(var(--band-h) + 8rem); }
   .schiene .anstoss__zahlen b { font-size: 1.0625rem; }
   .schiene .anstoss__uhr { grid-column: auto; padding: 0 0 0 .85rem; border-top: 0; border-left: 1px solid rgb(255 255 255 / .3); }
   .schiene .anstoss__bis:has(+ .anstoss__zahlen:not([hidden])) { display: block; }
-  .kalender-knopf { display: none; }
-  .kalender-halter .kalender { display: block; position: relative; top: auto; width: 19rem; }
-  /* Der Inhalt macht rechts Platz, damit der Kalender nichts verdeckt */
-  .mit-schwebend main .huelle { padding-right: calc(var(--rand) + 19rem + 2.5rem); }
-  .mit-schwebend .team-kopf img { width: calc(100% - max(0px, (100vw - var(--breite)) / 2) - var(--rand) - 19rem - 1.5rem); }
-  .mit-schwebend .spiele-tabelle { grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 2rem; }
-  .mit-schwebend .feld { display: block; padding: .35rem .6rem; }
-  .mit-schwebend .feld b, .mit-schwebend .feld small { display: block; }
 }
 
 /* Spiel unter der Maus: markiert wird im Zeitstreifen und in der Tabelle (wir und der Gegner) */
@@ -1013,6 +1007,8 @@ html:has(.mit-schwebend) { scroll-padding-top: calc(var(--band-h) + 8rem); }
 .kalender__tage .spieltag-feld--offen { background: var(--art-flaeche); box-shadow: inset 0 0 0 1.5px var(--art); }
 .kalender__legende { display: flex; gap: 1.1rem; margin: .5rem 0 0; font-size: .8125rem; color: var(--grau); }
 .kalender__legende span { display: flex; align-items: center; gap: .4rem; }
+.kalender__legende button { margin-left: auto; padding: .2rem 0; border: 0; background: none; color: var(--wein-text); font: inherit; font-weight: 600; cursor: pointer; }
+.kalender__legende button:hover { text-decoration: underline; }
 .kalender__legende span::before { content: ""; width: .8rem; height: .8rem; border-radius: 4px; background: var(--art-flaeche); box-shadow: inset 0 0 0 1.5px var(--art); }
 .kalender__info {
   position: absolute; z-index: 5; width: max-content; max-width: min(17rem, 100%); padding: .7rem .95rem; border-radius: 14px;
