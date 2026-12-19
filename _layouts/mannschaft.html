@@ -12,6 +12,8 @@ layout: default
 </section>
 
 <div class="huelle">
+  <div class="block">{% include naechstes-spiel.html liga=liga countdown=true %}</div>
+
   <section class="block" aria-labelledby="kader">
     <h2 id="kader">Kader {{ liga.saison }}</h2>
     {%- assign positionen = "Tor,Abwehr,Mittelfeld,Sturm" | split: "," -%}

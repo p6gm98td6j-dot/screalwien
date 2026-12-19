@@ -1,9 +1,16 @@
-{%- comment -%} Nächstes Spiel, groß. Aufruf: include naechstes-spiel.html liga=site.data.km countdown=true {%- endcomment -%}
-{%- assign ns = include.liga.spiele | where_exp: "g", "g.tore_heim == nil" | sort: "datum" | first -%}
-{%- if ns -%}
+{%- comment -%}
+  Nächstes Spiel, groß. Aufruf: include naechstes-spiel.html liga=site.data.km countdown=true
+  Es stehen die nächsten fünf Spiele im Code, sichtbar ist nur eines: Ist ein Spieltag vorbei,
+  rückt das Skript automatisch zum nächsten weiter, auch wenn das Ergebnis noch nicht eingetragen ist.
+{%- endcomment -%}
+{%- assign ns_offen = include.liga.spiele | where_exp: "g", "g.tore_heim == nil" | sort: "datum" -%}
+{%- if ns_offen.size > 0 -%}
+<div data-naechste>
+{%- for ns in ns_offen limit: 5 -%}
 {%- assign ns_gegner = ns.heim -%}{%- assign ns_wo = "Auswärts bei" -%}
 {%- if ns.heim == "SC Real Wien" -%}{%- assign ns_gegner = ns.gast -%}{%- assign ns_wo = "Zu Hause gegen" -%}{%- endif -%}
-<section class="anstoss" aria-label="Nächstes Spiel">
+{%- if ns.turnier -%}{%- assign ns_gegner = ns.turnier -%}{%- assign ns_wo = ns.bewerb -%}{%- endif %}
+<section class="anstoss" aria-label="Nächstes Spiel" data-tag="{{ ns.datum }}"{% unless forloop.first %} hidden{% endunless %}>
   <div class="anstoss__gegner">
     <p class="anstoss__wo">{{ ns_wo }}</p>
     <p class="anstoss__name">{{ ns_gegner }}</p>
@@ -14,7 +21,7 @@
   </p>
   {%- if include.countdown %}
   {%- comment -%} Ohne Uhrzeit zählt der Countdown bis zum Beginn des Spieltags, mit Uhrzeit bis zum Anpfiff. {%- endcomment %}
-  <div class="anstoss__uhr" data-spieluhr="{{ ns.datum }}T{% if ns.zeit and ns.zeit != '' %}{{ ns.zeit }}{% else %}00:00{% endif %}:00" data-datum="{{ ns.datum }}" role="timer" aria-live="off" hidden>
+  <div class="anstoss__uhr" data-spieluhr="{{ ns.datum }}T{% if ns.zeit and ns.zeit != '' %}{{ ns.zeit }}{% else %}00:00{% endif %}:00" role="timer" aria-live="off" hidden>
     <p class="anstoss__bis">{% if ns.zeit and ns.zeit != "" %}Bis zum Anpfiff{% else %}Bis zum Spieltag{% endif %}</p>
     <p class="anstoss__zahlen">
       <span><b data-tage></b> <span data-tage-wort>Tage</span></span>
@@ -25,4 +32,6 @@
   </div>
   {%- endif %}
 </section>
+{%- endfor %}
+</div>
 {%- endif -%}

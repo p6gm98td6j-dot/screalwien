@@ -532,20 +532,27 @@ document.querySelectorAll('[data-tore-mehr]').forEach(function (knopf) {
   });
 })();
 
+/* Nächstes Spiel: vergangene Spieltage überspringen */
+Array.prototype.forEach.call(document.querySelectorAll('[data-naechste]'), function (box) {
+  var gefunden = false;
+  Array.prototype.forEach.call(box.children, function (karte) {
+    var kommt = !gefunden && new Date(karte.getAttribute('data-tag') + 'T23:59:59') >= new Date();
+    karte.hidden = !kommt;
+    gefunden = gefunden || kommt;
+  });
+});
+
 /* Countdown bis zum nächsten Spiel */
 Array.prototype.forEach.call(document.querySelectorAll('[data-spieluhr]'), function (uhr) {
   var ziel = new Date(uhr.getAttribute('data-spieluhr'));
-  var ende = new Date(uhr.getAttribute('data-datum') + 'T23:59:59');
   var teil = function (n) { return uhr.querySelector('[data-' + n + ']'); };
   var zwei = function (n) { return (n < 10 ? '0' : '') + n; };
   var takt;
   var zeige = function () {
-    var jetzt = new Date();
-    var s = Math.floor((ziel - jetzt) / 1000);
+    var s = Math.floor((ziel - new Date()) / 1000);
     if (s <= 0) {
       clearInterval(takt);
-      // Nach dem Spieltag verschwindet der Countdown, bis das Ergebnis eingetragen ist.
-      uhr.hidden = jetzt > ende;
+      uhr.hidden = false;
       uhr.querySelector('.anstoss__bis').textContent = 'Heute ist Spieltag';
       uhr.querySelector('.anstoss__zahlen').hidden = true;
       return;
