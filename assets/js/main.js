@@ -569,14 +569,24 @@ Array.prototype.forEach.call(document.querySelectorAll('[data-spieluhr]'), funct
   zeige();
 });
 
-/* Spielegrafik: Maus über einem Spiel hebt es im Streifen und in der Gegnerliste hervor,
-   Maus über dem Gegner zeigt beide Spiele gegen ihn. */
+/* Spielegrafik: Maus über einem Spiel markiert es im Zeitstreifen und in der Tabelle uns und den Gegner.
+   Maus über dem Gegnernamen markiert beide Spiele gegen ihn. */
 Array.prototype.forEach.call(document.querySelectorAll('.saison'), function (saison) {
-  var alle = function (wahl) { return Array.prototype.slice.call(saison.querySelectorAll(wahl)); };
+  var rahmen = saison.closest('.spiele-tabelle') || document;
+  var tabelle = rahmen.querySelector('.tabelle');
   var waehle = function (tage) {
+    var gegner = [];
     saison.classList.toggle('waehlt', tage.length > 0);
-    alle('[data-spiel]').forEach(function (el) { el.classList.toggle('an', tage.indexOf(el.getAttribute('data-spiel')) > -1); });
-    alle('tbody tr').forEach(function (tr) { tr.classList.toggle('an', !!tr.querySelector('.an')); });
+    Array.prototype.forEach.call(saison.querySelectorAll('.saison__streifen i'), function (i) {
+      var an = tage.indexOf(i.getAttribute('data-spiel')) > -1;
+      i.classList.toggle('an', an);
+      if (an) gegner.push(i.getAttribute('data-gegner'));
+    });
+    if (!tabelle) return;
+    tabelle.classList.toggle('waehlt', tage.length > 0);
+    Array.prototype.forEach.call(tabelle.querySelectorAll('tbody tr'), function (tr) {
+      tr.classList.toggle('an', gegner.indexOf(tr.getAttribute('data-verein')) > -1);
+    });
   };
   saison.addEventListener('pointerover', function (e) {
     if (e.pointerType !== 'mouse') return;
@@ -588,4 +598,91 @@ Array.prototype.forEach.call(document.querySelectorAll('.saison'), function (sai
     waehle(spiele.map(function (s) { return s.getAttribute('data-spiel'); }));
   });
   saison.addEventListener('pointerleave', function () { waehle([]); });
+});
+
+/* Kalender: Monat und Jahr blättern, Spieltage zeigen das Spiel bei Maus, Tippen oder Tastatur */
+Array.prototype.forEach.call(document.querySelectorAll('[data-kalender]'), function (kal) {
+  var WIR = 'SC Real Wien';
+  var MONATE = ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
+  var TAGE = ['So', 'Mo', 'Di', 'Mi', 'Do', 'Fr', 'Sa'];
+  var spiele = {};
+  JSON.parse(kal.querySelector('script').textContent).forEach(function (g) { (spiele[g.datum] = spiele[g.datum] || []).push(g); });
+  var feld = kal.querySelector('[data-tage-feld]');
+  var info = kal.querySelector('[data-info]');
+  var zwei = function (n) { return (n < 10 ? '0' : '') + n; };
+  var alsText = function (d) { return d.getFullYear() + '-' + zwei(d.getMonth() + 1) + '-' + zwei(d.getDate()); };
+  var heute = alsText(new Date());
+  var offen = function (g) { return g.tore_heim === null || g.tore_heim === undefined; };
+
+  // Start beim Monat des nächsten Spiels, sonst beim aktuellen Monat.
+  var naechstes = Object.keys(spiele).sort().filter(function (t) { return t >= heute && spiele[t].some(offen); })[0] || heute;
+  var zeigt = new Date(Number(naechstes.slice(0, 4)), Number(naechstes.slice(5, 7)) - 1, 1);
+
+  var zeilen = function (tag) {
+    var d = new Date(tag + 'T12:00:00');
+    var aus = [['span', TAGE[d.getDay()] + ', ' + d.getDate() + '. ' + MONATE[d.getMonth()]]];
+    spiele[tag].forEach(function (g) {
+      aus.push(['strong', g.turnier || (g.heim + ' – ' + g.gast)]);
+      var teile = [g.turnier ? g.bewerb : (g.heim === WIR ? 'Heimspiel' : 'Auswärts') + (g.bewerb ? ', ' + g.bewerb : '')];
+      teile.push(offen(g) ? (g.zeit ? g.zeit + ' Uhr' : 'Uhrzeit folgt') : 'Endstand ' + g.tore_heim + ':' + g.tore_gast);
+      aus.push(['span', teile.join(', ')]);
+    });
+    return aus;
+  };
+  var zeigeInfo = function (knopf) {
+    info.textContent = '';
+    zeilen(knopf.getAttribute('data-tag')).forEach(function (z) {
+      var el = document.createElement(z[0]); el.textContent = z[1]; info.appendChild(el);
+    });
+    info.hidden = false;
+    var k = knopf.getBoundingClientRect(), r = kal.getBoundingClientRect();
+    var links = k.left - r.left + k.width / 2 - info.offsetWidth / 2;
+    info.style.left = Math.max(0, Math.min(links, r.width - info.offsetWidth)) + 'px';
+    info.style.top = (k.top - r.top - info.offsetHeight - 8) + 'px';
+  };
+  var zu = function () { info.hidden = true; };
+
+  var zeichne = function () {
+    zu();
+    kal.querySelector('[data-monatsname]').textContent = MONATE[zeigt.getMonth()];
+    kal.querySelector('[data-jahr]').textContent = zeigt.getFullYear();
+    feld.textContent = '';
+    var leer = (zeigt.getDay() + 6) % 7; // Woche beginnt am Montag
+    var anzahl = new Date(zeigt.getFullYear(), zeigt.getMonth() + 1, 0).getDate();
+    for (var i = 0; i < 42; i++) { // immer sechs Wochen, damit beim Blättern nichts springt
+      var n = i - leer + 1, el;
+      if (n < 1 || n > anzahl) { feld.appendChild(document.createElement('span')); continue; }
+      var tag = zeigt.getFullYear() + '-' + zwei(zeigt.getMonth() + 1) + '-' + zwei(n);
+      if (spiele[tag]) {
+        el = document.createElement('button');
+        el.type = 'button';
+        el.className = 'spieltag-feld' + (spiele[tag].some(offen) ? ' spieltag-feld--offen' : '');
+        el.setAttribute('data-tag', tag);
+        el.setAttribute('aria-label', zeilen(tag).map(function (z) { return z[1]; }).join(', '));
+      } else {
+        el = document.createElement('span');
+      }
+      el.textContent = n;
+      if (tag === heute) el.classList.add('heute');
+      feld.appendChild(el);
+    }
+  };
+
+  kal.addEventListener('click', function (e) {
+    var schritt = e.target.closest('[data-monat]');
+    if (schritt) { zeigt.setMonth(zeigt.getMonth() + Number(schritt.getAttribute('data-monat'))); zeichne(); return; }
+    var tag = e.target.closest('[data-tag]');
+    if (tag) zeigeInfo(tag); else zu();
+  });
+  feld.addEventListener('pointerover', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    var tag = e.target.closest('[data-tag]');
+    if (tag) zeigeInfo(tag); else zu();
+  });
+  feld.addEventListener('pointerleave', function (e) { if (e.pointerType === 'mouse') zu(); });
+  feld.addEventListener('focusin', function (e) { if (e.target.hasAttribute('data-tag')) zeigeInfo(e.target); });
+  feld.addEventListener('focusout', zu);
+  kal.addEventListener('keydown', function (e) { if (e.key === 'Escape') zu(); });
+  kal.hidden = false;
+  zeichne();
 });

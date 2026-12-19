@@ -1,0 +1,20 @@
+{%- comment -%} Monatskalender mit allen Spielen einer Mannschaft. Aufruf: include kalender.html liga=site.data.km {%- endcomment -%}
+<section class="kalender" aria-labelledby="kalender" data-kalender hidden>
+  <h2 id="kalender">Kalender</h2>
+  <div class="kalender__kopf">
+    <div class="kalender__wahl">
+      <button type="button" class="pfeil pfeil--zurueck" data-monat="-1"><span class="sr">Voriger Monat</span></button>
+      <span data-monatsname aria-live="polite"></span>
+      <button type="button" class="pfeil" data-monat="1"><span class="sr">Nächster Monat</span></button>
+    </div>
+    <div class="kalender__wahl kalender__wahl--jahr">
+      <button type="button" class="pfeil pfeil--zurueck" data-monat="-12"><span class="sr">Voriges Jahr</span></button>
+      <span data-jahr aria-live="polite"></span>
+      <button type="button" class="pfeil" data-monat="12"><span class="sr">Nächstes Jahr</span></button>
+    </div>
+  </div>
+  <div class="kalender__woche" aria-hidden="true"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div>
+  <div class="kalender__tage" data-tage-feld></div>
+  <div class="kalender__info" data-info hidden></div>
+  <script type="application/json">{{ include.liga.spiele | jsonify }}</script>
+</section>

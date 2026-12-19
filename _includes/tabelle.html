@@ -24,7 +24,7 @@
       {%- for r in liga.tabelle -%}
       {%- assign eigen = false -%}{%- if r.verein == "SC Real Wien" -%}{%- assign eigen = true -%}{%- endif -%}
       {%- if include.kompakt and r.platz > 5 and eigen == false -%}{%- continue -%}{%- endif -%}
-      <tr{% if eigen %} class="eigen"{% endif %}>
+      <tr{% if eigen %} class="eigen"{% endif %} data-verein="{{ r.verein | remove: " *" }}">
         <td class="z">{{ r.platz }}</td>
         <th scope="row" class="t">{% if eigen %}<img class="tabelle__wappen" src="{{ '/assets/img/wappen-256.png' | relative_url }}" alt="" width="206" height="256">{% endif %}{{ r.verein }}</th>
         <td class="z">{{ r.sp }}</td>
