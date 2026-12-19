@@ -1,11 +1,11 @@
 {%- comment -%}
-  Nächstes Spiel, groß. Aufruf: include naechstes-spiel.html liga=site.data.km countdown=true [schwebend=true: schmale Leiste, die beim Scrollen mitläuft]
+  Nächstes Spiel, groß. Aufruf: include naechstes-spiel.html liga=site.data.km countdown=true
   Es stehen die nächsten fünf Spiele im Code, sichtbar ist nur eines: Ist ein Spieltag vorbei,
   rückt das Skript automatisch zum nächsten weiter, auch wenn das Ergebnis noch nicht eingetragen ist.
 {%- endcomment -%}
 {%- assign ns_offen = include.liga.spiele | where_exp: "g", "g.tore_heim == nil" | sort: "datum" -%}
 {%- if ns_offen.size > 0 -%}
-<div data-naechste{% if include.schwebend %} class="schwebend"{% endif %}>
+<div class="naechste" data-naechste>
 {%- for ns in ns_offen limit: 5 -%}
 {%- assign ns_gegner = ns.heim -%}{%- assign ns_wo = "Auswärts bei" -%}
 {%- if ns.heim == "SC Real Wien" -%}{%- assign ns_gegner = ns.gast -%}{%- assign ns_wo = "Zu Hause gegen" -%}{%- endif -%}

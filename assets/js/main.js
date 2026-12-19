@@ -600,7 +600,7 @@ Array.prototype.forEach.call(document.querySelectorAll('.saison'), function (sai
   saison.addEventListener('pointerleave', function () { waehle([]); });
 });
 
-/* Kalender: Monat und Jahr blättern, Spieltage zeigen das Spiel bei Maus, Tippen oder Tastatur */
+/* Kalender: Monate blättern, Spieltage zeigen das Spiel bei Maus, Tippen oder Tastatur */
 Array.prototype.forEach.call(document.querySelectorAll('[data-kalender]'), function (kal) {
   var WIR = 'SC Real Wien';
   var MONATE = ['Jänner', 'Februar', 'März', 'April', 'Mai', 'Juni', 'Juli', 'August', 'September', 'Oktober', 'November', 'Dezember'];
@@ -656,7 +656,8 @@ Array.prototype.forEach.call(document.querySelectorAll('[data-kalender]'), funct
       if (spiele[tag]) {
         el = document.createElement('button');
         el.type = 'button';
-        el.className = 'spieltag-feld' + (spiele[tag].some(offen) ? ' spieltag-feld--offen' : '');
+        el.className = 'spieltag-feld' + (spiele[tag].some(offen) ? ' spieltag-feld--offen' : '') +
+          (spiele[tag][0].heim && spiele[tag][0].heim !== WIR ? ' spieltag-feld--auswaerts' : '');
         el.setAttribute('data-tag', tag);
         el.setAttribute('aria-label', zeilen(tag).map(function (z) { return z[1]; }).join(', '));
       } else {
@@ -683,6 +684,17 @@ Array.prototype.forEach.call(document.querySelectorAll('[data-kalender]'), funct
   feld.addEventListener('focusin', function (e) { if (e.target.hasAttribute('data-tag')) zeigeInfo(e.target); });
   feld.addEventListener('focusout', zu);
   kal.addEventListener('keydown', function (e) { if (e.key === 'Escape') zu(); });
-  kal.hidden = false;
   zeichne();
+
+  // Auf schmalen Fenstern klappt ein Knopf den Kalender auf.
+  var halter = kal.closest('[data-kalender-halter]');
+  if (!halter) return;
+  var knopf = halter.querySelector('.kalender-knopf');
+  var klappe = function (auf) { halter.classList.toggle('offen', auf); knopf.setAttribute('aria-expanded', String(auf)); if (!auf) zu(); };
+  knopf.addEventListener('click', function () { klappe(!halter.classList.contains('offen')); });
+  document.addEventListener('click', function (e) { if (e.target.isConnected && !halter.contains(e.target)) klappe(false); });
+  halter.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && halter.classList.contains('offen')) { klappe(false); knopf.focus(); }
+  });
+  halter.hidden = false;
 });

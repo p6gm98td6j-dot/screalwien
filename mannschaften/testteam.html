@@ -12,7 +12,10 @@ bild_alt: Mannschaftsfoto der Kampfmannschaft, Saison 2026/27
 ---
 {%- assign liga = site.data[page.team] -%}
 {%- assign kader = site.data.kader[page.team] -%}
-{% include naechstes-spiel.html liga=liga countdown=true schwebend=true %}
+<div class="schiene">
+  {% include naechstes-spiel.html liga=liga countdown=true %}
+  {% include kalender.html liga=liga %}
+</div>
 <section class="team-kopf">
   <img src="{{ page.bild | relative_url }}" srcset="{{ page.bild | relative_url }} 1200w, {{ page.bild_gross | relative_url }} 2000w" sizes="100vw" alt="{{ page.bild_alt }}" width="2000" height="1333">
   <div class="team-kopf__text">
@@ -55,6 +58,5 @@ bild_alt: Mannschaftsfoto der Kampfmannschaft, Saison 2026/27
       <h2 id="tabelle">Tabelle</h2>
       {% include tabelle.html liga=liga schmal=true %}
     </section>
-    {% include kalender.html liga=liga %}
   </div>
 </div>

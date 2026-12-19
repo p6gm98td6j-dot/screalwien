@@ -1,20 +1,23 @@
-{%- comment -%} Monatskalender mit allen Spielen einer Mannschaft. Aufruf: include kalender.html liga=site.data.km {%- endcomment -%}
-<section class="kalender" aria-labelledby="kalender" data-kalender hidden>
-  <h2 id="kalender">Kalender</h2>
-  <div class="kalender__kopf">
-    <div class="kalender__wahl">
+{%- comment -%}
+  Monatskalender mit allen Spielen einer Mannschaft, steht in der mitlaufenden Schiene (.schiene).
+  Breite Fenster: immer offen. Schmale Fenster und Handy: Knopf, der den Kalender aufklappt.
+  Aufruf: include kalender.html liga=site.data.km
+{%- endcomment -%}
+<div class="kalender-halter" data-kalender-halter hidden>
+  <button type="button" class="kalender-knopf" aria-expanded="false" aria-controls="kalender-karte">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" d="M4 9.5h16M8 3v4M16 3v4M6 5h12a2 2 0 0 1 2 2v11a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/></svg>
+    <span class="sr">Kalender</span>
+  </button>
+  <section class="kalender" id="kalender-karte" aria-label="Kalender" data-kalender>
+    <div class="kalender__kopf">
       <button type="button" class="pfeil pfeil--zurueck" data-monat="-1"><span class="sr">Voriger Monat</span></button>
-      <span data-monatsname aria-live="polite"></span>
+      <span aria-live="polite"><span data-monatsname></span> <span data-jahr></span></span>
       <button type="button" class="pfeil" data-monat="1"><span class="sr">Nächster Monat</span></button>
     </div>
-    <div class="kalender__wahl kalender__wahl--jahr">
-      <button type="button" class="pfeil pfeil--zurueck" data-monat="-12"><span class="sr">Voriges Jahr</span></button>
-      <span data-jahr aria-live="polite"></span>
-      <button type="button" class="pfeil" data-monat="12"><span class="sr">Nächstes Jahr</span></button>
-    </div>
-  </div>
-  <div class="kalender__woche" aria-hidden="true"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div>
-  <div class="kalender__tage" data-tage-feld></div>
-  <div class="kalender__info" data-info hidden></div>
-  <script type="application/json">{{ include.liga.spiele | jsonify }}</script>
-</section>
+    <div class="kalender__woche" aria-hidden="true"><span>Mo</span><span>Di</span><span>Mi</span><span>Do</span><span>Fr</span><span>Sa</span><span>So</span></div>
+    <div class="kalender__tage" data-tage-feld></div>
+    <p class="kalender__legende"><span>Heim</span><span>Auswärts</span></p>
+    <div class="kalender__info" data-info hidden></div>
+    <script type="application/json">{{ include.liga.spiele | jsonify }}</script>
+  </section>
+</div>
