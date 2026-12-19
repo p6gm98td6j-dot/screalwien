@@ -1,0 +1,10 @@
+{%- comment -%} Ein Feld der Saisongrafik. Aufruf: include saison-feld.html g=SPIEL naechstes="DATUM". Ergebnis aus unserer Sicht. {%- endcomment -%}
+{%- assign f = include.g -%}
+{%- assign f_wo = "Auswärts" -%}{%- assign f_wir = f.tore_gast -%}{%- assign f_die = f.tore_heim -%}
+{%- if f.heim == "SC Real Wien" -%}{%- assign f_wo = "Heim" -%}{%- assign f_wir = f.tore_heim -%}{%- assign f_die = f.tore_gast -%}{%- endif -%}
+{%- if f.tore_heim != nil -%}
+{%- if f_wir > f_die -%}{%- assign f_art = "s" -%}{%- assign f_wort = "Sieg" -%}{%- elsif f_wir == f_die -%}{%- assign f_art = "u" -%}{%- assign f_wort = "Unentschieden" -%}{%- else -%}{%- assign f_art = "n" -%}{%- assign f_wort = "Niederlage" -%}{%- endif -%}
+<span class="feld feld--{{ f_art }}"><b><span class="sr">{{ f_wort }} </span>{{ f_wir }}:{{ f_die }}</b><small>{{ f_wo }}, {{ f.datum | date: "%-d.%-m." }}</small></span>
+{%- else -%}
+<span class="feld{% if f.datum == include.naechstes %} feld--naechstes{% else %} feld--offen{% endif %}"><b>{% if f.datum == include.naechstes %}<span class="sr">Nächstes Spiel: </span>{% endif %}{{ f.datum | date: "%-d.%-m." }}</b><small>{{ f_wo }}{% if f.zeit and f.zeit != "" %}, {{ f.zeit }}{% endif %}</small></span>
+{%- endif -%}

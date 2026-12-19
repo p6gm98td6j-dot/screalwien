@@ -1,0 +1,54 @@
+{%- comment -%}
+  Saisongrafik: oben die Saison als Streifen (ein Strich pro Spiel), darunter je Gegner Hin- und Rückspiel.
+  Aufruf: include saison.html liga=site.data.km
+{%- endcomment -%}
+{%- assign alle = include.liga.spiele | sort: "datum" -%}
+{%- assign liga_spiele = alle | where_exp: "g", "g.bewerb == nil" -%}
+{%- assign extra = alle | where_exp: "g", "g.bewerb != nil" -%}
+{%- assign offen = alle | where_exp: "g", "g.tore_heim == nil" -%}
+{%- assign nd = offen.first.datum -%}
+{%- assign siege = 0 -%}{%- assign remis = 0 -%}{%- assign verloren = 0 -%}
+<div class="saison">
+  <div class="saison__streifen" aria-hidden="true">
+    {%- for g in alle -%}
+    {%- assign w = g.tore_gast -%}{%- assign d = g.tore_heim -%}
+    {%- if g.heim == "SC Real Wien" -%}{%- assign w = g.tore_heim -%}{%- assign d = g.tore_gast -%}{%- endif -%}
+    {%- if g.tore_heim == nil -%}{%- if g.datum == nd -%}{%- assign a = "naechstes" -%}{%- else -%}{%- assign a = "offen" -%}{%- endif -%}
+    {%- elsif w > d -%}{%- assign a = "s" -%}{%- assign siege = siege | plus: 1 -%}
+    {%- elsif w == d -%}{%- assign a = "u" -%}{%- assign remis = remis | plus: 1 -%}
+    {%- else -%}{%- assign a = "n" -%}{%- assign verloren = verloren | plus: 1 -%}{%- endif -%}
+    <i class="feld--{{ a }}"></i>
+    {%- endfor -%}
+  </div>
+  <ul class="saison__legende">
+    <li><i class="feld--s"></i>{{ siege }} {% if siege == 1 %}Sieg{% else %}Siege{% endif %}</li>
+    <li><i class="feld--u"></i>{{ remis }} Unentschieden</li>
+    <li><i class="feld--n"></i>{{ verloren }} {% if verloren == 1 %}Niederlage{% else %}Niederlagen{% endif %}</li>
+    {% if offen.size > 0 %}<li><i class="feld--naechstes"></i>Nächstes Spiel</li>
+    <li><i class="feld--offen"></i>{{ offen.size | minus: 1 }} weitere offen</li>{% endif %}
+  </ul>
+  <table class="saison__gegner">
+    <caption class="sr">Hin- und Rückspiel gegen jeden Gegner, Ergebnisse aus Sicht des SC Real Wien</caption>
+    <thead><tr><th scope="col">Gegner</th><th scope="col">Herbst</th><th scope="col">Frühjahr</th></tr></thead>
+    <tbody>
+      {%- for g in liga_spiele -%}
+      {%- assign gegner = g.heim -%}{%- if g.heim == "SC Real Wien" -%}{%- assign gegner = g.gast -%}{%- endif -%}
+      {%- assign weg = liga_spiele | where: "heim", gegner -%}
+      {%- assign duell = liga_spiele | where: "gast", gegner | concat: weg | sort: "datum" -%}
+      {%- if g.datum == duell.last.datum %}
+      <tr>
+        <th scope="row">{{ gegner }}</th>
+        <td>{% include saison-feld.html g=duell.first naechstes=nd %}</td>
+        <td>{% if duell.size > 1 %}{% include saison-feld.html g=duell.last naechstes=nd %}{% endif %}</td>
+      </tr>
+      {%- endif -%}
+      {%- endfor -%}
+      {%- for g in extra %}
+      <tr>
+        <th scope="row">{% if g.heim == "SC Real Wien" %}{{ g.gast }}{% else %}{{ g.heim }}{% endif %}<small>{{ g.bewerb }}</small></th>
+        <td>{% include saison-feld.html g=g naechstes=nd %}</td><td></td>
+      </tr>
+      {%- endfor %}
+    </tbody>
+  </table>
+</div>

@@ -1,6 +1,8 @@
 {%- comment -%} Aufruf: include tabelle.html liga=site.data.km kompakt=true {%- endcomment -%}
+{%- comment -%} schmal=true: alle Vereine, aber ohne S, U, N und Tore {%- endcomment -%}
 {%- assign liga = include.liga -%}
-<div class="tabelle{% if include.kompakt %} tabelle--kompakt{% endif %}">
+{%- assign kurz = false -%}{%- if include.kompakt or include.schmal -%}{%- assign kurz = true -%}{%- endif -%}
+<div class="tabelle{% if include.kompakt %} tabelle--kompakt{% endif %}{% if include.schmal %} tabelle--schmal{% endif %}">
   <table>
     <caption>{{ liga.liga }} {{ liga.saison }}, {{ liga.stand }}</caption>
     <thead>
@@ -8,7 +10,7 @@
         <th scope="col" class="z"><abbr title="Platz">Pl.</abbr></th>
         <th scope="col" class="t">Verein</th>
         <th scope="col" class="z"><abbr title="Spiele">Sp</abbr></th>
-        {% unless include.kompakt %}
+        {% unless kurz %}
         <th scope="col" class="z weg"><abbr title="Siege">S</abbr></th>
         <th scope="col" class="z weg"><abbr title="Unentschieden">U</abbr></th>
         <th scope="col" class="z weg"><abbr title="Niederlagen">N</abbr></th>
@@ -26,7 +28,7 @@
         <td class="z">{{ r.platz }}</td>
         <th scope="row" class="t">{% if eigen %}<img class="tabelle__wappen" src="{{ '/assets/img/wappen-256.png' | relative_url }}" alt="" width="206" height="256">{% endif %}{{ r.verein }}</th>
         <td class="z">{{ r.sp }}</td>
-        {% unless include.kompakt %}
+        {% unless kurz %}
         <td class="z weg">{{ r.s }}</td>
         <td class="z weg">{{ r.u }}</td>
         <td class="z weg">{{ r.n }}</td>

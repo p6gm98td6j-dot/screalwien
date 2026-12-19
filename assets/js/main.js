@@ -531,3 +531,33 @@ document.querySelectorAll('[data-tore-mehr]').forEach(function (knopf) {
     });
   });
 })();
+
+/* Countdown bis zum nächsten Spiel */
+Array.prototype.forEach.call(document.querySelectorAll('[data-spieluhr]'), function (uhr) {
+  var ziel = new Date(uhr.getAttribute('data-spieluhr'));
+  var ende = new Date(uhr.getAttribute('data-datum') + 'T23:59:59');
+  var teil = function (n) { return uhr.querySelector('[data-' + n + ']'); };
+  var zwei = function (n) { return (n < 10 ? '0' : '') + n; };
+  var takt;
+  var zeige = function () {
+    var jetzt = new Date();
+    var s = Math.floor((ziel - jetzt) / 1000);
+    if (s <= 0) {
+      clearInterval(takt);
+      // Nach dem Spieltag verschwindet der Countdown, bis das Ergebnis eingetragen ist.
+      uhr.hidden = jetzt > ende;
+      uhr.querySelector('.anstoss__bis').textContent = 'Heute ist Spieltag';
+      uhr.querySelector('.anstoss__zahlen').hidden = true;
+      return;
+    }
+    var tage = Math.floor(s / 86400);
+    teil('tage').textContent = tage;
+    teil('tage-wort').textContent = tage === 1 ? 'Tag' : 'Tage';
+    teil('stunden').textContent = zwei(Math.floor(s / 3600) % 24);
+    teil('minuten').textContent = zwei(Math.floor(s / 60) % 60);
+    teil('sekunden').textContent = zwei(s % 60);
+    uhr.hidden = false;
+  };
+  takt = setInterval(zeige, 1000);
+  zeige();
+});

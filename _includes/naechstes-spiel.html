@@ -1,0 +1,28 @@
+{%- comment -%} Nächstes Spiel, groß. Aufruf: include naechstes-spiel.html liga=site.data.km countdown=true {%- endcomment -%}
+{%- assign ns = include.liga.spiele | where_exp: "g", "g.tore_heim == nil" | sort: "datum" | first -%}
+{%- if ns -%}
+{%- assign ns_gegner = ns.heim -%}{%- assign ns_wo = "Auswärts bei" -%}
+{%- if ns.heim == "SC Real Wien" -%}{%- assign ns_gegner = ns.gast -%}{%- assign ns_wo = "Zu Hause gegen" -%}{%- endif -%}
+<section class="anstoss" aria-label="Nächstes Spiel">
+  <div class="anstoss__gegner">
+    <p class="anstoss__wo">{{ ns_wo }}</p>
+    <p class="anstoss__name">{{ ns_gegner }}</p>
+  </div>
+  <p class="anstoss__wann">
+    <time datetime="{{ ns.datum }}">{% include datum.html d=ns.datum %}</time>
+    <span>{% if ns.zeit and ns.zeit != "" %}{{ ns.zeit }} Uhr{% else %}Uhrzeit folgt{% endif %}</span>
+  </p>
+  {%- if include.countdown %}
+  {%- comment -%} Ohne Uhrzeit zählt der Countdown bis zum Beginn des Spieltags, mit Uhrzeit bis zum Anpfiff. {%- endcomment %}
+  <div class="anstoss__uhr" data-spieluhr="{{ ns.datum }}T{% if ns.zeit and ns.zeit != '' %}{{ ns.zeit }}{% else %}00:00{% endif %}:00" data-datum="{{ ns.datum }}" role="timer" aria-live="off" hidden>
+    <p class="anstoss__bis">{% if ns.zeit and ns.zeit != "" %}Bis zum Anpfiff{% else %}Bis zum Spieltag{% endif %}</p>
+    <p class="anstoss__zahlen">
+      <span><b data-tage></b> <span data-tage-wort>Tage</span></span>
+      <span><b data-stunden></b> Std.</span>
+      <span><b data-minuten></b> Min.</span>
+      <span><b data-sekunden></b> Sek.</span>
+    </p>
+  </div>
+  {%- endif %}
+</section>
+{%- endif -%}
