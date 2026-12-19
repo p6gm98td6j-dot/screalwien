@@ -117,7 +117,7 @@
     var gegner = naechstes.heim === 'SC Real Wien' ? naechstes.gast : naechstes.heim;
     var wo = naechstes.heim === 'SC Real Wien' ? 'Heimspiel' : 'Auswärts';
     leiste.innerHTML = '<strong>Nächstes Spiel</strong> ' + tage[d.getDay()] + ', ' + d.getDate() + '. ' + monate[d.getMonth()] +
-      ', ' + (naechstes.zeit ? naechstes.zeit + ' Uhr' : 'Uhrzeit folgt') + ': <a href="' + (daten.basis || '') + '/spiele/">' + wo + ' gegen ' + gegner + '</a>';
+      ', ' + (naechstes.zeit ? naechstes.zeit + ' Uhr' : 'Uhrzeit folgt') + ': <a href="' + (daten.basis || '') + '/mannschaften/kampfmannschaft/#spiele">' + wo + ' gegen ' + gegner + '</a>';
     leiste.hidden = false;
   }
   var countdown = document.querySelector('[data-countdown]');

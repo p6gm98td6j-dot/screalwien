@@ -88,7 +88,7 @@ spiel:
 
 Hier steht der Text. Ein Absatz pro Gedanke, dazwischen eine Leerzeile.
 
-**Fett** schreibst du so, einen Link so: [Tabelle](/sc-real-wien/spiele/)
+**Fett** schreibst du so, einen Link so: [Tabelle](/screalwien/mannschaften/kampfmannschaft/)
 ```
 
 5. Unten auf **Commit changes** klicken. Nach etwa einer Minute ist der Beitrag online.
