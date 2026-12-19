@@ -933,3 +933,42 @@ article.seite { max-width: var(--breite); margin-inline: auto; padding-inline: v
 }
 /* „Kampfmannschaft“ muss auch auf schmalen Handys in eine Zeile passen */
 @media (max-width: 480px) { .team-kopf h1 { font-size: clamp(1.75rem, 10vw, 2.75rem); } }
+
+/* ---------- Nächstes Spiel als schwebende Leiste, läuft beim Scrollen mit (Testteam) ---------- */
+.mit-schwebend .band__spiel { display: none; } /* stünde sonst doppelt da */
+.mit-schwebend main { padding-bottom: clamp(3rem, 7vw, 5rem); }
+html:has(.mit-schwebend) { scroll-padding-top: calc(var(--band-h) + 8rem); }
+.schwebend {
+  --luft: 1.4rem;
+  position: sticky; top: var(--band-h); z-index: 40; pointer-events: none;
+  height: var(--luft); margin: 0 auto calc(-1 * var(--luft)); /* schwebt über dem Teamfoto, ohne Platz zu belegen */
+  max-width: var(--breite); padding: var(--luft) var(--rand) 0;
+}
+.schwebend .anstoss {
+  pointer-events: auto;
+  grid-template-columns: minmax(0, 1fr) auto auto; gap: .35rem clamp(1.25rem, 3.5vw, 3rem); align-items: center;
+  padding: .8rem 1.5rem; box-shadow: 0 12px 32px rgb(17 5 64 / .38);
+}
+.schwebend .anstoss__wo { font-size: .8125rem; line-height: 1.3; }
+.schwebend .anstoss__name { font-size: clamp(1.25rem, 2.4vw, 1.75rem); letter-spacing: -0.02em; line-height: 1.1; }
+.schwebend .anstoss__wann { font-size: .8125rem; text-align: right; line-height: 1.3; }
+.schwebend .anstoss__wann time { font-size: 1.125rem; }
+.schwebend .anstoss__uhr { grid-column: auto; padding: 0 0 0 clamp(1.25rem, 3.5vw, 3rem); border: 0; border-left: 1px solid rgb(255 255 255 / .3); }
+.schwebend .anstoss__bis { font-size: .8125rem; }
+.schwebend .anstoss__zahlen { margin-top: 0 !important; gap: .9rem; font-size: .8125rem; justify-content: start; }
+.schwebend .anstoss__zahlen b { display: inline-block; min-width: 2ch; font-size: 1.375rem; letter-spacing: 0; line-height: 1.2; }
+@media (max-width: 760px) {
+  .schwebend { --luft: 1.1rem; }
+  .schwebend .anstoss { grid-template-columns: minmax(0, 1fr) auto; padding: .65rem 1rem; }
+  .schwebend .anstoss__uhr { grid-column: 1 / -1; padding: .35rem 0 0; border-left: 0; border-top: 1px solid rgb(255 255 255 / .3); }
+  .schwebend .anstoss__uhr .anstoss__zahlen:not([hidden]) { justify-content: space-between; gap: .5rem; }
+  .schwebend .anstoss__zahlen b { font-size: 1.125rem; }
+  .schwebend .anstoss__bis:has(+ .anstoss__zahlen:not([hidden])) { display: none; }
+}
+
+/* Spielegrafik: Spiel unter der Maus hervorheben, oben im Streifen und unten beim Gegner */
+.saison [data-spiel], .saison__gegner tbody th { transition: opacity .15s, transform .15s, box-shadow .15s; }
+.saison.waehlt [data-spiel]:not(.an), .saison.waehlt tbody tr:not(.an) th { opacity: .3; }
+.saison .feld.an { transform: scale(1.05); box-shadow: 0 0 0 3px var(--papier), 0 0 0 5px var(--tinte); }
+.saison__streifen i.an { transform: scaleY(1.35); }
+.saison__streifen i.feld--offen.an { background: var(--tinte); }

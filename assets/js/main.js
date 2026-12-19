@@ -568,3 +568,24 @@ Array.prototype.forEach.call(document.querySelectorAll('[data-spieluhr]'), funct
   takt = setInterval(zeige, 1000);
   zeige();
 });
+
+/* Spielegrafik: Maus über einem Spiel hebt es im Streifen und in der Gegnerliste hervor,
+   Maus über dem Gegner zeigt beide Spiele gegen ihn. */
+Array.prototype.forEach.call(document.querySelectorAll('.saison'), function (saison) {
+  var alle = function (wahl) { return Array.prototype.slice.call(saison.querySelectorAll(wahl)); };
+  var waehle = function (tage) {
+    saison.classList.toggle('waehlt', tage.length > 0);
+    alle('[data-spiel]').forEach(function (el) { el.classList.toggle('an', tage.indexOf(el.getAttribute('data-spiel')) > -1); });
+    alle('tbody tr').forEach(function (tr) { tr.classList.toggle('an', !!tr.querySelector('.an')); });
+  };
+  saison.addEventListener('pointerover', function (e) {
+    if (e.pointerType !== 'mouse') return;
+    if (e.target.classList.contains('saison__streifen')) return; // Lücke zwischen zwei Strichen
+    var feld = e.target.closest('i[data-spiel], tbody td, tbody th');
+    if (!feld) { waehle([]); return; }
+    var spiele = feld.hasAttribute('data-spiel') ? [feld]
+      : Array.prototype.slice.call((feld.tagName === 'TH' ? feld.parentNode : feld).querySelectorAll('[data-spiel]'));
+    waehle(spiele.map(function (s) { return s.getAttribute('data-spiel'); }));
+  });
+  saison.addEventListener('pointerleave', function () { waehle([]); });
+});

@@ -1,6 +1,7 @@
 ---
 layout: default
 title: Testteam
+koerper: mit-schwebend
 noindex: true
 sitemap: false
 team: km
@@ -11,6 +12,7 @@ bild_alt: Mannschaftsfoto der Kampfmannschaft, Saison 2026/27
 ---
 {%- assign liga = site.data[page.team] -%}
 {%- assign kader = site.data.kader[page.team] -%}
+{% include naechstes-spiel.html liga=liga countdown=true schwebend=true %}
 <section class="team-kopf">
   <img src="{{ page.bild | relative_url }}" srcset="{{ page.bild | relative_url }} 1200w, {{ page.bild_gross | relative_url }} 2000w" sizes="100vw" alt="{{ page.bild_alt }}" width="2000" height="1333">
   <div class="team-kopf__text">
@@ -20,10 +22,6 @@ bild_alt: Mannschaftsfoto der Kampfmannschaft, Saison 2026/27
 </section>
 
 <div class="huelle">
-  <div class="block">
-    {% include naechstes-spiel.html liga=liga countdown=true %}
-  </div>
-
   <section class="block" aria-labelledby="kader">
     <h2 id="kader">Kader {{ liga.saison }}</h2>
     {%- assign positionen = "Tor,Abwehr,Mittelfeld,Sturm" | split: "," -%}

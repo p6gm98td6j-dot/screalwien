@@ -17,7 +17,7 @@
     {%- elsif w > d -%}{%- assign a = "s" -%}{%- assign siege = siege | plus: 1 -%}
     {%- elsif w == d -%}{%- assign a = "u" -%}{%- assign remis = remis | plus: 1 -%}
     {%- else -%}{%- assign a = "n" -%}{%- assign verloren = verloren | plus: 1 -%}{%- endif -%}
-    <i class="feld--{{ a }}"></i>
+    <i class="feld--{{ a }}" data-spiel="{{ g.datum }}"></i>
     {%- endfor -%}
   </div>
   <ul class="saison__legende">
